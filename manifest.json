@@ -1,0 +1,26 @@
+{
+  "name": "히든 맞고",
+  "short_name": "히든 맞고",
+  "description": "히든·스캔 한 판! 히든 맞고 체험판",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b241c",
+  "theme_color": "#0b241c",
+  "icons": [
+    {
+      "src": "assets/v0.2.0/chars/char-01-nari.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/v0.2.0/chars/char-06-marcus.webp",
+      "sizes": "512x512",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}

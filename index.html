@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>히든맞고 v0.2.1</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.2.1</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091410;color:#f7ecd1;font:16px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:3px 0;font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:-.065em}small,.sub{color:#b9c4ac}.version{color:#dbb86d;letter-spacing:.16em}button.control{border:1px solid #82704a;background:#26372b;border-radius:10px;padding:9px 13px}.gold{background:#d9ae63!important;color:#211709!important;font-weight:bold}.table{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a58449;border-radius:20px;margin-top:18px;padding:18px;background:radial-gradient(ellipse at 50% 50%,#265742,#132c22 76%);box-shadow:inset 0 0 0 6px #10251c,0 12px 32px #0006}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center;min-height:102px;padding:8px 0}.board{min-height:190px;border-block:1px solid #e9d69039;margin:12px 0;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 7px);border-radius:10px}.card{width:clamp(46px,7.1vw,64px);height:calc(clamp(46px,7.1vw,64px)*1.42);padding:3px;position:relative;display:grid;place-items:center;border:2px solid #ab412e;border-radius:6px;background:#faebcc;color:#37291a;box-shadow:0 3px 4px #0008}.card:not(:disabled):hover{translate:0 -4px;border-color:#ffe08c}.card:disabled{opacity:1}.card i{font:normal clamp(20px,4vw,34px) Georgia,serif;color:var(--ink,#1d5f49);text-shadow:1px 1px #b9a879}.card small{position:absolute;top:3px;left:4px;color:#6b412d;font-size:10px}.card span{position:absolute;bottom:4px;font-size:9px;color:#604424}.back{background:repeating-linear-gradient(45deg,#202e29 0 6px,#354737 6px 8px);border-color:#be984e;color:#ffe6ac}.back i{color:#f7d797}.sealed{border-color:#f5d782;box-shadow:0 0 19px #edab5b99}.mode{outline:2px solid #f4d482}.actions{justify-content:center;flex-wrap:wrap;margin-top:8px}.status{text-align:center;min-height:48px;margin:10px 0 0;color:#f7e5b4}.rules{margin-top:16px;font-size:13px;line-height:1.6}.scores strong{color:#f5d793}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}.overlay>.card{position:absolute;top:calc(50% + 36px);z-index:2}.overlay[hidden]{display:none}.fx-title{text-align:center;z-index:1;font-weight:900;font-size:clamp(22px,5vw,38px);color:#fff2c3;text-shadow:0 2px 15px #000,0 0 20px var(--glow);background:#101b14de;border:1px solid var(--glow);padding:8px 22px;border-radius:40px;animation:pop .65s both}.overlay::before{content:"";position:absolute;width:min(58vw,290px);aspect-ratio:1;border:3px solid var(--glow);border-radius:50%;box-shadow:0 0 45px var(--glow),inset 0 0 30px var(--glow);animation:ring .7s both}.hiddenFx{--glow:#b99af8}.scanFx{--glow:#7effc9}.missFx{--glow:#8baebd}.revealFx{--glow:#ffbd61}.revealFx::before{animation:burst .75s both;background:repeating-conic-gradient(transparent 0 15deg,#ffdf7f 16deg,transparent 20deg 30deg)}@keyframes pop{0%{opacity:0;transform:scale(.8)}20%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.4)}30%{opacity:1}to{opacity:0;transform:scale(.38)}}@keyframes burst{from{opacity:1;transform:scale(.15) rotate(-15deg)}to{opacity:0;transform:scale(2) rotate(18deg)}}.shown{animation:flip .5s both}@keyframes flip{from{transform:rotateY(90deg);filter:brightness(2)}to{transform:none}}@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.12s!important}}@media(max-width:540px){main{padding:12px}.table{padding:12px}.row{gap:5px}.board{min-height:145px}.line{font-size:13px}.actions{gap:6px}.rules{margin-top:9px}}
@@ -877,6 +877,37 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
   #gameViewport #gameStage .arena .capture .card{width:clamp(14px,3.4cqw,26px)}
   #goDialog{inset:auto 0 .8vh 0;max-height:92dvh}
 }
+
+/* ============================================================
+   v0.2.2 — 전체 화면(0px 주소창) · 세로형 카드/버튼 다듬기
+   ============================================================ */
+@supports (height:100dvh){#gameViewport{height:100dvh;max-height:100dvh}}
+#gameViewport #gameStage .bottom-band .info-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2px,.5cqw,5px);align-content:center}
+#gameViewport #gameStage .bottom-band .info-actions #fullscreenButton{grid-column:span 2}
+#gameViewport #gameStage .bottom-band .info-actions #fullscreenButton[aria-pressed="true"]{background:#33543f;border-color:#f0c66a;color:#fff1c4}
+.toast{position:fixed;left:50%;bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 16px));transform:translateX(-50%);z-index:95;max-width:min(92vw,430px);padding:9px 15px;border-radius:12px;background:#0e2119f2;border:1px solid #d9b56b;color:#fff1cc;font:700 clamp(12px,1.6vw,15px)/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px #000a;pointer-events:none;animation:toast-in .2s ease-out both}
+.toast[hidden]{display:none}
+@keyframes toast-in{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ---------- 폰 세로: 캐릭터 카드 글씨 잘림 · 우측 버튼 겹침 해소 ---------- */
+@media (max-width:849px) and (orientation:portrait){
+  #gameViewport #gameStage .top-band{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+  #gameViewport #gameStage .top-band:has(#missionBox:not([hidden])){grid-template-columns:minmax(0,1.3fr) minmax(0,.72fr) minmax(0,1fr)}
+  #gameViewport #gameStage .player-profile{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"ava who" "ava bank" "ava level" "ava rec";gap:2px 6px;padding:4px 6px;align-items:center}
+  #gameViewport #gameStage .player-profile .who{grid-area:who;flex-direction:row;align-items:baseline;gap:0 4px;white-space:nowrap;overflow:hidden;min-width:0}
+  #gameViewport #gameStage #cpuCharName{flex:0 0 auto;overflow:visible;text-overflow:clip;font-size:clamp(11px,3.2cqw,15px)}
+  #gameViewport #gameStage #cpuCharRole{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:clamp(8px,2.4cqw,11px);color:#b9d0bd}
+  #gameViewport #gameStage #account{flex:0 0 auto;max-width:none;overflow:visible;text-overflow:clip;font-size:clamp(11px,3.2cqw,15px)}
+  #gameViewport #gameStage #youCharName{flex:0 1 auto;min-width:0;overflow:visible;text-overflow:clip;font-size:clamp(8.5px,2.5cqw,11px);color:#d9e6d2}
+  #gameViewport #gameStage .player-profile .bank{grid-area:bank;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:5px;line-height:1.1}
+  #gameViewport #gameStage .player-profile .bank .bank-label{font-size:clamp(7px,2.1cqw,10px)}
+  #gameViewport #gameStage .player-profile .bank strong{font-size:clamp(10px,2.9cqw,14px)}
+  #gameViewport #gameStage .player-profile .level-progress{grid-area:level;gap:2px}
+  #gameViewport #gameStage .level-line{font-size:clamp(8px,2.3cqw,11px)}
+  #gameViewport #gameStage .player-profile .records{grid-area:rec;gap:1px 8px;padding-top:2px;font-size:clamp(7px,2.1cqw,10px)}
+  #gameViewport #gameStage .bottom-band .info-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;justify-self:end;align-self:center;padding:0}
+  #gameViewport #gameStage .bottom-band .info-actions button{font-size:clamp(9px,2.75cqw,11px);min-height:27px;padding:2px 3px;border-radius:8px}
+}
 </style></head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
@@ -924,7 +955,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <button class="control" id="hide" type="button">히든</button>
 <button class="control gold" id="start" type="button">한 판 시작</button>
 </div>
-<div class="info-actions"><button class="control" id="sound" type="button" aria-pressed="true">소리 켜짐</button><button class="control" id="rulesButton" type="button">게임 방법</button><button class="control" id="characterButton" type="button">캐릭터</button><button class="control" id="settingsButton" type="button">설정</button></div>
+<div class="info-actions"><button class="control" id="sound" type="button" aria-pressed="true">소리 켜짐</button><button class="control" id="rulesButton" type="button">게임 방법</button><button class="control" id="characterButton" type="button">캐릭터</button><button class="control" id="settingsButton" type="button">설정</button><button class="control" id="fullscreenButton" type="button" aria-pressed="false">전체 화면</button></div>
 <div id="youLine" class="line scores"><strong id="youScore"></strong><span id="round" class="sub"></span></div>
 </footer>
 
@@ -976,6 +1007,7 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 <dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><p id="fourInfo">같은 달 패 네 장을 받았어요. 고는 계속 진행, 스톱은 10점 즉시 정산입니다. 선택은 내 화면에만 표시돼요.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
 <dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button><button class="control" id="goDoubleButton" value="double">묻고 떠블</button></form></dialog>
 
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script>
 const el=id=>document.getElementById(id);
 const names=['송학','매화','벚꽃','등나무','창포','모란','싸리','달','국화','단풍','오동','버들'];
@@ -3722,6 +3754,45 @@ el('hide').onclick=()=>{
 message('한 판을 시작하면 효과음이 재생됩니다.');
 render();
 el('rulesButton').onclick=()=>el('rulesDialog').showModal();
+/* ---------- 전체 화면 토글 (v0.2.2) ---------- */
+const fullscreenButton=el('fullscreenButton');
+let toastTimer=0;
+function showToast(text,ms=2800){
+  const toast=el('toast');
+  if(!toast)return;
+  toast.textContent=text;
+  toast.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{toast.hidden=true;},ms);
+}
+const fullscreenElement=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+function syncFullscreenButton(){
+  if(!fullscreenButton)return;
+  const on=!!fullscreenElement();
+  fullscreenButton.textContent=on?'전체 화면 종료':'전체 화면';
+  fullscreenButton.setAttribute('aria-pressed',String(on));
+}
+if(fullscreenButton){
+  fullscreenButton.onclick=async()=>{
+    const root=document.documentElement;
+    if(fullscreenElement()){
+      try{ await (document.exitFullscreen||document.webkitExitFullscreen).call(document); }catch{}
+      syncFullscreenButton();
+      return;
+    }
+    const request=root.requestFullscreen||root.webkitRequestFullscreen;
+    if(!request){ showToast('⋮ → 홈 화면에 추가하시면 전체 화면으로 열려요'); return; }
+    try{
+      await request.call(root,{navigationUI:'hide'});
+    }catch{
+      showToast('⋮ → 홈 화면에 추가하시면 전체 화면으로 열려요');
+    }
+    syncFullscreenButton();
+  };
+  document.addEventListener('fullscreenchange',syncFullscreenButton);
+  document.addEventListener('webkitfullscreenchange',syncFullscreenButton);
+  syncFullscreenButton();
+}
 const settingsDialog=el('settingsDialog');
 el('settingsButton').onclick=()=>{
   for(const input of settingsDialog.querySelectorAll('[name=gameSpeed]'))input.checked=input.value===(speedOptions[profile.gameSpeed]?profile.gameSpeed:'normal');
