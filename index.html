@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.2.3</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.2.4</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091410;color:#f7ecd1;font:16px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
 main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:3px 0;font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:-.065em}small,.sub{color:#b9c4ac}.version{color:#dbb86d;letter-spacing:.16em}button.control{border:1px solid #82704a;background:#26372b;border-radius:10px;padding:9px 13px}.gold{background:#d9ae63!important;color:#211709!important;font-weight:bold}.table{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a58449;border-radius:20px;margin-top:18px;padding:18px;background:radial-gradient(ellipse at 50% 50%,#265742,#132c22 76%);box-shadow:inset 0 0 0 6px #10251c,0 12px 32px #0006}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center;min-height:102px;padding:8px 0}.board{min-height:190px;border-block:1px solid #e9d69039;margin:12px 0;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 7px);border-radius:10px}.card{width:clamp(46px,7.1vw,64px);height:calc(clamp(46px,7.1vw,64px)*1.42);padding:3px;position:relative;display:grid;place-items:center;border:2px solid #ab412e;border-radius:6px;background:#faebcc;color:#37291a;box-shadow:0 3px 4px #0008}.card:not(:disabled):hover{translate:0 -4px;border-color:#ffe08c}.card:disabled{opacity:1}.card i{font:normal clamp(20px,4vw,34px) Georgia,serif;color:var(--ink,#1d5f49);text-shadow:1px 1px #b9a879}.card small{position:absolute;top:3px;left:4px;color:#6b412d;font-size:10px}.card span{position:absolute;bottom:4px;font-size:9px;color:#604424}.back{background:repeating-linear-gradient(45deg,#202e29 0 6px,#354737 6px 8px);border-color:#be984e;color:#ffe6ac}.back i{color:#f7d797}.sealed{border-color:#f5d782;box-shadow:0 0 19px #edab5b99}.mode{outline:2px solid #f4d482}.actions{justify-content:center;flex-wrap:wrap;margin-top:8px}.status{text-align:center;min-height:48px;margin:10px 0 0;color:#f7e5b4}.rules{margin-top:16px;font-size:13px;line-height:1.6}.scores strong{color:#f5d793}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}.overlay>.card{position:absolute;top:calc(50% + 36px);z-index:2}.overlay[hidden]{display:none}.fx-title{text-align:center;z-index:1;font-weight:900;font-size:clamp(22px,5vw,38px);color:#fff2c3;text-shadow:0 2px 15px #000,0 0 20px var(--glow);background:#101b14de;border:1px solid var(--glow);padding:8px 22px;border-radius:40px;animation:pop .65s both}.overlay::before{content:"";position:absolute;width:min(58vw,290px);aspect-ratio:1;border:3px solid var(--glow);border-radius:50%;box-shadow:0 0 45px var(--glow),inset 0 0 30px var(--glow);animation:ring .7s both}.hiddenFx{--glow:#b99af8}.scanFx{--glow:#7effc9}.missFx{--glow:#8baebd}.revealFx{--glow:#ffbd61}.revealFx::before{animation:burst .75s both;background:repeating-conic-gradient(transparent 0 15deg,#ffdf7f 16deg,transparent 20deg 30deg)}@keyframes pop{0%{opacity:0;transform:scale(.8)}20%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.4)}30%{opacity:1}to{opacity:0;transform:scale(.38)}}@keyframes burst{from{opacity:1;transform:scale(.15) rotate(-15deg)}to{opacity:0;transform:scale(2) rotate(18deg)}}.shown{animation:flip .5s both}@keyframes flip{from{transform:rotateY(90deg);filter:brightness(2)}to{transform:none}}@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.12s!important}}@media(max-width:540px){main{padding:12px}.table{padding:12px}.row{gap:5px}.board{min-height:145px}.line{font-size:13px}.actions{gap:6px}.rules{margin-top:9px}}
@@ -1004,12 +1004,70 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 .eat-none{color:#8fb3a2;font-size:12px;padding:3px 2px}
 .eat-empty{color:#c7d8c8;font-size:13px;padding:16px;text-align:center;margin:0}
 @media (orientation:landscape) and (min-width:600px){.eat-body{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ============================================================
+   히든 맞고 v0.2.4 — 세로형 전용 마감 (가로형 레이아웃 CSS 무변경)
+   ============================================================ */
+/* 공용 기본값: 짧은 라벨은 세로형에서만 노출(가로형은 기존 라벨 유지) */
+#gameViewport #gameStage .arena .capture-head .cap-label-short{display:none}
+
+/* 1) 대국 설정: 판돈을 어두운 초록/골드 커스텀 칩으로 */
+#matchSetup .setup-field{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#matchSetup .setup-field>.setup-label{flex:none}
+#matchSetup .stake-chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;flex:1;min-width:0;max-width:236px}
+#matchSetup .stake-chip{min-height:44px;padding:6px 4px;border:1px solid #8a7648;border-radius:10px;background:linear-gradient(160deg,#294838,#152a20);color:#f3e3b8;font:800 clamp(13px,3.6vw,15px)/1.1 system-ui,sans-serif;letter-spacing:-.02em;white-space:nowrap;cursor:pointer;touch-action:manipulation;box-shadow:inset 0 1px 0 #ffffff14,0 2px 4px #0006}
+#matchSetup .stake-chip[aria-pressed="true"]{border-color:#ffe4a0;background:linear-gradient(160deg,#f3d58f,#c9963f);color:#241708;box-shadow:0 0 14px #e6b85a66,inset 0 1px 0 #fff4d0}
+#matchSetup .stake-chip:active{transform:translateY(1px)}
+#matchSetup .stake-chip:focus-visible{outline:2px solid #ffe7a6;outline-offset:2px}
+
+/* 세로형 전용 다듬기 */
+@media (max-width:849px) and (orientation:portrait){
+  /* 1) 먹은 패 패널: 짧은 머리글 + 한 줄 안 잘림, 4개 행 정렬·숫자 배지·겹침 정리 */
+  #gameViewport #gameStage .arena>.capture{--cap-step:calc(var(--cap-card)*.56);gap:3px;padding:3px 2px}
+  #gameViewport #gameStage .arena .capture-head{gap:1px;padding:2px 1px 3px;font-size:clamp(9px,2.45cqw,12px);letter-spacing:-.03em}
+  #gameViewport #gameStage .arena .capture-head strong{overflow:visible;text-overflow:clip;display:flex;align-items:baseline;min-width:0;gap:1px}
+  #gameViewport #gameStage .arena .capture-head strong span{flex:initial;color:inherit;font-size:inherit;font-weight:inherit;letter-spacing:inherit;opacity:1}
+  #gameViewport #gameStage .arena .capture-head .cap-label-long{display:none}
+  #gameViewport #gameStage .arena .capture-head .cap-label-short{display:inline}
+  #gameViewport #gameStage .arena .capture-head>.cap-hint{font-size:clamp(8px,2.15cqw,10.5px);letter-spacing:-.04em;line-height:1.15}
+  #gameViewport #gameStage .arena .capture-group{grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:2px;padding:2px 2px 3px}
+  #gameViewport #gameStage .arena .capture-group h3{display:flex;align-items:center;justify-content:space-between;gap:2px;margin:0;font-size:clamp(9px,2.5cqw,12px);line-height:1.15;color:#ffe2b0;letter-spacing:-.02em}
+  #gameViewport #gameStage #youEat .capture-group h3{color:#c9ffe2}
+  #gameViewport #gameStage .arena .capture-count{display:inline-flex;align-items:center;justify-content:center;min-width:clamp(15px,4.4cqw,20px);height:clamp(13px,3.8cqw,17px);padding:0 3px;border-radius:999px;background:#0a2018;border:1px solid #4f7a62;color:#fff1c4;font:800 clamp(8px,2.2cqw,11px)/1 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+  #gameViewport #gameStage #youEat .capture-count{border-color:#4e8a70}
+  #gameViewport #gameStage .arena>.capture .capture-pile{row-gap:3px;padding:1px 0 1px var(--cap-step)}
+
+  /* 2) 상대 캐릭터 카드: 핵심 태그(국적·성별)만 깔끔하게 한 줄, 나머지는 가로형/툴팁에 유지 */
+  #gameViewport #gameStage #cpuProfile .who{white-space:nowrap;overflow:visible}
+  #gameViewport #gameStage #cpuCharRole{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:visible;text-overflow:clip}
+  #gameViewport #gameStage #cpuCharRole .char-role-extra{display:none}
+
+  /* 3) 대국 설정: 판돈 칩을 한 손가락으로 누르기 좋게 */
+  #matchSetup{width:min(94vw,380px);padding:18px 16px}
+  #matchSetup form{gap:10px}
+  #matchSetup .setup-field{gap:6px}
+  #matchSetup .stake-chips{max-width:none;gap:5px}
+  #matchSetup .stake-chip{min-height:42px}
+
+  /* 4) 고/스톱 팝업: 고·스톱·묻고 떠블 버튼이 항상 보이고 또렷하게 */
+  #goDialog[open]{display:flex;flex-direction:column;gap:2px;padding:14px;max-height:92dvh;overflow:auto}
+  #goDialog h2{margin:0 0 2px}
+  #goDialog #goCountLabel{margin:0}
+  #goDialog .popup-scores>div{padding:6px 4px}
+  #goDialog .stop-summary{margin:6px 0;padding:7px 9px}
+  #goDialog #stopFormula{margin:3px 0 5px;line-height:1.35}
+  #goDialog #goDoubleInfo{margin:0 0 2px;color:#e6d4ff;font-size:clamp(11px,3.1vw,13px);font-weight:700;line-height:1.3;word-break:keep-all;text-align:center}
+  #goDialog form{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;position:sticky;bottom:0;z-index:2;padding-top:2px;background:linear-gradient(#15312800,#153128 22%)}
+  #goDialog form button{min-height:clamp(46px,7.2vh,60px);font-size:clamp(20px,5.8vw,28px)}
+  #goDialog #goCupButton{min-height:42px;font-size:15px}
+  #goDialog #goDoubleButton{display:block;grid-column:1/-1;min-height:clamp(44px,6.8vh,56px);font-size:clamp(17px,5vw,24px);font-weight:900;letter-spacing:-.02em;color:#fff6ff;background:linear-gradient(150deg,#7a5fb0,#3b2a5e)!important;border:2px solid #d4b8f2!important;box-shadow:0 0 16px #a98be0aa,inset 0 1px 0 #ffffff33;text-shadow:0 1px 1px #0008}
+}
 </style></head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v0.2.3 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v0.2.4 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -1065,7 +1123,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v0.2.3 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v0.2.4 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -1098,7 +1156,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <dialog id="shakeDialog" aria-labelledby="shakeTitle"><h2 id="shakeTitle">흔들기</h2><p id="shakeInfo"></p><div id="shakeCards" class="row"></div><form method="dialog"><button class="control gold" value="shake">흔들고 버리기</button><button class="control" value="pass">그냥 버리기</button></form></dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 진행되며 특수패 선택 시간은 그대로입니다.</p><form method="dialog"><button class="control gold">닫기</button></form></dialog>
 <dialog id="accountDialog" aria-labelledby="accountTitle"><h2 id="accountTitle">체험판 닉네임</h2><form method="dialog"><input id="nickname" maxlength="20" aria-label="닉네임"><button class="control gold" value="save">저장</button><button class="control" value="cancel">취소</button></form></dialog>
-<dialog id="matchSetup" aria-labelledby="matchSetupTitle"><h2 id="matchSetupTitle">대국 설정</h2><form method="dialog"><div class="ai-info" id="matchAiInfo"><strong>상대 AI 성향 · 전략형 (여우 타입)</strong><small>고른 상대 캐릭터에 따라 AI 성향이 정해져요.</small></div><label>1점당 판돈 <select id="stakeChoice"><option value="1000">쩜 천</option><option value="5000">쩜 5천</option><option value="10000">쩜 만</option></select></label><label>연속 대국 <select id="seriesChoice"><option value="1">단판</option><option value="3">3판</option><option value="5">5판</option><option value="10">10판</option></select></label><div><button class="control" value="cancel">취소</button> <button class="control gold" value="start">대국 시작</button></div></form></dialog>
+<dialog id="matchSetup" aria-labelledby="matchSetupTitle"><h2 id="matchSetupTitle">대국 설정</h2><form method="dialog"><div class="ai-info" id="matchAiInfo"><strong>상대 AI 성향 · 전략형 (여우 타입)</strong><small>고른 상대 캐릭터에 따라 AI 성향이 정해져요.</small></div><div class="setup-field"><span class="setup-label">1점당 판돈</span><input id="stakeChoice" type="hidden" value="1000"><span class="stake-chips" role="group" aria-label="1점당 판돈 선택"><button type="button" class="stake-chip" data-stake="1000" aria-pressed="true">쩜 천</button><button type="button" class="stake-chip" data-stake="5000" aria-pressed="false">쩜 5천</button><button type="button" class="stake-chip" data-stake="10000" aria-pressed="false">쩜 만</button></span></div><label>연속 대국 <select id="seriesChoice"><option value="1">단판</option><option value="3">3판</option><option value="5">5판</option><option value="10">10판</option></select></label><div><button class="control" value="cancel">취소</button> <button class="control gold" value="start">대국 시작</button></div></form></dialog>
 <dialog id="resultDialog" aria-labelledby="resultTitle"><h2 id="resultTitle">대국 결과</h2><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultLevel" aria-live="polite" hidden></p><div id="resultStreak" role="status" hidden></div><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section><form method="dialog"><button class="control gold">확인</button></form></dialog>
 <dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><p id="fourInfo">같은 달 패 네 장을 받았어요. 고는 계속 진행, 스톱은 10점 즉시 정산입니다. 선택은 내 화면에만 표시돼요.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
 <dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button><button class="control" id="goDoubleButton" value="double">묻고 떠블</button></form></dialog>
@@ -1707,6 +1765,7 @@ async function startMatchAfterChar(chars){
     small.textContent=rc.name+' 캐릭터: '+ai.desc;
     aiInfo.append(strong,small);
   }
+  syncStakeChips();
   const result=await choose(el('matchSetup'),'cancel');
   if(result!=='start')return;
   if(game&&!game.ended)profile.nextStreakMultiplier=1;
@@ -2550,8 +2609,11 @@ function render(){
     const head=document.createElement('button');
     head.type='button'; head.className='capture-head';
     const headLabel=document.createElement('strong');
-    headLabel.textContent=owner===1?'상대 먹은 패':'내 먹은 패';
+    const longLabel=document.createElement('span'); longLabel.className='cap-label-long'; longLabel.textContent=owner===1?'상대 먹은 패':'내 먹은 패';
+    const shortLabel=document.createElement('span'); shortLabel.className='cap-label-short'; shortLabel.textContent=owner===1?'상대 패':'내 패';
+    headLabel.append(longLabel,shortLabel);
     const headHint=document.createElement('span');
+    headHint.className='cap-hint';
     headHint.textContent='▸ 전체';
     head.append(headLabel,headHint);
     head.title='눌러서 먹은 패 전체 보기';
@@ -2564,7 +2626,9 @@ function render(){
       const pile=document.createElement('div');
       pile.className='capture-pile';
       const sorted=cards.filter(card=>typeOf(card)===type).sort((first,second)=>first.id-second.id);
-      title.textContent=type+' '+(type==='피'?piTotal(sorted):sorted.length);
+      const typeName=document.createElement('span'); typeName.className='capture-type'; typeName.textContent=type;
+      const countBadge=document.createElement('b'); countBadge.className='capture-count'; countBadge.textContent=String(type==='피'?piTotal(sorted):sorted.length);
+      title.append(typeName,' ',countBadge);
       pile.append(...sorted.map(card=>{
         const editable=owner===0&&ready&&isSeptemberCup(card)&&card.cupUse;
         const picker=owner===1&&specialPick?.cards.has(card)?specialPick:null;
@@ -3639,7 +3703,18 @@ function refreshCharacterVisuals(){
   if(ci.dataset.char!==rival.id){ ci.src=rival.img; ci.dataset.char=rival.id; ci.alt=rival.name+' 캐릭터'; }
   const yn=el('youCharName'); if(yn)yn.textContent=me.name+' · '+me.tag;
   const cn=el('cpuCharName'); if(cn)cn.textContent=rival.name;
-  const cr=el('cpuCharRole'); const rai=aiCharacters[rival.ai]||aiCharacters.fox; if(cr)cr.textContent=rival.tag+' · '+rai.label+' '+rai.name;
+  const cr=el('cpuCharRole'); const rai=aiCharacters[rival.ai]||aiCharacters.fox;
+  if(cr){
+    const parts=String(rival.tag||'').split(' · ');
+    const core=parts.slice(0,2).join(' · ')||rival.tag||'';
+    const extra=parts.slice(2).join(' · ');
+    const full=rival.tag+' · '+rai.label+' '+rai.name;
+    const coreEl=document.createElement('span'); coreEl.className='char-role-core'; coreEl.textContent=core;
+    const extraEl=document.createElement('span'); extraEl.className='char-role-extra'; extraEl.textContent=' · '+(extra?extra+' · ':'')+rai.label+' '+rai.name;
+    cr.replaceChildren(coreEl,extraEl);
+    cr.title=full;
+    cr.setAttribute('aria-label',full);
+  }
   el('youAvatar')?.style.setProperty('--accent',me.accent);
   el('cpuAvatar')?.style.setProperty('--accent',rival.accent);
   el('youBubble')?.style.setProperty('--accent',me.accent);
@@ -3971,6 +4046,22 @@ for(const [id,owner] of [['cpuEat',1],['youEat',0]]){
 el('eatDialogClose')?.addEventListener('click',()=>el('eatDialog').close());
 el('eatDialog')?.addEventListener('click',event=>{ if(event.target===el('eatDialog')) el('eatDialog').close(); });
 el('eatDialog')?.addEventListener('close',()=>{ if(eatDialogOwner!==null){ eatDialogOwner=null; } });
+/* ---------- 대국 설정: 판돈 커스텀 칩(숨은 input#stakeChoice 값과 동기화) ---------- */
+function syncStakeChips(){
+  const input=el('stakeChoice'); if(!input)return;
+  for(const chip of document.querySelectorAll('#matchSetup .stake-chip')){
+    chip.setAttribute('aria-pressed',String(chip.dataset.stake===String(input.value)));
+  }
+}
+for(const chip of document.querySelectorAll('#matchSetup .stake-chip')){
+  chip.addEventListener('click',()=>{
+    const input=el('stakeChoice'); if(!input)return;
+    input.value=chip.dataset.stake;
+    syncStakeChips();
+    input.dispatchEvent(new Event('change',{bubbles:true}));
+  });
+}
+syncStakeChips();
 const gameTable=document.querySelector('#gameStage .table');
 let fitFrame=0;
 function fitCards(parent,property,areas,maximum){
