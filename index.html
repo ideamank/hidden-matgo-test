@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.2.8</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.2.9</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v0.1.89/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -2227,12 +2227,208 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   #gameViewport #gameStage .table, #gameViewport #gameStage .table.hand-le5{padding-bottom:1px}
 }
 
+
+/* ============================================================
+   히든 맞고 v0.2.9 — 세로형 마무리 (가로형·데스크톱 CSS 무변경)
+   ============================================================ */
+@media (max-width:849px) and (orientation:portrait){
+  /* 2) 상대/내 계정 박스: 줄 간격 여유 + 위아래 확장 */
+  /* 전체 화투패 5×2 좌석: portrait-tight에서도 간격 2px 고정(좌석 폭 계산과 일치) */
+  #gameViewport #gameStage .table .seat-play #cpu,
+  #gameViewport #gameStage .table .seat-play #hand,
+  #gameViewport #gameStage .table.portrait-tight .seat-play #cpu,
+  #gameViewport #gameStage .table.portrait-tight .seat-play #hand{gap:2px!important;padding:0!important}
+  #gameViewport #gameStage .player-profile{
+    gap:3.5px 4px;padding:5px 5px;align-content:space-evenly;
+  }
+  #gameViewport #gameStage .player-profile #cpuCharName,
+  #gameViewport #gameStage .player-profile #account{line-height:1.25}
+  #gameViewport #gameStage .player-profile .level-line{line-height:1.2}
+  #gameViewport #gameStage .player-profile .bank .bank-label{line-height:1.25}
+  #gameViewport #gameStage .player-profile .bank strong{line-height:1.2}
+  #gameViewport #gameStage .player-profile .record-row{line-height:1.25}
+  #gameViewport #gameStage .player-profile #streakRecord,
+  #gameViewport #gameStage .player-profile #cpuStreakRecord{line-height:1.3;padding:1.5px 2px}
+
+  /* 3) 왼쪽 점당·판수 2줄 상자: 높이 살짝 키우고 두 줄 간격 넉넉하게 */
+  #gameViewport #gameStage .table #cpuLine{
+    min-height:0;padding:7px 3px;align-items:center;
+  }
+  #gameViewport #gameStage .table #cpuLine #seriesStatus{
+    font-size:clamp(10px,3.05cqw,13px);line-height:1.55;white-space:pre-line;word-break:keep-all;
+    text-align:center;font-weight:800;
+  }
+
+  /* 4) MISSION 위로 바짝 + 제목·보상 글씨 확대 */
+  #gameViewport #gameStage #leftStack{justify-content:flex-start;gap:4px}
+  #gameViewport #gameStage .top-band #missionBox{
+    height:auto;flex:none;gap:8px;padding:10px 3px 11px;align-content:start;
+  }
+  #gameViewport #gameStage .top-band #missionBox>strong{
+    font-size:clamp(13.5px,3.85cqw,15.5px);line-height:1.15;letter-spacing:.02em;
+  }
+  #gameViewport #gameStage .top-band #missionReward{font-size:clamp(21px,6.2cqw,26px);line-height:1.15}
+  #gameViewport #gameStage .top-band #missionCards{gap:3px}
+  #gameViewport #gameStage .top-band #missionCards .card{
+    width:clamp(28px,8.8cqw,36px)!important;max-width:clamp(28px,8.8cqw,36px)!important;
+  }
+  #gameViewport #gameStage .top-band #missionProgress{font-size:clamp(13px,3.7cqw,15px);line-height:1.2}
+
+  /* 5) 먹은 패 점수 배지: 닉네임이 길어도 점수는 안 밀리게 */
+  #gameViewport #gameStage .arena .capture>#cpuScoreBadge span,
+  #gameViewport #gameStage .arena .capture>#youScoreBadge span{
+    flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  #gameViewport #gameStage .arena .capture>#cpuScoreBadge b,
+  #gameViewport #gameStage .arena .capture>#youScoreBadge b{flex:none}
+
+  /* 6) 먹은 패: 패 확대 + 약 50% 겹침 + 광/십/띠 축소 & 피 영역 최대 확장 + 수량 동그라미 확대 */
+  #gameViewport #gameStage .arena>#cpuEat,
+  #gameViewport #gameStage .arena>#youEat,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat{
+    --cap-card:var(--cap-card-size,clamp(22px,6.9cqw,28px));
+    --cap-step:calc(var(--cap-card) * 0.5);
+    grid-template-rows:auto auto auto auto auto minmax(0,1fr);
+    gap:1px;padding:3px 2px 3px;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-head,
+  #gameViewport #gameStage .arena>#youEat .capture-head,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-head{
+    padding:0 1px 1px;font-size:clamp(10px,2.8cqw,12px);line-height:1.15;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-group,
+  #gameViewport #gameStage .arena>#youEat .capture-group,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group{
+    padding:1px 1px 1px;gap:1px;align-content:start;overflow:hidden;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-group.cap-pi,
+  #gameViewport #gameStage .arena>#youEat .capture-group.cap-pi,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group.cap-pi{min-height:0}
+  #gameViewport #gameStage .arena>#cpuEat .capture-group h3,
+  #gameViewport #gameStage .arena>#youEat .capture-group h3,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group h3{
+    font-size:clamp(10.5px,2.9cqw,12.5px);line-height:1.1;gap:2px;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-count,
+  #gameViewport #gameStage .arena>#youEat .capture-count,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-count{
+    min-width:clamp(16px,4.6cqw,20px);height:clamp(14px,4.1cqw,18px);padding:0 3px;
+    font-size:clamp(11px,3.2cqw,13.5px);line-height:1;border-radius:999px;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-pile,
+  #gameViewport #gameStage .arena>#youEat .capture-pile,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-pile{
+    display:flex!important;align-items:flex-start;align-content:flex-start;
+    gap:0;row-gap:2px;min-height:calc(var(--cap-card)*1.625);height:auto;width:100%;
+    overflow:hidden;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-pile>.card,
+  #gameViewport #gameStage .arena>#youEat .capture-pile>.card,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-pile>.card{
+    width:var(--cap-card)!important;min-width:0;max-width:none;flex:0 0 var(--cap-card)!important;
+    height:auto!important;aspect-ratio:8/13;
+  }
+  /* 광·십·띠: 한 줄 유지 — 5장 이하는 정확히 50% 겹침, 넘치면 JS가 겹침만 조금 더 키워 한 줄에 맞춤 */
+  #gameViewport #gameStage .arena>#cpuEat .capture-group.cap-small .capture-pile,
+  #gameViewport #gameStage .arena>#youEat .capture-group.cap-small .capture-pile,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group.cap-small .capture-pile{
+    flex-wrap:nowrap;padding:0 0 0 var(--cap-step,0px)!important;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-group.cap-small .capture-pile>.card,
+  #gameViewport #gameStage .arena>#youEat .capture-group.cap-small .capture-pile>.card,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group.cap-small .capture-pile>.card{
+    margin-left:calc(-1 * var(--cap-step,0px))!important;
+  }
+  /* 피: 50% 겹침 + 줄바꿈으로 피 영역을 최대한 채움 */
+  #gameViewport #gameStage .arena>#cpuEat .capture-group.cap-pi .capture-pile,
+  #gameViewport #gameStage .arena>#youEat .capture-group.cap-pi .capture-pile,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group.cap-pi .capture-pile{
+    flex-wrap:wrap;padding:0!important;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-group.cap-pi .capture-pile>.card,
+  #gameViewport #gameStage .arena>#youEat .capture-group.cap-pi .capture-pile>.card,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group.cap-pi .capture-pile>.card{
+    margin-left:calc(var(--cap-card) * -0.5);
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-group.cap-pi .capture-pile>.card:first-child,
+  #gameViewport #gameStage .arena>#youEat .capture-group.cap-pi .capture-pile>.card:first-child,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group.cap-pi .capture-pile>.card:first-child,
+  #gameViewport #gameStage .arena>#cpuEat .capture-group.cap-pi .capture-pile>.card.cap-row-start,
+  #gameViewport #gameStage .arena>#youEat .capture-group.cap-pi .capture-pile>.card.cap-row-start,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group.cap-pi .capture-pile>.card.cap-row-start{
+    margin-left:0!important;
+  }
+
+  /* 7) 진행 중 안내 멘트: 배경·테두리 박스 완전 제거, 은은한 text-shadow만 */
+  #gameViewport #gameStage #boardGuidance #phase,
+  #gameViewport #gameStage #boardGuidance .status,
+  #gameViewport #gameStage #boardGuidance #specialPickGuide,
+  #gameViewport #gameStage #boardGuidance .capture-prompt,
+  #gameViewport #gameStage #boardGuidance .double-round,
+  #gameViewport #gameStage #hiddenArmedNotice{
+    background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;
+    text-shadow:0 1px 2px #000e,0 0 7px #000b;
+  }
+  #gameViewport #gameStage #boardGuidance #phase,
+  #gameViewport #gameStage #boardGuidance .status{padding:1px 2px!important}
+  #gameViewport #gameStage #boardGuidance #specialPickGuide,
+  #gameViewport #gameStage #boardGuidance .capture-prompt{padding:2px 3px!important}
+  #gameViewport #gameStage #boardGuidance .double-round{padding:0!important}
+  #gameViewport #gameStage #hiddenArmedNotice{padding:2px 6px!important}
+
+  /* 8) 더미 패 절대 고정: 바닥패 행·안내 줄 수 변화와 무관한 중앙 앵커 */
+  #gameViewport #gameStage .arena .shared .board-with-special{position:relative}
+  #gameViewport #gameStage .board-with-special #drawPile{
+    position:absolute;left:2px;top:50%;transform:translateY(-50%);
+    width:calc(var(--pc) + 1px);grid-area:auto;margin:0;padding:0;pointer-events:none;
+  }
+}
+
+@media (max-width:849px) and (orientation:portrait) and (max-height:700px){
+  /* 손패 5장 이하(hand-le5)가 되어도 빡빡한 화면의 표 격자·여백이 똑같도록 고정 (더미 패 이동 0) */
+  #gameViewport #gameStage .table.portrait-tight,
+  #gameViewport #gameStage .table.portrait-tight.hand-le5{gap:2px!important;padding:3px!important}
+  #gameViewport #gameStage .player-profile{gap:2.5px 3px;padding:4px 4px}
+  #gameViewport #gameStage .table #cpuLine{padding:5px 3px}
+  #gameViewport #gameStage .table #cpuLine #seriesStatus{font-size:clamp(9.5px,2.95cqw,12px);line-height:1.5}
+  #gameViewport #gameStage #leftStack{gap:3px}
+  #gameViewport #gameStage .top-band #missionBox{gap:5px;padding:7px 3px 8px}
+  #gameViewport #gameStage .top-band #missionBox>strong{font-size:clamp(13px,3.75cqw,15px);letter-spacing:.01em}
+  #gameViewport #gameStage .top-band #missionReward{font-size:clamp(18px,5.4cqw,22px)}
+  #gameViewport #gameStage .top-band #missionCards .card{width:clamp(25px,7.9cqw,31px)!important;max-width:clamp(25px,7.9cqw,31px)!important}
+  #gameViewport #gameStage .top-band #missionProgress{font-size:clamp(11.5px,3.3cqw,13.5px)}
+  #gameViewport #gameStage .arena>#cpuEat,
+  #gameViewport #gameStage .arena>#youEat,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat{
+    --cap-card:var(--cap-card-size,clamp(21px,6.6cqw,27px));
+    gap:0;padding:2px 2px 1px;
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-head,
+  #gameViewport #gameStage .arena>#youEat .capture-head,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-head{font-size:clamp(9.5px,2.7cqw,11.5px);padding:0 1px;line-height:1.05}
+  #gameViewport #gameStage .arena>#cpuEat .capture-group,
+  #gameViewport #gameStage .arena>#youEat .capture-group,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group{padding:0 1px;gap:0}
+  #gameViewport #gameStage .arena>#cpuEat .capture-group h3,
+  #gameViewport #gameStage .arena>#youEat .capture-group h3,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-group h3{font-size:clamp(9.5px,2.65cqw,11px);line-height:1.05}
+  #gameViewport #gameStage .arena>#cpuEat .capture-count,
+  #gameViewport #gameStage .arena>#youEat .capture-count,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-count{
+    min-width:clamp(15px,4.3cqw,18px);height:clamp(13px,3.8cqw,16px);padding:0 2.5px;
+    font-size:clamp(10.5px,3.05cqw,12.5px);
+  }
+  #gameViewport #gameStage .arena>#cpuEat .capture-pile,
+  #gameViewport #gameStage .arena>#youEat .capture-pile,
+  #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-pile{row-gap:1px}
+}
+
 </style></head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v0.2.8 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v0.2.9 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -2294,7 +2490,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v0.2.8 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v0.2.9 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -3107,7 +3303,7 @@ async function begin(firstPlayer,stake=series.stake){
   game.chars=pendingChars??matchChars??defaultChars(); matchChars=game.chars; pendingChars=null; refreshCharacterVisuals();
   el('phase').textContent=(openingPlayer===0?'내가 선공':cpuName()+' 선공')+' · 첫 턴에는 히든을 쓸 수 없어요';
   el('start').textContent='다시 시작';
-  el('seriesStatus').textContent=series.round+' / '+series.total+'판 · 점당 '+coinsPerPoint().toLocaleString('ko-KR')+'원';
+  el('seriesStatus').textContent=series.total+'판 중 '+series.round+'판\n점당 '+coinsPerPoint().toLocaleString('ko-KR')+'원';
   message('손패를 골라 첫 턴을 시작하세요.');
   bgmStart();
   charSay(0,'greet',{force:true});
@@ -3941,6 +4137,7 @@ function updateScoreBadges(cpu,you,active){
   };
   for(const [id,value,prev] of [['cpuScoreBadge',cpu,prevCpu],['youScoreBadge',you,prevYou]]){
     const node=el(id); if(!node)continue;
+    const name=node.querySelector('span'); if(name)name.textContent=id==='cpuScoreBadge'?cpuName():(profile.name||'나');
     const num=node.querySelector('b'); if(num)num.textContent=value+'점';
     pulse(node,value,prev);
   }
@@ -4005,7 +4202,7 @@ function render(){
     const scoreBadge=el(owner===1?'cpuScoreBadge':'youScoreBadge');
     el(id).replaceChildren(...(scoreBadge?[scoreBadge]:[]),head,...captureTypes.map(type=>{
       const group=document.createElement('div');
-      group.className='capture-group';
+      group.className='capture-group '+(type==='피'?'cap-pi':'cap-small');
       const title=document.createElement('h3');
       const pile=document.createElement('div');
       pile.className='capture-pile';
@@ -5646,14 +5843,25 @@ function fitCapturePiles(){
   for(const id of ['youEat','cpuEat']){
     const panel=el(id); if(!panel)continue;
     for(const pile of panel.querySelectorAll('.capture-pile')){
-      const cards=pile.querySelectorAll(':scope > .card');
-      const n=cards.length;
-      if(n<2){pile.style.setProperty('--cap-step','0px');continue;}
-      const total=pile.clientWidth;
+      const cards=[...pile.querySelectorAll(':scope > .card')];
+      cards.forEach(card=>card.classList.remove('cap-row-start'));
+      const isPi=Boolean(pile.closest('.capture-group.cap-pi'));
+      if(!cards.length){ if(!isPi)pile.style.removeProperty('--cap-step'); continue; }
       const w=cards[0].getBoundingClientRect().width||parseFloat(getComputedStyle(pile).getPropertyValue('--cap-card'))||22;
-      const sliver=Math.max(0,(total-1-w)/(n-1));
-      const step=Math.max(0,Math.min(w,w-sliver));
-      pile.style.setProperty('--cap-step',step.toFixed(2)+'px');
+      const cs=getComputedStyle(pile);
+      const total=pile.getBoundingClientRect().width-parseFloat(cs.paddingRight);
+      if(!w||!total)continue;
+      const n=cards.length;
+      if(!isPi){
+        /* 광·십·띠: 한 줄. 장수가 적으면 겹침 50%, 5장을 넘으면 한 줄에 들어가게 겹침만 조금 더 */
+        const step=n<2?0:Math.max(w*0.5,w-(total-w)/(n-1));
+        pile.style.setProperty('--cap-step',Math.min(w,step).toFixed(2)+'px');
+      }else{
+        /* 피: 약 50%만 겹치게 줄바꿈 배치 */
+        pile.style.removeProperty('--cap-step');
+        const perRow=Math.max(1,Math.floor((total-w)/(w*0.5)+1e-6)+1);
+        cards.forEach((card,index)=>{ if(index%perRow===0)card.classList.add('cap-row-start'); });
+      }
     }
   }
 }
@@ -5718,12 +5926,29 @@ function fitPortraitStage(){
   gameTable.style.removeProperty('--phone-board-size');
   gameTable.style.removeProperty('--cap-card-size');
   gameTable.classList.remove('portrait-tight');
+  /* v0.2.9: 5×2 손패·상대 패가 좌석 오른쪽 끝까지 꽉 차도록 --pc(--phone-board-size)를 좌석 폭에서 계산 */
+  const fillBoard=()=>{
+    const seat=document.querySelector('#gameStage .cpu-seat');
+    const hand=el('hand'), cpu=el('cpu');
+    const rectW=e=>e?e.getBoundingClientRect().width:0;
+    const w=Math.min(rectW(seat),rectW(hand),rectW(cpu));
+    if(!w)return null;
+    const gaps=[hand,cpu].map(e=>parseFloat(getComputedStyle(e).columnGap)||2);
+    const gap=Math.min(...gaps);
+    return Math.max(24,Math.floor(((w-gap*4)/5)*100)/100);
+  };
+  let fill=fillBoard();
+  if(fill)gameTable.style.setProperty('--phone-board-size',fill.toFixed(2)+'px');
   if(fits())return;
   const cw=el('gameStage').clientWidth||window.innerWidth;
   let card=Math.min(42,Math.max(28,(cw-36)/6));
-  let board=Math.min(44,Math.max(32,cw*.112));
+  let board=fill??Math.min(44,Math.max(32,cw*.112));
   let cap=Math.min(21,Math.max(15,cw*.052));
   gameTable.classList.add('portrait-tight');
+  fill=fillBoard();
+  if(fill)board=fill;
+  gameTable.style.setProperty('--phone-board-size',board.toFixed(1)+'px');
+  if(fits())return;
   const minCard=24,minBoard=27,minCap=13;
   for(let i=0;i<64&&!fits()&&(card>minCard||board>minBoard||cap>minCap);i++){
     card=Math.max(minCard,card-1.6);
