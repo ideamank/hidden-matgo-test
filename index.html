@@ -1,10 +1,10 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.2.9</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.3.0</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v0.1.89/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091410;color:#f7ecd1;font:16px system-ui,sans-serif}button{font:inherit;cursor:pointer;color:inherit}button:disabled{cursor:default;opacity:.55}button:focus-visible{outline:3px solid #fff;outline-offset:4px}
-main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:3px 0;font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:-.065em}small,.sub{color:#b9c4ac}.version{color:#dbb86d;letter-spacing:.16em}button.control{border:1px solid #82704a;background:#26372b;border-radius:10px;padding:9px 13px}.gold{background:#d9ae63!important;color:#211709!important;font-weight:bold}.table{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a58449;border-radius:20px;margin-top:18px;padding:18px;background:radial-gradient(ellipse at 50% 50%,#265742,#132c22 76%);box-shadow:inset 0 0 0 6px #10251c,0 12px 32px #0006}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center;min-height:102px;padding:8px 0}.board{min-height:190px;border-block:1px solid #e9d69039;margin:12px 0;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 7px);border-radius:10px}.card{width:clamp(46px,7.1vw,64px);height:calc(clamp(46px,7.1vw,64px)*1.42);padding:3px;position:relative;display:grid;place-items:center;border:2px solid #ab412e;border-radius:6px;background:#faebcc;color:#37291a;box-shadow:0 3px 4px #0008}.card:not(:disabled):hover{translate:0 -4px;border-color:#ffe08c}.card:disabled{opacity:1}.card i{font:normal clamp(20px,4vw,34px) Georgia,serif;color:var(--ink,#1d5f49);text-shadow:1px 1px #b9a879}.card small{position:absolute;top:3px;left:4px;color:#6b412d;font-size:10px}.card span{position:absolute;bottom:4px;font-size:9px;color:#604424}.back{background:repeating-linear-gradient(45deg,#202e29 0 6px,#354737 6px 8px);border-color:#be984e;color:#ffe6ac}.back i{color:#f7d797}.sealed{border-color:#f5d782;box-shadow:0 0 19px #edab5b99}.mode{outline:2px solid #f4d482}.actions{justify-content:center;flex-wrap:wrap;margin-top:8px}.status{text-align:center;min-height:48px;margin:10px 0 0;color:#f7e5b4}.rules{margin-top:16px;font-size:13px;line-height:1.6}.scores strong{color:#f5d793}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}.overlay>.card{position:absolute;top:calc(50% + 36px);z-index:2}.overlay[hidden]{display:none}.fx-title{text-align:center;z-index:1;font-weight:900;font-size:clamp(22px,5vw,38px);color:#fff2c3;text-shadow:0 2px 15px #000,0 0 20px var(--glow);background:#101b14de;border:1px solid var(--glow);padding:8px 22px;border-radius:40px;animation:pop .65s both}.overlay::before{content:"";position:absolute;width:min(58vw,290px);aspect-ratio:1;border:3px solid var(--glow);border-radius:50%;box-shadow:0 0 45px var(--glow),inset 0 0 30px var(--glow);animation:ring .7s both}.hiddenFx{--glow:#b99af8}.scanFx{--glow:#7effc9}.missFx{--glow:#8baebd}.revealFx{--glow:#ffbd61}.revealFx::before{animation:burst .75s both;background:repeating-conic-gradient(transparent 0 15deg,#ffdf7f 16deg,transparent 20deg 30deg)}@keyframes pop{0%{opacity:0;transform:scale(.8)}20%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.4)}30%{opacity:1}to{opacity:0;transform:scale(.38)}}@keyframes burst{from{opacity:1;transform:scale(.15) rotate(-15deg)}to{opacity:0;transform:scale(2) rotate(18deg)}}.shown{animation:flip .5s both}@keyframes flip{from{transform:rotateY(90deg);filter:brightness(2)}to{transform:none}}@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.12s!important}}@media(max-width:540px){main{padding:12px}.table{padding:12px}.row{gap:5px}.board{min-height:145px}.line{font-size:13px}.actions{gap:6px}.rules{margin-top:9px}}
+main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{margin:3px 0;font:700 clamp(32px,6vw,56px) Georgia,serif;letter-spacing:-.065em}small,.sub{color:#b9c4ac}.version{color:#dbb86d;letter-spacing:.16em}button.control{border:1px solid #82704a;background:#26372b;border-radius:10px;padding:9px 13px}.gold{background:#d9ae63!important;color:#211709!important;font-weight:bold}.table{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a58449;border-radius:20px;margin-top:18px;padding:18px;background:radial-gradient(ellipse at 50% 50%,#265742,#132c22 76%);box-shadow:inset 0 0 0 6px #10251c,0 12px 32px #0006}.row{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;align-content:center;min-height:102px;padding:8px 0}.board{min-height:190px;border-block:1px solid #e9d69039;margin:12px 0;background:repeating-linear-gradient(45deg,#ffffff06 0 1px,transparent 1px 7px);border-radius:10px}.card{width:clamp(46px,7.1vw,64px);height:calc(clamp(46px,7.1vw,64px)*1.42);padding:3px;position:relative;display:grid;place-items:center;border:2px solid #ab412e;border-radius:6px;background:#faebcc;color:#37291a;box-shadow:0 3px 4px #0008}.card:not(:disabled):hover{translate:0 -4px;border-color:#ffe08c}.card:disabled{opacity:1}.card i{font:normal clamp(20px,4vw,34px) Georgia,serif;color:var(--ink,#1d5f49);text-shadow:1px 1px #b9a879}.card small{position:absolute;top:3px;left:4px;color:#6b412d;font-size:10px}.card span{position:absolute;bottom:4px;font-size:9px;color:#604424}.back{background:repeating-linear-gradient(45deg,#202e29 0 6px,#354737 6px 8px);border-color:#be984e;color:#ffe6ac}.back i{color:#f7d797}.sealed{border-color:#f5d782;box-shadow:0 0 19px #edab5b99}.mode{outline:2px solid #f4d482}.actions{justify-content:center;flex-wrap:wrap;margin-top:8px}.status{text-align:center;min-height:48px;margin:10px 0 0;color:#f7e5b4}.rules{margin-top:16px;font-size:13px;line-height:1.6}.scores strong{color:#f5d793}.overlay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:4;overflow:hidden}.overlay>.card{position:absolute;top:calc(50% + 36px);z-index:2}.overlay[hidden]{display:none}.fx-title{text-align:center;z-index:1;font-weight:900;font-size:clamp(22px,5vw,38px);color:#fff2c3;text-shadow:0 2px 15px #000,0 0 20px var(--glow);background:#101b14de;border:1px solid var(--glow);padding:8px 22px;border-radius:40px;animation:pop .65s both}.overlay::before{content:"";position:absolute;width:min(58vw,290px);aspect-ratio:1;border:3px solid var(--glow);border-radius:50%;box-shadow:0 0 45px var(--glow),inset 0 0 30px var(--glow);animation:ring .7s both}.hiddenFx{--glow:#b99af8}.scanFx{--glow:#7effc9}.missFx{--glow:#8baebd}.revealFx{--glow:#ffbd61}.revealFx::before{animation:burst .75s both;background:repeating-conic-gradient(transparent 0 15deg,#ffdf7f 16deg,transparent 20deg 30deg)}@keyframes pop{0%{opacity:0;transform:scale(.8)}20%,80%{opacity:1;transform:scale(1)}100%{opacity:0}}@keyframes ring{from{opacity:0;transform:scale(1.4)}30%{opacity:1}to{opacity:0;transform:scale(.38)}}@keyframes burst{from{opacity:1;transform:scale(.15) rotate(-15deg)}to{opacity:0;transform:scale(2) rotate(18deg)}}.shown{animation:none}@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.12s!important}}@media(max-width:540px){main{padding:12px}.table{padding:12px}.row{gap:5px}.board{min-height:145px}.line{font-size:13px}.actions{gap:6px}.rules{margin-top:9px}}
 
 .card.front{overflow:hidden;border-color:#9e3429;background:#e8ddbf;padding:0;aspect-ratio:8/13;height:auto}
 .front .art{position:absolute;inset:0;background-size:100% 100%;background-position:center;background-repeat:no-repeat;image-rendering:auto}
@@ -26,8 +26,8 @@ main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.lin
 .capture-group h3{margin:0 0 4px;color:#f4d386;font-size:12px}
 .capture-pile{display:flex;flex-wrap:wrap;gap:2px;min-height:26px;align-content:flex-start}
 .capture .card{width:clamp(17px,3.6vw,30px);flex:0 0 clamp(17px,3.6vw,30px)}
-#hand{padding-top:17px}.card.matchable{translate:0 -7px;border-color:#ffe080;box-shadow:0 0 0 1px #ffe080,0 3px 13px #f3cb507b}
-.card.matchable:hover{translate:0 -11px}.card.targeted{outline:2px solid #ffe080;outline-offset:2px}
+#hand{padding-top:17px}.card.matchable{translate:0 -11px;border-color:#ffe080;box-shadow:0 0 0 1px #ffe080,0 3px 13px #f3cb507b}
+.card.matchable:hover{translate:0 -15px}.card.targeted{outline:2px solid #ffe080;outline-offset:2px}
 .table .row:empty{min-height:0;padding:0}.table .board:empty{min-height:45px;padding:8px}
 #phase{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:3px;text-align:center;color:#f6dea6;font-weight:700}
 #phase .card{width:30px;flex:0 0 30px}
@@ -46,7 +46,19 @@ main{max-width:1000px;margin:auto;padding:24px 18px}header,section,.actions,.lin
 .overlay .reveal-cards .card{width:clamp(35px,8vw,66px)}
 dialog{max-width:min(420px,94vw);background:#153128;color:#fff3d5;border:1px solid #d1b072;border-radius:14px;padding:22px}
 dialog::backdrop{background:#090f0bd9}dialog h2{margin-top:0}dialog select{background:#233e32;color:inherit;font:inherit;padding:6px}
-dialog form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#wallet{color:#efd18b;font-size:13px}
+dialog form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#septemberDialog form,#cupEditDialog form{justify-content:space-between}
+:is(#septemberDialog,#cupEditDialog) form [value=double]{margin-left:auto;background:#b83448;color:#fff5e6;border-color:#f49a9a;font-weight:800}
+#threePpeokDialog{width:min(390px,88vw);box-sizing:border-box;text-align:center;border-color:#f5d18b}
+#threePpeokDialog h2{color:#ffe09a}
+#threePpeokDialog #threePpeokScore{display:block;font-size:clamp(36px,8vw,60px);font-weight:900;color:#ffe19b;margin:8px 0}
+#threePpeokDialog p{line-height:1.4;margin:8px 0}
+#threePpeokDialog form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+#threePpeokDialog button{min-height:44px;font-weight:800}
+#threePpeokDialog [value=double]{background:#493761;border-color:#ad8bc9}
+#threePpeokDialog [value=double]:disabled{opacity:.42;cursor:not-allowed}
+#threePpeokDialog [value=stop]{background:#823346;border-color:#e08d96;color:#fff5e6}
+#wallet{color:#efd18b;font-size:13px}
 
 .shared{position:relative;display:block;margin:4px 0 10px;border:1px solid #e9d69052;border-radius:12px;background:#173d2f;isolation:isolate}
 .shared .board{margin:0;border:0;min-height:145px;padding:10px}
@@ -70,6 +82,7 @@ dialog form{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#wallet{color
 .board .stack-play{position:absolute;inset:auto auto 48% 11%;width:100%;height:auto;z-index:4;box-shadow:0 0 0 2px #ffe795,0 8px 20px #000b}
 .board .discard-play{box-shadow:0 0 0 2px #9ae3c9,0 5px 14px #000a}
 .overlay.celebration{--glow:#ffd976;background:radial-gradient(ellipse,#b06e2c68,transparent 70%)}
+.overlay.celebration.doubleFx{--glow:#c8a7ff;background:radial-gradient(ellipse,#7354a96e,transparent 70%)}
 .overlay.celebration::before{background:repeating-conic-gradient(transparent 0 12deg,#ffd879cc 14deg,transparent 18deg 24deg);animation:burst 1.3s both}
 .overlay.celebration .fx-title{top:24px;font-size:clamp(24px,5vw,40px);box-shadow:0 0 32px var(--glow)}
 .overlay.combo{--glow:#eab4ff}
@@ -297,6 +310,18 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 .board-impact b::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffeed2,#f3915a 55%,#25150d);clip-path:polygon(0 0,15% 17%,25% 3%,37% 24%,53% 13%,64% 32%,80% 23%,100% 30%,80% 31%,64% 44%,52% 24%,37% 37%,24% 15%,15% 32%);transform-origin:left top;animation:board-bomb-crack .32s ease-out both}
 .board-impact.final::before{animation-duration:.52s}
 .board-impact.final b::before{animation-duration:.53s}
+/* Round black cartoon bombs: one, two, then three, around the landing area. */
+.bomb-barrage{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;border-radius:inherit}
+.barrage-bomb{position:absolute;left:var(--bx);top:var(--by);width:clamp(26px,8.7%,70px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
+.barrage-shell{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 24%,#777 0%,#303038 19%,#111116 55%,#020205 90%);border:1px solid #646167;box-shadow:inset -4px -6px 9px #0009,0 3px 6px #0009;opacity:0;animation:barrage-shell var(--bomb-life) var(--bomb-delay) both}
+.barrage-shell::before{content:"";position:absolute;width:30%;height:35%;left:60%;top:-21%;border:3px solid #b39764;border-bottom:0;border-left:0;border-radius:50%;transform:rotate(18deg)}
+.barrage-shell::after{content:"";position:absolute;left:88%;top:-25%;width:22%;aspect-ratio:1;background:#fff8ba;clip-path:polygon(50% 0,61% 38%,100% 23%,73% 55%,100% 90%,60% 76%,50% 100%,37% 72%,0 86%,27% 50%,0 17%,37% 35%);filter:drop-shadow(0 0 4px #ff7620)}
+.barrage-flash{position:absolute;inset:-34%;opacity:0;background:radial-gradient(circle,#fffbd1 0 12%,#ffdc60 19%,#ff8b27 39%,#d54a17 59%,transparent 72%);clip-path:polygon(50% 0,59% 23%,79% 7%,77% 33%,100% 26%,85% 48%,100% 63%,73% 65%,86% 94%,59% 79%,50% 100%,39% 79%,13% 93%,27% 65%,0 68%,15% 48%,0 27%,25% 32%,22% 7%,41% 23%);animation:barrage-burst var(--burst-life) var(--burst-delay) ease-out both}
+.barrage-ring{position:absolute;inset:-6%;border:3px solid #ffca61;border-radius:50%;opacity:0;animation:barrage-ring var(--burst-life) var(--burst-delay) ease-out both}
+@keyframes barrage-shell{0%{opacity:0;transform:scale(.35) translateY(-25%)}30%,80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.16)}}
+@keyframes barrage-burst{0%{opacity:0;transform:scale(.4)}18%{opacity:1;transform:scale(1.2)}55%{opacity:.9;transform:scale(1.45)}100%{opacity:0;transform:scale(1.8)}}
+@keyframes barrage-ring{0%{opacity:.9;transform:scale(.45)}100%{opacity:0;transform:scale(2.4)}}
+@media(prefers-reduced-motion:reduce){.barrage-shell,.barrage-flash,.barrage-ring{animation:none}.barrage-shell{opacity:1;transform:none}.barrage-flash{opacity:.45;transform:scale(1)}.barrage-ring{display:none}}
 @keyframes board-bomb-flash{0%{opacity:1}100%{opacity:0}}
 @keyframes board-bomb-crack{0%{opacity:1;transform:scaleX(.12)}35%,65%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.board-impact::before{display:none}.board-impact b::before{animation:none;opacity:.68}}
@@ -354,17 +379,25 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 #gameStage .player-profile .records{font-size:clamp(9px,1.15vw,15px);line-height:1.24}
 #gameStage #account{font-size:inherit}
 @media(min-width:850px){#gameStage .table{grid-template-columns:clamp(136px,15vw,215px) minmax(0,1fr) clamp(125px,20vw,245px)}}
-#rulesDialog{width:min(920px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;padding:clamp(12px,2.2vw,28px)}
-#rulesDialog h2{margin:0 0 10px;font-size:clamp(20px,3vw,28px)}
-.hidden-guide-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.hidden-guide-rules section{display:block;min-width:0;margin:0;background:#102b23;border:1px solid #887346;border-radius:10px;padding:clamp(8px,1.4vw,16px)}
-.hidden-guide-rules h3{color:#ffe3a0;margin:0 0 6px;font-size:clamp(15px,2vw,21px);line-height:1.25;word-break:keep-all}
-.hidden-guide-rules ul{margin:0;padding-left:1.08em;color:#e6e4cc;font-size:clamp(13px,1.65vw,17px);line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
-.hidden-guide-rules li+li{margin-top:3px}
-#rulesDialog footer{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
-#rulesDialog footer .rights{margin:0;font-size:12px}
-@media(max-width:470px) and (min-height:460px){.hidden-guide-rules{grid-template-columns:1fr;gap:5px}.hidden-guide-rules h3{margin-bottom:3px}}
-@media(max-height:550px){#rulesDialog{padding:10px}#rulesDialog h2{margin-bottom:6px}.hidden-guide-rules{gap:5px}.hidden-guide-rules section{padding:6px}.hidden-guide-rules h3{margin-bottom:3px}.hidden-guide-rules ul{font-size:clamp(12px,1.6vw,15px);line-height:1.3}#rulesDialog footer{margin-top:6px}}
+#rulesDialog{width:min(1100px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;box-sizing:border-box;padding:clamp(14px,2.4vw,30px);border-color:#dbbb7b;box-shadow:0 16px 65px #0009}
+#rulesDialog h2{margin:0 0 13px;font-size:clamp(23px,3.5vw,34px);font-weight:900;color:#fff3d5}
+.hidden-guide-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hidden-guide-rules section{display:block;min-width:0;margin:0;border:1px solid var(--guide-border);border-radius:13px;padding:clamp(12px,1.65vw,20px);background:var(--guide-bg);box-shadow:inset 0 1px 0 #ffffff12}
+.hidden-guide-rules .guide-hidden{--guide-border:#9d83cc;--guide-accent:#e5c6ff;--guide-bg:linear-gradient(135deg,#35294d,#222b42)}
+.hidden-guide-rules .guide-scan{--guide-border:#65b9b4;--guide-accent:#a5f4e2;--guide-bg:linear-gradient(135deg,#174944,#18333c)}
+.hidden-guide-rules .guide-rainbow{--guide-border:#e4b954;--guide-accent:#593300;--guide-bg:linear-gradient(125deg,#ffe49a,#e9b94d 65%,#f6d679)}
+.hidden-guide-rules .guide-special{--guide-border:#d89d6c;--guide-accent:#ffe1a1;--guide-bg:linear-gradient(135deg,#55364a,#443b30)}
+.hidden-guide-rules h3{color:var(--guide-accent);margin:0 0 9px;font-size:clamp(18px,2.3vw,25px);font-weight:900;line-height:1.25;word-break:keep-all}
+.hidden-guide-rules ul{margin:0;padding-left:1.13em;color:#f0eedd;font-size:clamp(14px,1.72vw,19px);line-height:1.48;word-break:keep-all;overflow-wrap:anywhere}
+.hidden-guide-rules li::marker{color:var(--guide-accent)}
+.hidden-guide-rules li+li{margin-top:5px}
+.hidden-guide-rules strong{color:var(--guide-accent);font-weight:900}
+.hidden-guide-rules .guide-rainbow ul{color:#4a3214}.hidden-guide-rules .guide-rainbow strong{color:#9b2516}.hidden-guide-rules .guide-special .guide-reward{color:#a8f7dc}
+#rulesDialog footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px}
+#rulesDialog footer .rights{margin:0;font-size:13px}
+#rulesDialog footer button{min-height:40px;min-width:80px;font-weight:800}
+@media(max-width:560px) and (orientation:portrait){.hidden-guide-rules{grid-template-columns:1fr;gap:8px}.hidden-guide-rules section{padding:12px}.hidden-guide-rules h3{margin-bottom:6px}}
+@media(max-height:650px) and (min-width:561px){#rulesDialog{padding:clamp(10px,1.8vw,22px)}#rulesDialog h2{margin-bottom:9px;font-size:clamp(20px,3vw,29px)}.hidden-guide-rules{gap:8px}.hidden-guide-rules section{padding:clamp(8px,1.2vw,14px)}.hidden-guide-rules h3{font-size:clamp(16px,2.1vw,22px);margin-bottom:5px}.hidden-guide-rules ul{font-size:clamp(12px,1.6vw,16px);line-height:1.38}.hidden-guide-rules li+li{margin-top:3px}#rulesDialog footer{margin-top:8px}}
 #gameStage main{height:100%;transform:translateX(-50%)}
 #gameStage .table{--play-card:clamp(22px,min(7.1cqh,5.1cqw),69px);--taken-card:clamp(24px,min(5.5cqh,4.2cqw),47px);height:100%;min-height:0;padding:clamp(4px,1.15cqh,12px);gap:clamp(4px,1.2cqh,12px);grid-template-rows:auto minmax(0,1fr) minmax(0,1.12fr) auto minmax(0,1fr) auto}
 #gameStage .table #cpu,#gameStage .table #hand{min-height:0;height:100%;box-sizing:border-box;flex-wrap:nowrap;overflow:auto;justify-content:safe center;padding:8px 4px;gap:clamp(3px,.55cqw,8px)}
@@ -511,7 +544,463 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 .coinGold .reward-confetti i{border-radius:50%;box-shadow:0 0 8px #ffd641;animation-duration:2.2s}
 @keyframes reward-spark{0%{opacity:1;transform:scale(.25)}72%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(210deg) scale(1.15)}}
 
+#gameStage .level-progress{grid-column:1/-1;min-width:0;display:grid;gap:3px;align-content:center;font-size:clamp(9px,min(1.05cqw,1.8cqh),14px);line-height:1.12;font-variant-numeric:tabular-nums}
+#gameStage .level-line{display:flex;align-items:center;justify-content:space-between;gap:3px;white-space:nowrap}
+#gameStage .level-line .level-number{color:#ffdb85;font-weight:800}
+#gameStage .level-line .level-points{color:#d7ead5;text-align:right}
+#gameStage .level-meter{display:block;width:100%;height:clamp(4px,.85cqh,8px);border:1px solid #8d9c6d;border-radius:8px;overflow:hidden;background:#091d19;appearance:none}
+#gameStage .level-meter::-webkit-progress-bar{background:#091d19}
+#gameStage .level-meter::-webkit-progress-value{background:linear-gradient(90deg,#6aaf6e,#dfd779);border-radius:8px;transition:width .35s ease}
+#gameStage .level-meter::-moz-progress-bar{background:#a9d879;border-radius:8px}
+#gameStage .player-profile .level-progress{align-self:center}
+#resultLevel{margin:7px 0;color:#d4eea7;font-weight:800;font-size:clamp(13px,2.3vw,17px)}
+#resultLevel.level-up{color:#ffe294;text-shadow:0 0 12px #db993e}
+@media(max-height:560px){#gameStage .level-progress{gap:2px;font-size:clamp(8px,1.7cqh,11px)}#gameStage .player-profile .records{gap:1px}#gameStage .level-meter{height:4px}}
+#gameStage .info-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+#gameStage #settingsButton{grid-column:1/-1}
+@media(min-width:681px){#gameStage .info-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr)}#gameStage #settingsButton{grid-column:auto}}
+#settingsDialog{width:min(620px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;padding:clamp(16px,3vw,30px);box-sizing:border-box}
+#settingsDialog #settingsTitle{font-size:clamp(26px,4vw,34px);margin:0 0 14px;font-weight:900}
+.speed-options{border:0;padding:0;min-width:0;margin:12px 0 16px;display:grid;gap:12px}
+.speed-options legend{font-size:clamp(18px,2.8vw,24px);font-weight:900;color:#ffe1a0;margin-bottom:10px}
+.speed-options label{--speed-edge:#4d9b7d;--speed-accent:#baf8d1;--speed-idle:linear-gradient(120deg,#1b5141,#224435);--speed-active:linear-gradient(120deg,#327e54,#20563e);--speed-glow:#63e2a5;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:5px 14px;border:2px solid var(--speed-edge);border-radius:12px;background:var(--speed-idle);padding:clamp(12px,2vw,17px);cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s;box-shadow:inset 0 1px 0 #ffffff12}
+.speed-options label:has(input[value="fast"]){--speed-edge:#619cda;--speed-accent:#d0edff;--speed-idle:linear-gradient(120deg,#244d77,#1b3659);--speed-active:linear-gradient(120deg,#2b75bd,#254f91);--speed-glow:#63bdff}
+.speed-options label:has(input[value="rapid"]){--speed-edge:#b96e71;--speed-accent:#ffddbc;--speed-idle:linear-gradient(120deg,#723637,#542737);--speed-active:linear-gradient(120deg,#b84638,#802b43);--speed-glow:#ff9a65}
+.speed-options label:has(input:checked){border-color:var(--speed-accent);background:var(--speed-active);box-shadow:inset 0 0 0 1px var(--speed-accent),0 0 13px color-mix(in srgb,var(--speed-glow) 48%,transparent)}
+.speed-options label:has(input:checked)::after{content:"✓";grid-column:3;grid-row:1/3;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--speed-accent);color:#10241f;font-weight:950;font-size:18px}
+.speed-options label:has(input:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.speed-options input{accent-color:var(--speed-glow);grid-row:1/3;grid-column:1;width:19px;height:19px;margin:0}
+.speed-options strong{grid-column:2;font-size:clamp(19px,3.4vw,25px);line-height:1.18;color:#fff6e2}
+.speed-options small{grid-column:2;font-size:clamp(15px,2.5vw,18px);line-height:1.25;color:#e9eef0}
+#settingsDialog p.sub{font-size:clamp(15px,2.55vw,18px);line-height:1.45;color:#d3e4d8;margin:12px 0}
+#settingsDialog form{justify-content:center;margin:14px 0 0}
+#settingsDialog form button{min-width:125px;min-height:46px;font-size:19px;font-weight:800;padding:10px 24px}
+@media(max-height:590px){
+ #settingsDialog{padding:clamp(12px,2.2vh,20px)}
+ #settingsDialog #settingsTitle{margin-bottom:7px;font-size:25px}
+ .speed-options{gap:8px;margin:6px 0 9px}
+ .speed-options legend{margin-bottom:6px;font-size:19px}
+ .speed-options label{padding:10px 13px;gap:3px 10px}
+ .speed-options strong{font-size:20px}.speed-options small{font-size:15px}
+ #settingsDialog p.sub{margin:8px 0;font-size:15px}
+ #settingsDialog form{margin-top:8px}
+ #settingsDialog form button{min-height:40px;padding:7px 20px;font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.speed-options label{transition:none}}
+#matchSetup{width:min(440px,94vw);max-height:90dvh;overflow:auto}
+#matchSetup .ai-choice{border:0;margin:0;padding:0;display:grid;gap:5px}
+#matchSetup .ai-choice legend{color:#ffdd8a;font-weight:800;margin-bottom:6px}
+#matchSetup .ai-choice label{display:grid;grid-template-columns:auto auto 1fr;gap:8px;align-items:center;background:#203a30;border:1px solid #82704a;border-radius:8px;padding:7px 9px;cursor:pointer}
+#matchSetup .ai-choice label:has(input:checked){background:#3b5139;border-color:#f4d188}
+#matchSetup .ai-choice input{accent-color:#d9ae63}
+#matchSetup .ai-emoji{font-size:26px;line-height:1}
+#matchSetup .ai-choice strong,#matchSetup .ai-choice small{display:block;text-align:left}
+#matchSetup .ai-choice small{color:#d5d3bb;font-size:12px;line-height:1.25}
+#matchSetup{width:min(540px,94vw)}
+#matchSetup .match-choices{border:0;margin:0;padding:0;min-width:0}
+#matchSetup .match-choices legend{color:#ffdd8a;font-weight:800;margin-bottom:6px}
+#matchSetup .match-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#matchSetup .match-options label{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;border:1px solid #82704a;border-radius:8px;padding:8px 2px;min-height:42px;text-align:center;cursor:pointer;background:#203a30;line-height:1.15}
+#matchSetup .match-options input{position:absolute;opacity:0;width:1px;height:1px}
+#matchSetup .match-options label:has(input:checked){background:#d9ae63;color:#211709;border-color:#ffe7a1;box-shadow:0 0 12px #d9ae6352}
+#matchSetup .match-options label:has(input:focus-visible){outline:2px solid #fff0bb;outline-offset:2px}
+#matchSetup .match-options label:has(input:disabled){opacity:.47;cursor:not-allowed;filter:grayscale(.7)}
+#matchSetup .match-options strong{font-size:clamp(12px,3.2vw,16px);white-space:nowrap}
+#matchSetup .match-options small{font-size:clamp(9px,2.4vw,12px);color:inherit;white-space:nowrap}
+#roomBalance{margin:0 0 6px;font-size:12px;color:#d5e9c7}
+#resultRoom{color:#ffde90;font-weight:800}
+#resultDialog #resultExit[hidden],#resultRoom[hidden]{display:none!important}
+#resultDialog form{gap:8px;flex-wrap:wrap}
+@media(max-width:360px){#matchSetup .match-options{gap:3px}#matchSetup .match-options label{padding-inline:1px}}
 
+#gameStage .streak-record{color:#ffdc8a;white-space:nowrap;line-height:1.1;font-weight:700}
+#resultStreak{padding:8px;border:1px solid #c49154;border-radius:8px;margin:8px 0;background:#452e20;color:#ffe4aa;font-weight:900}
+#resultStreak[hidden]{display:none}
+#resultStreak.streak-3{box-shadow:0 0 15px #f88b3355;color:#ffe0a0}
+#resultStreak.streak-5{background:linear-gradient(110deg,#30477a,#20334e);border-color:#ffd871;box-shadow:0 0 22px #ffdc6255}
+#resultStreak.streak-10{background:linear-gradient(120deg,#273b71,#45306d,#1a4a5c);border-color:#fff2a0;box-shadow:0 0 25px #f5a5ff88;animation:streak-flash .8s ease-out 2}
+@keyframes streak-flash{50%{filter:brightness(1.45)}}
+
+/* Phone layouts: original card art at native aspect ratio, no desktop-scale transform. */
+@media (max-width:849px) and (orientation:portrait){
+  #gameViewport{position:fixed;inset:0;padding:3px;display:block;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain}
+  #gameStage{container-type:inline-size;height:auto;min-height:100%}
+  #gameStage main{position:relative;left:0;top:0;transform:none;height:auto;width:100%}
+  #gameStage .table{--space:4px;--phone-card:clamp(44px,18cqw,70px);--phone-board:clamp(39px,12.5cqw,61px);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto auto auto auto auto auto;gap:4px;padding:5px;min-height:0;height:auto;border-radius:12px;align-items:stretch;overflow:visible}
+  #gameStage .top-rail{grid-area:1/1;display:grid;grid-template-columns:75px minmax(0,1fr);align-items:stretch;gap:4px}
+  #gameStage #gameInfo{display:grid;place-items:center;padding:2px}
+  #gameStage #gameInfo h1{font-size:17px}
+  #gameStage #gameInfo .version{font-size:9px}
+  #gameStage .table .player-profile{display:grid;grid-template-columns:24px minmax(0,.8fr) minmax(0,1.2fr);grid-template-rows:auto auto auto;gap:2px 5px;padding:4px 6px;font-size:14px;align-items:center;overflow:visible}
+  #gameStage .player-profile .avatar{grid-area:1/1;line-height:22px;font-size:20px}
+  #gameStage .player-profile :is(#cpuName,#account){grid-area:1/2;font-size:14px;font-weight:700}
+  #gameStage .player-profile .bank{grid-area:1/3;display:flex;justify-content:flex-end;gap:3px;align-items:center;font-size:11px;white-space:nowrap}
+  #gameStage .player-profile .bank-label{display:none}
+  #gameStage .player-profile .bank strong{font-size:13px}
+  #gameStage .player-profile .level-progress{grid-area:2/1/3/4;font-size:11px;gap:2px}
+  #gameStage .level-meter{height:5px}
+  #gameStage .player-profile .records{grid-area:3/1/4/4;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding-top:2px;font-size:10px}
+  #gameStage .record-row{display:flex;gap:3px;white-space:nowrap}
+  #gameStage .streak-record{font-size:11px}
+  #gameStage #cpuLine{grid-area:2/1}
+  #gameStage #youLine{grid-area:6/1}
+  #gameStage .table .line{font-size:13px;min-height:18px;padding:0 2px;gap:4px}
+  #gameStage #seriesStatus,#gameStage #round{font-size:11px}
+  #gameStage .cpu-seat{grid-area:3/1;height:auto;grid-template-rows:auto auto;gap:0}
+  #gameStage .you-seat{grid-area:8/1;height:auto;grid-template-rows:auto auto;gap:0}
+  #gameStage .seat-play #cpu{height:auto;min-height:0;max-height:none;gap:3px;flex-wrap:wrap;justify-content:center;padding:4px 0}
+  #gameStage .table #cpu>.card{width:clamp(20px,8cqw,38px);flex:0 0 clamp(20px,8cqw,38px);height:auto}
+  #gameStage .table #cpu>.card i{font-size:13px}
+  #gameStage .seat-play #hand{height:auto;min-height:0;gap:5px 5px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;padding:5px 0;overflow:visible}
+  #gameStage .table #hand>.card{width:var(--phone-card);flex:0 0 var(--phone-card);height:auto}
+  #gameStage .seat-effects:empty,#gameStage #youSeatEffects:has(>#hiddenArmedNotice[hidden]):not(:has(.profile-bonus,#hiddenResults:not([hidden]),#overlay:not([hidden]))){display:none}
+  #gameStage .seat-play .seat-effects{height:auto;min-height:0}
+  #gameStage #youSeatEffects #hiddenArmedNotice{position:relative;inset:auto;transform:none;width:auto;font-size:13px;padding:4px}
+  #gameStage #cpuEat{grid-area:4/1}
+  #gameStage #youEat{grid-area:7/1}
+  #gameStage .table .capture{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0;padding:2px;height:auto;min-height:0;overflow:visible}
+  #gameStage .capture .capture-group{display:flex;flex-direction:column;min-width:0;gap:1px;padding:2px;align-items:stretch;overflow:hidden}
+  #gameStage .capture .capture-group h3{font-size:11px;margin:0}
+  #gameStage .capture .capture-pile{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;min-height:0;padding:2px;scrollbar-width:thin}
+  #gameStage .table .capture .card{width:32px;flex:0 0 32px;height:auto}
+  #gameStage .table .capture .card.special-pick-card{width:42px;flex-basis:42px}
+  #gameStage .table #missionBox{grid-area:5/1;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;align-self:stretch;gap:1px 7px;padding:4px 7px;margin:0;max-height:none;overflow:visible;justify-content:stretch}
+  #gameStage #missionBox[hidden]{display:none}
+  #gameStage #missionBox strong{font-size:13px}
+  #gameStage #missionBox small{font-size:14px}
+  #gameStage #missionBox .mission-progress{grid-column:1;grid-row:3;font-size:10px}
+  #gameStage #missionBox .mission-cards{grid-column:2;grid-row:1/4;display:flex;align-items:center;width:auto;gap:3px}
+  #gameStage #missionBox .card{width:36px;max-width:none}
+  #gameStage .table .shared{grid-area:6/1;grid-row:6;display:block;height:auto;min-height:0;overflow:visible;margin:0}
+  /* Place board between mission and the player's score. */
+  #gameStage #youLine{grid-area:7/1}
+  #gameStage #youEat{grid-area:8/1}
+  #gameStage .you-seat{grid-area:9/1}
+  #gameStage .bottom-rail{grid-area:10/1;height:auto;grid-template-rows:auto auto;gap:4px}
+  #gameStage .board-with-special{display:grid;grid-template-columns:45px minmax(0,1fr);grid-template-rows:auto auto;min-height:0;height:auto;gap:4px;padding:4px;position:relative}
+  #gameStage #drawPile{grid-area:1/1;font-size:10px}
+  #gameStage #drawPileCards{width:35px}
+  #gameStage .table #drawPileCards>.card{width:100%;height:100%}
+  #gameStage .table #board{grid-area:1/2;min-height:calc(var(--phone-board)*1.625*2 + 8px);height:auto;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:4px;padding:3px;overflow:visible}
+  #gameStage .table #board>.card,#gameStage .table #board .ppeok-stack>.card{width:var(--phone-board);flex:0 0 var(--phone-board);height:auto}
+  #gameStage .board-with-special #boardGuidance{grid-area:2/1/3/3;display:block;max-height:none;overflow:visible}
+  #gameStage #boardGuidance #phase,#gameStage #boardGuidance .status,#gameStage #boardGuidance #specialPickGuide,#gameStage #boardGuidance .capture-prompt{font-size:12px;padding:2px;line-height:1.25}
+  #gameStage #openingOrder:not([hidden]){grid-area:1/1/3/3;position:relative;inset:auto;height:auto;min-height:210px;z-index:3;background:#183b2e}
+  #gameStage .board-with-special:has(#openingOrder:not([hidden])) :is(#board,#drawPile,#boardGuidance){display:none}
+  #gameStage #openingOrder h2{font-size:15px}
+  #gameStage #openingOrderStatus{font-size:12px}
+  #gameStage #openingCards{height:168px}
+  #gameStage .player-controls{grid-template-columns:1fr;gap:4px}
+  #gameStage .player-controls .actions{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:4px}
+  #gameStage .player-controls .actions button{font-size:15px;min-height:43px;padding:5px}
+  #gameStage .info-actions{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  #gameStage .info-actions button{font-size:12px;min-height:34px;padding:4px}
+  #gameStage #settingsButton{grid-column:auto}
+  #gameStage .front small{font-size:11px;left:2px;bottom:2px}
+  #goDialog{inset:0;margin:auto;width:min(94vw,370px);max-width:94vw;max-height:94dvh;overflow:auto}
+  #gameStage .table .slot,#gameStage .table .scan-empty{min-height:0}
+}
+@media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage .table{grid-template-columns:clamp(100px,19vw,168px) minmax(0,1fr) clamp(90px,17vw,155px);--space:3px;--score-row:18px;--play-card:clamp(25px,4.7vw,47px);--taken-card:30px;padding:4px}
+ #gameStage .cpu-seat{grid-template-rows:minmax(0,1fr) auto}
+ #gameStage .you-seat{grid-template-rows:auto minmax(0,1fr)}
+ #gameStage .seat-effects:empty,#gameStage #youSeatEffects:has(>#hiddenArmedNotice[hidden]):not(:has(.profile-bonus,#hiddenResults:not([hidden]),#overlay:not([hidden]))){display:none}
+ #gameStage .table #cpu,#gameStage .table #hand{gap:4px;padding:3px 1px}
+ #gameStage .board-with-special{grid-template-columns:38px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:2px;padding:2px}
+ #gameStage #boardGuidance{grid-area:2/1/3/3;display:flex;flex-wrap:wrap}
+ #gameStage #boardGuidance #phase,#gameStage #boardGuidance .status{font-size:10px;padding:0}
+ #gameStage .table #drawPileCards{width:30px}
+ #gameStage .table #drawPileCards>.card{width:100%;height:100%}
+ #gameStage .table #hand>.card{width:clamp(28px,calc((100% - 40px)/10),48px);flex-basis:clamp(28px,calc((100% - 40px)/10),48px)}
+ #gameStage .table #cpu>.card{width:clamp(22px,calc((100% - 40px)/10),36px);flex-basis:clamp(22px,calc((100% - 40px)/10),36px)}
+ #gameStage .table #cpu,#gameStage .table #hand{overflow-x:auto;flex-wrap:nowrap;justify-content:safe center}
+ #gameStage .player-profile .records{font-size:10px}
+ #gameStage .player-profile .bank strong{font-size:13px}
+ #gameStage .player-controls .actions button{font-size:12px;min-height:30px}
+ #gameStage .info-actions button{font-size:10px;min-height:23px}
+ #gameStage .table .capture{overflow:auto}
+ #gameStage .table .capture .card{width:28px;flex-basis:28px}
+}
+
+@media (max-width:849px) and (orientation:portrait){
+ #gameStage .bottom-rail,#gameStage .player-controls{display:contents}
+ #gameStage .player-controls .actions{grid-area:9/1}
+ #gameStage .you-seat{grid-area:10/1}
+ #gameStage #youProfile{grid-area:11/1}
+ #gameStage .info-actions{grid-area:12/1}
+ #gameStage .table #board{min-height:calc(var(--phone-board)*1.625*2 + 8px)}
+ #gameStage .table #cpu:not(:has(.card)),#gameStage .table #hand:not(:has(.card)){padding:0}
+}
+@media (max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage .top-rail{gap:2px}
+ #gameStage #gameInfo{padding:2px}
+ #gameStage #gameInfo h1{font-size:18px}
+ #gameStage .table .player-profile{grid-template-columns:18px minmax(0,1fr);gap:1px 3px;padding:3px;font-size:12px;overflow:visible}
+ #gameStage .player-profile .avatar{grid-row:1;line-height:17px;font-size:16px}
+ #gameStage .player-profile .bank{grid-column:1/-1;display:block;line-height:1.02}
+ #gameStage .player-profile .bank-label{display:none}
+ #gameStage .player-profile .bank strong{font-size:12px}
+ #gameStage .player-profile .records{font-size:9px;gap:1px;padding-top:2px}
+ #gameStage .level-progress{font-size:9px;gap:1px}
+ #gameStage .level-meter{height:4px}
+ #gameStage .player-controls{grid-template-columns:1fr;grid-template-rows:auto auto;gap:2px}
+ #gameStage .bottom-rail{grid-area:3/1/6/2;height:auto;align-self:end;grid-template-rows:auto auto;gap:2px;align-content:end;z-index:2}
+ #gameStage .player-controls .actions{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto;gap:2px}
+ #gameStage .player-controls .actions button{font-size:10px;min-height:24px;white-space:normal;line-height:1.05;padding:2px}
+ #gameStage .info-actions button{font-size:9px;min-height:19px;padding:1px}
+ #gameStage .table #missionBox{align-self:start;gap:2px;padding:3px;margin:0;overflow:visible}
+ #gameStage #missionBox strong,#gameStage #missionBox small{font-size:12px;line-height:1.1}
+ #gameStage #missionBox .mission-progress{font-size:9px}
+ #gameStage #missionBox .mission-cards .card{width:100%;max-width:32px}
+ #gameStage .table #drawPile{font-size:10px}
+}
+
+/* Stable, decoded faces throughout reveals and temporary placement stacks. */
+.front img.art{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none;border-radius:inherit}
+.card.front > .art{pointer-events:none}
+#gameStage .board .card:is(.stack-play,.discard-play,.placement-target,.shown):hover{translate:none}
+#gameStage .board .card.stack-play{width:100%;height:auto;aspect-ratio:8/13}
+
+/* Prevent resampling and compositor flicker from card resizing/hover animations. */
+.front canvas.art{display:block;width:100%;height:100%;pointer-events:none;border-radius:inherit;image-rendering:auto}
+#gameStage .card{transition:none}
+#gameStage #board .card:not(.scan-choice):not(.capture-choice):hover{translate:none}
+
+/* Celebration layer is independent of the table and all card canvases. */
+#partyLayer{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;overflow:hidden;pointer-events:none;z-index:9999;color:white;box-sizing:border-box}
+#partyLayer[hidden]{display:none!important}
+#partyLayer:not([hidden]){display:block}
+#partyLayer canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#partyBanner{position:absolute;top:max(10px,env(safe-area-inset-top));left:50%;width:max-content;max-width:92vw;box-sizing:border-box;transform:translateX(-50%);text-align:center;padding:9px 20px 11px;border:1px solid var(--party-color);border-radius:16px;background:#10221ef2;box-shadow:0 0 22px var(--party-color);color:var(--party-color);font-weight:900;font-size:clamp(18px,calc(4.2vw + var(--party-tier)*2px),calc(24px + var(--party-tier)*5px));line-height:1.1;text-shadow:0 0 12px var(--party-color);animation:party-enter .28s cubic-bezier(.2,.7,.25,1) both}
+#partyBanner small{display:block;color:#fff8df;font-size:clamp(11px,2.8vw,15px);margin-top:6px;letter-spacing:.03em;text-shadow:none}
+@keyframes party-enter{from{opacity:0;transform:translate(-50%,-9px) scale(.88)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+#resultAchievement{border:1px solid #b8a5ec;color:#eee2ff;background:#302745;border-radius:8px;padding:8px;margin:8px 0;font-weight:800;font-size:clamp(13px,2.3vw,16px)}
+#resultAchievement[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){#partyLayer canvas{display:none}#partyBanner{animation:none}}
+
+/* Larger, readable result; fit the entire settlement to short viewports. */
+#resultDialog{width:min(1180px,calc(100vw - 12px));max-width:none;max-height:calc(100dvh - 12px);padding:clamp(12px,2.2vw,24px);overflow:hidden;box-sizing:border-box}
+#resultFit{min-width:0;line-height:1.28}
+#resultTitle{font-size:clamp(25px,5.1vw,40px);margin:0 0 12px;font-weight:900}
+#resultDialog .result-values{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px}
+#resultDialog .result-values div{position:relative;overflow:hidden;padding:12px 6px;min-width:0;border:1px solid #a68d513c}
+#resultDialog .result-values span{font-size:clamp(14px,3vw,20px);white-space:normal}
+#resultDialog .result-values strong{font-size:clamp(28px,6.2vw,52px);line-height:1.12;overflow-wrap:anywhere;letter-spacing:-.035em;font-weight:900}
+#resultDialog #resultPoints{white-space:nowrap}
+#resultDialog.win .result-values strong{color:#fff0b6;text-shadow:0 0 10px #e5ab3870;animation:win-number-glow 1.7s ease-in-out 4}
+#resultDialog.win .result-values div::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#fff9cc50 46%,transparent 65%);transform:translateX(-120%);animation:win-number-sweep 1.8s ease-in-out 4}
+@keyframes win-number-glow{50%{text-shadow:0 0 16px #ffe6a0,0 0 25px #f6bd3e;color:#fffbe1}}
+@keyframes win-number-sweep{35%,100%{transform:translateX(120%)}}
+#resultDialog #resultDetail,#resultDialog #resultRoom,#resultDialog #resultLevel,#resultDialog #resultAchievement{margin:7px 0;font-size:clamp(14px,3vw,20px);line-height:1.25}
+#resultDialog #resultAchievement{padding:5px 8px}
+#resultDialog #resultStreak{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:7px;padding:9px 8px;min-height:54px;margin:9px 0}
+#resultDialog #resultStreak[hidden]{display:none!important}
+#resultStreak .streak-claps{display:flex;align-items:center;gap:1px;font-size:clamp(15px,3vw,30px);white-space:nowrap;line-height:1;flex-shrink:0}
+#resultStreak .streak-claps span{display:inline-flex;width:1.14em;height:1.14em;flex:none;filter:drop-shadow(0 2px 2px #0006);animation:clap-bounce .65s ease-in-out 5 alternate}
+#resultStreak .streak-claps:last-child{transform:scaleX(-1)}
+#resultStreak .streak-claps span:nth-child(2){animation-delay:.12s}
+#resultStreak .streak-claps span:nth-child(3){animation-delay:.24s}
+#resultStreak .streak-text{display:grid;gap:3px;justify-items:center;min-width:0;overflow-wrap:anywhere}
+#resultStreak .streak-current{font-size:clamp(16px,3.5vw,28px);line-height:1.16;color:#ffdf89;font-weight:900}
+#resultStreak .streak-bonus{font-size:clamp(13px,2.7vw,21px);color:#fff4ce;line-height:1.18;font-weight:800}
+@keyframes clap-bounce{to{transform:translateY(-3px) rotate(-9deg) scale(1.08)}}
+#resultSettlements{display:grid;grid-template-columns:1fr;gap:7px;min-width:0}
+#resultDialog .settlement{margin:4px 0 0;padding:7px 0 0;min-width:0}
+#resultDialog .settlement h3{font-size:clamp(16px,3.1vw,22px);margin:0 0 6px;font-weight:900}
+#resultDialog .settlement dl{grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:3px 8px;font-size:clamp(14px,2.8vw,19px);line-height:1.22}
+#resultDialog .settlement dt,#resultDialog .settlement dd{min-width:0;overflow-wrap:anywhere}
+#resultDialog .settlement .result-total{margin:3px 0 0;padding-top:5px;font-size:clamp(15px,3.2vw,22px);font-weight:900}
+#resultDialog .settlement .settlement-sum{font-size:clamp(16px,3.5vw,24px);font-weight:900;color:#ffe09a}
+#resultDialog .settlement .settlement-sum.loss-line{color:#ffa3a8}
+#resultDialog .settlement .balance-line{font-size:clamp(20px,4.3vw,32px);padding-top:8px;line-height:1.19;color:#fff1bc;font-weight:900}
+#resultDialog form{margin:14px 0 0;gap:12px;flex-wrap:nowrap}
+#resultDialog form button{padding:12px 22px;font-size:clamp(17px,3.7vw,24px);min-height:48px;font-weight:900;flex:1;max-width:300px;line-height:1.16}
+#partyBanner[hidden]{display:none!important}
+@media (min-width:620px),(orientation:landscape) and (min-width:460px){
+ #resultSettlements{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px}
+ #resultDialog .settlement dl{font-size:clamp(15px,1.65vw,19px)}
+ #resultDialog .settlement .balance-line{font-size:clamp(22px,2.7vw,32px)}
+}
+@media (max-width:500px){
+ #resultDialog{padding:10px}
+ #resultTitle{margin-bottom:8px}
+ #resultDialog .result-values div{padding:8px 4px}
+ #resultDialog #resultStreak{gap:4px;padding:7px 4px;min-height:50px}
+ #resultStreak .streak-claps{font-size:clamp(12px,3.6vw,20px)}
+ #resultDialog form{gap:8px}
+ #resultDialog form button{padding:9px 6px;min-height:46px}
+}
+@media(prefers-reduced-motion:reduce){
+ #resultDialog.win .result-values strong,#resultDialog.win .result-values div::after,#resultStreak .streak-claps span{animation:none!important}
+ #resultDialog.win .result-values div::after{display:none}
+}
+#gameStage .table:has(#hiddenResults:not([hidden])) #overlay:is(.scanFx,.missFx) .fx-title{visibility:hidden}
+#hiddenResults .scan-transferred{grid-column:1/-1;text-align:center;color:#ffe6aa;font-size:clamp(10px,1.5vw,14px);font-weight:800;overflow-wrap:anywhere}
+/* Victory header: independent title-side effects even if popover is unavailable. */
+#resultDialog .result-heading{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.2vw,30px);margin:0 0 10px;position:relative;isolation:isolate}
+#resultDialog .result-heading #resultTitle{margin:0;position:relative;z-index:2}
+#resultDialog .title-celebrate{display:none}
+#resultDialog.win .title-celebrate{display:flex;align-items:center;justify-content:center;gap:4px;position:relative;min-width:0;font-size:clamp(24px,5.1vw,57px);line-height:1;pointer-events:none}
+#resultDialog .title-celebrate-right{transform:scaleX(-1)}
+#resultDialog .title-celebrate-right span{transform:none}
+#resultDialog.win .result-heading #resultTitle{white-space:nowrap;font-size:clamp(19px,3.7vw,42px);color:#fff4cd;text-shadow:0 2px 7px #0008}
+#resultDialog .title-celebrate span:nth-of-type(2){animation-delay:.12s}
+#resultDialog .title-celebrate span:nth-of-type(3){animation-delay:.24s}
+#resultDialog .title-celebrate span:nth-of-type(4){animation-delay:.36s}
+@media(max-width:900px){#resultDialog .title-celebrate span:nth-of-type(4){display:none!important}}
+@media(max-width:620px){#resultDialog .title-celebrate span:nth-of-type(n+3){display:none!important}#resultDialog .result-heading{gap:5px}#resultDialog.win .title-celebrate{gap:1px;font-size:clamp(19px,4.6vw,28px)}}
+
+#resultDialog.win .title-popper,#resultDialog.win .title-trumpet{display:inline-flex;width:1.12em;height:1.12em;align-items:center;justify-content:center;flex:none;filter:drop-shadow(0 2px 4px #0007) drop-shadow(0 0 5px #e6b95a66);animation:title-celebrate 1s ease-in-out 4}
+#resultDialog .title-celebrate img,#resultStreak .streak-claps img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+#resultDialog .title-celebrate i{position:absolute;left:50%;top:50%;width:8px;height:13px;border-radius:2px;background:#ffe26d;opacity:0;animation:title-confetti 1.6s ease-out 3;--dx:-62px;--dy:-25px;--spin:-150deg;pointer-events:none}
+#resultDialog .title-celebrate i:nth-of-type(2){background:#fb82ac;--dx:40px;--dy:-36px;--spin:160deg;animation-delay:.13s}
+#resultDialog .title-celebrate i:nth-of-type(3){background:#80f5cc;--dx:-46px;--dy:34px;--spin:270deg;animation-delay:.25s}
+#resultDialog .title-celebrate i:nth-of-type(4){background:#b9a4ff;--dx:64px;--dy:35px;--spin:-240deg;animation-delay:.37s}
+@keyframes title-celebrate{50%{scale:1.09;filter:drop-shadow(0 2px 5px #0005) drop-shadow(0 0 9px #ffe69099)}}
+@keyframes title-confetti{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--spin))}}
+#resultDialog .result-values{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr) minmax(0,1.85fr)}
+#resultDialog #resultLevel{margin:0;font-size:inherit;line-height:1.2;color:#d4eea7;background:#204235}
+#resultDialog #resultLevelPoints{font-size:clamp(24px,4.8vw,42px);color:#c8f6a0}
+#resultDialog #resultLevelLabel{display:block;color:#d6ffad;font-size:clamp(19px,3.5vw,32px);font-weight:900;line-height:1.1;margin-top:4px;text-shadow:0 0 8px #abd97b44}
+#resultDialog #resultLevel.level-up{border-color:#ffdf83;box-shadow:inset 0 0 17px #ebc3554d}
+#resultDialog.loss #resultLevel{background:#512c3c}
+#resultDialog.double-result #resultDetail{font-weight:900;font-size:clamp(17px,3.4vw,26px);color:#ffcb72;background:#4b3159;border:1px solid #c998ec;border-radius:8px;padding:6px 9px;text-shadow:0 0 7px #e69b5277}
+#resultDialog #resultStreak{display:flex;justify-content:center;gap:clamp(7px,2vw,25px);min-height:60px;background:linear-gradient(115deg,#192d4e,#203955 50%,#192d4e);border-color:#7797c3}
+#resultDialog #resultStreak.streak-5{background:linear-gradient(110deg,#30477a,#20334e);border-color:#ffd871}
+#resultDialog #resultStreak.streak-10{background:linear-gradient(120deg,#273b71,#45306d,#1a4a5c);border-color:#fff2a0}
+#resultStreak .streak-claps{font-size:clamp(19px,4vw,45px);gap:2px}
+#resultStreak .streak-text{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 14px}
+#resultStreak .streak-current,#resultStreak .streak-bonus{white-space:nowrap}
+#resultStreak .streak-bonus{font-size:clamp(14px,3vw,25px)}
+#gameStage #missionRail{grid-area:3 / 1 / 4 / 2;align-self:center;min-width:0;max-height:100%;display:flex;flex-direction:column;gap:var(--space)}
+#gameStage #missionRail #missionBox{grid-area:auto;align-self:stretch;flex:0 1 auto;min-height:0}
+#gameStage #seriesBox{background:linear-gradient(135deg,#324730,#1d3024);border:1px solid #d2b56d;border-radius:9px;text-align:center;padding:clamp(6px,1.45cqh,13px) 5px;line-height:1.22;color:#ffe3a2;box-shadow:inset 0 0 9px #d8bb621f;flex:none;min-width:0}
+#gameStage #seriesBox[hidden]{display:none!important}
+#gameStage #seriesBox #seriesStatus{display:block;font-size:clamp(12px,min(2.3cqh,1.8cqw),22px);font-weight:900;color:#ffe19b}
+#gameStage #seriesBox #seriesStake{display:block;margin-top:clamp(4px,.85cqh,8px);color:#fff3bf;font-size:clamp(10px,min(2.1cqh,1.7cqw),19px);font-weight:800;overflow-wrap:anywhere}
+#gameStage #seriesBox.double-stake{background:linear-gradient(130deg,#593653,#2b3243);border-color:#edb8ff;box-shadow:0 0 10px #d78aff55}
+@media(max-width:849px) and (orientation:portrait){
+ #gameStage #missionRail{grid-area:5/1;align-self:stretch;max-height:none;gap:4px}
+ #gameStage #seriesBox{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px}
+ #gameStage #seriesBox #seriesStake{margin-top:0}
+ #gameStage #seriesBox #seriesStatus,#gameStage #seriesBox #seriesStake{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage #missionRail{gap:3px}
+ #gameStage #seriesBox{padding:4px 3px}
+ #gameStage #seriesBox #seriesStake{margin-top:3px}
+ #gameStage #seriesBox #seriesStatus,#gameStage #seriesBox #seriesStake{font-size:11px}
+}
+@media(max-width:500px){
+ #resultDialog .result-values{gap:4px;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.45fr)}
+ #resultDialog .result-values span{font-size:11px}
+ #resultDialog #resultLevelPoints{font-size:clamp(16px,5.5vw,29px)}
+ #resultDialog #resultLevelLabel{font-size:clamp(15px,4.4vw,21px)}
+ #resultDialog .result-values strong{font-size:clamp(18px,5.9vw,32px)}
+ #resultDialog #resultStreak{gap:4px;min-height:50px}
+ #resultStreak .streak-claps{font-size:clamp(14px,4.2vw,24px);gap:0}
+ #resultStreak .streak-current{font-size:clamp(12px,3.5vw,17px)}
+ #resultStreak .streak-bonus{font-size:clamp(11px,3.2vw,15px)}
+ #resultStreak .streak-text{gap:2px 4px}
+}
+@media(prefers-reduced-motion:reduce){
+ #resultDialog .title-celebrate span,#resultDialog .title-celebrate i{animation:none!important}
+}
+/* Reserve the series box and labels first, then fit uncut cards inside the remaining mission height. */
+@media(min-width:850px),(orientation:landscape){
+ #gameStage #missionRail{height:100%;align-self:stretch;box-sizing:border-box;min-height:0}
+ #gameStage #missionRail #seriesBox{flex:0 0 auto}
+ #gameStage #missionRail #missionBox{flex:1 1 0;min-height:0;max-height:none;justify-content:flex-start;overflow:visible;gap:clamp(2px,.7cqh,7px);padding:clamp(3px,1cqh,10px)}
+ #gameStage #missionRail #missionBox>#missionTitle,#gameStage #missionRail #missionBox>#missionReward,#gameStage #missionRail #missionBox>#missionProgress{flex:0 0 auto;margin:0}
+ #gameStage #missionRail #missionBox #missionCards{flex:1 1 0;min-height:0;min-width:0;align-items:center;justify-items:center;container-type:size;box-sizing:border-box}
+ #gameStage #missionRail #missionBox #missionCards .card{width:min(100%,58px,max(0px,calc((100cqh - 6px)*8 / 13)));max-width:58px;min-width:0;max-height:none;aspect-ratio:8 / 13;height:auto;align-self:center}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage #missionRail #missionBox{padding:3px;gap:2px}
+ #gameStage #missionRail #missionBox #missionCards .card{max-width:32px}
+}
+
+/* Current scores at the right edge of each hand lane; keep turn info separate. */
+#gameStage .table :is(#cpuLine,#youLine){display:flex;align-items:center;justify-content:flex-end;gap:8px;align-self:stretch;padding:0 4px;min-width:0;white-space:nowrap}
+#gameStage .table :is(#cpuScore,#youScore){order:2;margin-left:auto;min-width:0;text-align:right;font-size:clamp(13px,min(3.1cqh,2.2cqw),26px);line-height:1.04;font-weight:900;color:#ffe5a0;letter-spacing:.015em;font-variant-numeric:tabular-nums}
+#gameStage #youLine #round{order:1;margin-right:auto;font-size:clamp(9px,1.4cqw,15px);line-height:1.05}
+@media(max-width:849px) and (orientation:portrait){
+ #gameStage .table :is(#cpuLine,#youLine){min-height:25px}
+ #gameStage .table :is(#cpuScore,#youScore){font-size:clamp(17px,4.8vw,22px)}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage .table :is(#cpuScore,#youScore){font-size:clamp(11px,2.1vw,17px)}
+ #gameStage #youLine #round{font-size:10px}
+}
+/* Capture-choice guidance expands within its own board column, never overlays selectable cards. */
+#gameStage #boardGuidance #capturePrompt{box-sizing:border-box;width:100%;margin:3px 0 0;padding:clamp(8px,1.2vw,14px);border:1px solid #efd07c;border-radius:12px;background:linear-gradient(135deg,#365345,#203a32);box-shadow:0 0 13px #efce7733;line-height:1.3;word-break:keep-all;overflow-wrap:break-word}
+#gameStage #capturePrompt strong{color:#ffedb0;font-size:clamp(18px,2.15vw,25px);line-height:1.2;font-weight:900}
+#gameStage #capturePrompt #captureOptions{font-size:clamp(15px,1.65vw,20px);margin:8px 0 5px;color:#fff0c4;line-height:1.25}
+#gameStage #capturePrompt small{font-size:clamp(13px,1.45vw,17px);line-height:1.35;color:#dbe8d9}
+@media(min-width:850px) and (min-height:521px),(min-width:1001px){
+ #gameStage .board-with-special:has(#capturePrompt:not([hidden])){grid-template-columns:calc(var(--play-card) + 5px) minmax(0,1fr) minmax(145px,min(30%,340px))}
+ #gameStage .board-with-special:has(#capturePrompt:not([hidden])) #board{overflow:auto}
+}
+@media(max-width:849px) and (orientation:portrait){
+ #gameStage #boardGuidance #capturePrompt{padding:10px 12px;margin:4px 0}
+ #gameStage #capturePrompt strong{font-size:20px}
+ #gameStage #capturePrompt #captureOptions{font-size:16px;margin:5px 0 4px}
+ #gameStage #capturePrompt small{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage #boardGuidance #capturePrompt{padding:5px 7px;margin:0;font-size:12px}
+ #gameStage #capturePrompt strong{font-size:15px}
+ #gameStage #capturePrompt #captureOptions{font-size:13px;display:inline;margin:0 8px 0 0}
+ #gameStage #capturePrompt small{font-size:12px;display:inline}
+}
+/* One consistent gold-edged guidance panel for regular turns, choices and special messages. */
+#gameStage .board-with-special #boardGuidance{align-self:center;box-sizing:border-box;width:100%;max-width:100%;padding:clamp(8px,1.15vw,13px);border:1px solid #d7b773;border-radius:12px;background:linear-gradient(145deg,#2c493c,#1b362c);box-shadow:inset 0 1px 0 #fff1ca19,0 0 10px #ddb76c22;gap:7px;overflow:auto;scrollbar-width:thin}
+#gameStage #boardGuidance:not(:has(#phase:not(:empty),#status:not(:empty),#specialPickGuide:not([hidden]),#doubleRound:not([hidden]),#capturePrompt:not([hidden]))){visibility:hidden}
+#gameStage #boardGuidance :is(#phase,#status){margin:0;padding:0;min-height:0;font-size:clamp(13px,1.55vw,18px);line-height:1.35;word-break:keep-all;overflow-wrap:break-word}
+#gameStage #boardGuidance #phase{color:#ffe0a0;font-size:clamp(15px,1.8vw,20px);font-weight:900;justify-content:flex-start;text-align:left}
+#gameStage #boardGuidance #status{color:#e3ede2}
+#gameStage #boardGuidance :is(#phase,#status):empty{display:none}
+#gameStage #boardGuidance :is(#capturePrompt,#specialPickGuide){margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+#gameStage #boardGuidance #doubleRound{margin:0;max-width:100%;width:fit-content;white-space:normal}
+@media(min-width:850px) and (min-height:521px),(min-width:1001px){
+ #gameStage .board-with-special,#gameStage .board-with-special:has(#capturePrompt:not([hidden])){grid-template-columns:calc(var(--play-card) + 5px) minmax(0,1fr) minmax(145px,min(28%,330px))}
+}
+@media(max-width:849px) and (orientation:portrait){
+ #gameStage .board-with-special #boardGuidance{display:grid;gap:5px;padding:9px 12px;overflow:visible}
+ #gameStage #boardGuidance #phase{font-size:16px}
+ #gameStage #boardGuidance #status{font-size:14px}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage .board-with-special #boardGuidance{display:flex;flex-wrap:wrap;align-items:center;gap:3px 7px;padding:4px 6px;border-radius:8px}
+ #gameStage #boardGuidance #phase{font-size:12px}
+ #gameStage #boardGuidance #status{font-size:11px}
+}
+/* Raised matching hands, without losing their top edges. */
+#gameStage .table #hand{padding-top:16px}
+#gameStage #seriesBox .series-top{display:flex;align-items:center;justify-content:space-between;gap:5px;min-width:0}
+#gameStage #seriesBox #seriesStatus{text-align:left;white-space:nowrap;flex:none}
+#gameStage #seriesBox #seriesDoubleCount{font-size:clamp(9px,min(1.8cqh,1.3cqw),16px);line-height:1.15;font-weight:900;color:#ffe195;text-align:right;word-break:keep-all;overflow-wrap:anywhere;text-shadow:0 0 8px #edbb6c65}
+#gameStage #seriesBox #seriesDoubleCount[hidden]{display:none}
+#shakeDialog form{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+#shakeDialog form button{min-height:44px;min-width:min(120px,42%);font-weight:800;font-size:clamp(15px,2.4vw,21px)}
+/* Standard centered position, translated left by exactly one dialog width, clamped to the viewport. */
+#goDialog{--dialog-width:min(clamp(180px,26vw,385px),calc(100vw - 14px));inset:0 auto 0 max(6px,calc(50vw - var(--dialog-width)*1.5));margin:auto 0}
+#goDialog #stopCoin{word-break:keep-all;overflow-wrap:normal}
+#resultDialog form{gap:clamp(24px,4.5vw,64px)}
+@media(max-width:500px){#resultDialog form{gap:18px}}
+@media(max-width:849px) and (orientation:portrait){
+ #gameStage #seriesBox{display:block;padding:9px}
+ #gameStage #seriesBox #seriesStake{margin-top:4px}
+ #gameStage #seriesBox #seriesDoubleCount{font-size:12px}
+ #goDialog{inset:auto auto 6px 6px;margin:0;width:min(94vw,370px);max-width:calc(100vw - 12px);max-height:85dvh}
+}
+@media(max-height:520px) and (orientation:landscape) and (max-width:1000px){
+ #gameStage .table #hand{padding-top:16px}
+ #gameStage #seriesBox #seriesDoubleCount{font-size:9px}
+ #goDialog{--dialog-width:min(clamp(155px,20vw,220px),calc(100vw - 12px));padding:6px;max-height:calc(100dvh - 12px)}
+ #goDialog form{gap:5px}
+ #goDialog form button{min-height:32px;font-size:16px}
+}
 /* ============================================================
    히든 맞고 v0.2.0 — 캐릭터 · 오투게임 시그니처 연출 · 균형 레이아웃
    ============================================================ */
@@ -785,14 +1274,6 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 @keyframes streak-flash{50%{filter:brightness(1.45)}}
 
 /* 설정 · 대국 설정(AI 성향 안내) */
-#settingsDialog{width:min(380px,92vw);max-height:90dvh;overflow:auto}
-.speed-options{border:0;padding:0;margin:12px 0;display:grid;gap:8px}
-.speed-options legend{font-weight:bold;color:#ffe1a0;margin-bottom:7px}
-.speed-options label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 9px;border:1px solid #82704a;border-radius:9px;background:#203b2f;padding:10px;cursor:pointer}
-.speed-options label:has(input:checked){border-color:#f2d58b;background:#39513b}
-.speed-options input{accent-color:#d9ae63;grid-row:1/3}
-.speed-options small{grid-column:2;color:#d5d3bb}
-#settingsDialog form{justify-content:center}
 #matchSetup{width:min(440px,94vw);max-height:90dvh;overflow:auto}
 #matchSetup form{display:grid;gap:12px}
 #matchSetup label{display:flex;justify-content:space-between;gap:12px;align-items:center}
@@ -2423,12 +2904,118 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   #gameViewport #gameStage .table.hand-le5 .arena>#youEat .capture-pile{row-gap:1px}
 }
 
+
+/* ============================================================
+   히든 맞고 v0.3.0 — GPT v0.1.112 통합 (연속 더블 횟수 · 5방/5연속 칩 · 게임 방법 5색 박스)
+   ============================================================ */
+
+/* 1) 게임 방법: 히든 뻑 회수 보상 박스(4색 테마에 이어 5번째, 가로 전체 폭) */
+.hidden-guide-rules .guide-ppeok{--guide-border:#e27d6e;--guide-accent:#ffd9c8;--guide-bg:linear-gradient(135deg,#5a2b34,#3b2a3c)}
+.hidden-guide-rules .guide-ppeok{grid-column:1/-1}
+.hidden-guide-rules .guide-ppeok strong{color:#ffe8a8}
+.hidden-guide-rules .guide-ppeok .guide-big{color:#fff6d6;font-weight:900}
+
+/* 2) 좌측 판돈 박스: 연속 묻고 더블 횟수 줄 */
+#gameViewport #gameStage .top-band #cpuLine #seriesDoubleCount{
+  color:#ffd9ef;font-size:clamp(9px,1.1cqw,13px);font-weight:800;line-height:1.15;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;
+}
+#gameViewport #gameStage .top-band #cpuLine #seriesDoubleCount[hidden]{display:none!important}
+@media (max-width:849px) and (orientation:portrait){
+  #gameViewport #gameStage .table #cpuLine{flex-direction:column;align-items:center;justify-content:center;gap:1px}
+  #gameViewport #gameStage .table #cpuLine #seriesDoubleCount{
+    display:block;font-size:clamp(8.8px,2.55cqw,10.8px);line-height:1.25;color:#ffd9ef;font-weight:800;
+    text-align:center;white-space:normal;word-break:keep-all;overflow:visible;text-overflow:clip;max-width:100%;
+  }
+}
+@media (max-width:849px) and (orientation:portrait) and (max-height:700px){
+  #gameViewport #gameStage .table #cpuLine #seriesDoubleCount{font-size:clamp(8.4px,2.4cqw,10px);line-height:1.2}
+}
+
+/* 3) 대국 설정: 방 5개(1천/5천/1만/5만/10만) · 연속 대국 5개(단판/3판/5판/10판/계속) — 2줄 모두 repeat(5) 동일 폭·간격 칼정렬 */
+#matchSetup .setup-field{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:stretch;justify-items:stretch;text-align:left}
+#matchSetup .setup-field>.setup-label{flex:none;font-weight:800;color:#ffe1a0;font-size:clamp(12px,3.2vw,14px);line-height:1.2}
+#matchSetup .room-balance{display:block;font-size:clamp(9.5px,2.6vw,11.5px);color:#cfe3c8;line-height:1.25;font-weight:700}
+#matchSetup .stake-chips,#matchSetup .series-chips{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
+  width:100%;max-width:none!important;min-width:0;flex:none;
+}
+#matchSetup .stake-chip,#matchSetup .series-chip{
+  width:100%;min-width:0;min-height:38px;height:auto;margin:0;padding:3px 1px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  border:1px solid #8a7648;border-radius:9px;background:linear-gradient(160deg,#294838,#152a20);color:#f3e3b8;
+  font:800 clamp(10px,2.85vw,12.5px)/1.1 system-ui,sans-serif;letter-spacing:-.05em;white-space:nowrap;
+  cursor:pointer;touch-action:manipulation;box-shadow:inset 0 1px 0 #ffffff14,0 2px 4px #0006;
+}
+#matchSetup .series-chip{min-height:36px}
+#matchSetup .stake-chip b{font-size:clamp(10.5px,3vw,13px);font-weight:900;line-height:1.08}
+#matchSetup .stake-chip small{font-size:clamp(7px,2vw,8.8px);font-weight:700;line-height:1.1;opacity:.9;letter-spacing:-.06em}
+#matchSetup .stake-chip[aria-pressed="true"],#matchSetup .series-chip[aria-pressed="true"]{
+  border-color:#ffe4a0;background:linear-gradient(160deg,#f3d58f,#c9963f);color:#241708;
+  box-shadow:0 0 14px #e6b85a66,inset 0 1px 0 #fff4d0;
+}
+#matchSetup .stake-chip[aria-pressed="true"] small{color:#4a2c08;opacity:.95}
+#matchSetup .stake-chip:disabled,#matchSetup .stake-chip[aria-disabled="true"]{opacity:.4;filter:grayscale(.7);cursor:not-allowed}
+#matchSetup .stake-chip:active:not(:disabled),#matchSetup .series-chip:active{transform:translateY(1px)}
+#matchSetup .stake-chip:focus-visible,#matchSetup .series-chip:focus-visible{outline:2px solid #ffe7a6;outline-offset:2px}
+@media (max-width:849px) and (orientation:portrait){
+  #matchSetup{width:min(94vw,380px);padding:14px 13px}
+  #matchSetup .stake-chip,#matchSetup .series-chip{min-height:40px;padding:3px 1px}
+  #matchSetup .series-chip{min-height:38px}
+}
+@media (max-width:360px){
+  #matchSetup .stake-chips,#matchSetup .series-chips{gap:3px!important}
+}
+
+/* 4) 결과창: v0.1.105 3D 나팔·축포·박수 이미지/새 3박스 결과창이 세로형에서도 스크롤 없이 맞도록 압축 */
+@media (max-width:849px) and (orientation:portrait){
+  #resultDialog{padding:10px 10px 9px}
+  #resultDialog .result-heading{gap:4px;margin:0 0 6px}
+  #resultDialog.win .result-heading #resultTitle{font-size:clamp(16px,4.4vw,20px)}
+  #resultDialog.win .title-celebrate{font-size:clamp(16px,4.2vw,22px);gap:1px}
+  #resultDialog .result-heading #resultTitle{white-space:normal}
+  #resultDialog .result-values{gap:4px!important;grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1.4fr)!important}
+  #resultDialog .result-values>div{padding:5px 3px!important;border-radius:9px!important;font-size:clamp(10px,2.8vw,12px)!important;line-height:1.15!important}
+  #resultDialog .result-values strong{font-size:clamp(17px,5.4vw,24px)!important;line-height:1.08!important}
+  #resultDialog #resultLevelPoints{font-size:clamp(15px,4.8vw,20px)!important;color:#c8f6a0}
+  #resultDialog #resultLevelLabel{font-size:clamp(10px,2.8vw,12px)!important;margin-top:1px!important;line-height:1.1!important}
+  #resultDialog #resultLevel{margin:0!important;padding:5px 3px!important;font-size:inherit!important}
+  #resultDialog #resultDetail{margin:4px 0;font-size:clamp(11px,3vw,13px);line-height:1.25}
+  #resultDialog #resultRoom{margin:3px 0;font-size:clamp(10.5px,2.9vw,12px);line-height:1.25;color:#ffcf91;font-weight:800}
+  #resultDialog #resultAchievement{margin:3px 0;padding:4px 6px;font-size:clamp(10.5px,2.9vw,12px);line-height:1.22}
+  #resultDialog #resultStreak{gap:4px!important;min-height:44px!important;margin:4px 0!important;padding:5px 5px!important;border-radius:9px}
+  #resultStreak .streak-claps{font-size:clamp(13px,4vw,19px)!important;gap:0!important}
+  #resultStreak .streak-current{font-size:clamp(11.5px,3.4vw,14px)!important;line-height:1.15}
+  #resultStreak .streak-bonus{font-size:clamp(10px,3vw,12.5px)!important;line-height:1.15}
+  #resultStreak .streak-text{gap:1px 4px!important}
+  #resultDialog .settlement{margin-top:4px;padding-top:2px}
+  #resultDialog .settlement h3{margin:1px 0 2px;font-size:clamp(11px,3.1vw,13px)}
+  #resultDialog .settlement dl{font-size:clamp(10px,2.85vw,12px);gap:1px 6px;line-height:1.2}
+  #resultDialog .settlement .balance-line{font-size:clamp(13px,3.8vw,16px);padding-top:3px}
+  #resultDialog form{margin-top:6px;gap:12px!important;flex-wrap:nowrap}
+  #resultDialog form button{min-height:36px;font-size:clamp(13px,3.9vw,16px);padding:3px 10px;border-radius:11px;max-width:none}
+}
+@media (max-width:849px) and (orientation:portrait) and (max-height:700px){
+  #resultDialog .result-heading{margin-bottom:4px}
+  #resultDialog .result-values>div{padding:4px 3px!important}
+  #resultDialog #resultDetail{margin:3px 0;font-size:10.5px}
+  #resultDialog #resultStreak{min-height:38px!important;margin:3px 0!important;padding:4px 4px!important}
+  #resultDialog .settlement dl{font-size:clamp(9.5px,2.7vw,11px);line-height:1.15}
+  #resultDialog form button{min-height:32px;font-size:clamp(12.5px,3.7vw,15px)}
+}
+
+/* 5) 먹을 수 있는 손패 상승 11px (v0.1.111) — 세로형에서도 동일 적용 */
+@media (max-width:849px) and (orientation:portrait){
+  #gameViewport #gameStage .seat-play #hand>.card.matchable{translate:0 -11px}
+  #gameViewport #gameStage .seat-play #hand>.card.matchable:hover{translate:0 -15px}
+}
+
 </style></head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v0.2.9 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v0.3.0 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -2439,7 +3026,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <span id="cpuProfileScore" class="profile-score-badge" aria-label="상대 실시간 점수">0점</span>
 </div>
 <div id="leftStack">
-<div id="cpuLine" class="line scores"><small id="seriesStatus"></small><strong id="cpuScore"></strong></div>
+<div id="cpuLine" class="line scores"><small id="seriesStatus"></small><small id="seriesDoubleCount" hidden></small><strong id="cpuScore"></strong></div>
 <div id="missionBox" class="mission-box" hidden><strong id="missionTitle"></strong><small id="missionReward"></small><div id="missionProgress" class="mission-progress"></div><div id="missionCards" class="mission-cards"></div></div>
 </div>
 </div>
@@ -2490,7 +3077,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v0.2.9 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v0.3.0 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -2510,17 +3097,18 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <dialog id="rulesDialog" aria-labelledby="rulesTitle">
 <h2 id="rulesTitle">게임 방법</h2>
 <div class="hidden-guide-rules">
-<section><h3>히든 · 내 패 숨기기</h3><ul><li>두 번째 내 차례부터 한 판에 한 번 쓸 수 있어요.</li><li><strong>히든</strong>을 누르고 손패를 내면 다음 상대 착수 때 결과가 공개돼요.</li></ul></section>
-<section><h3>스캔 · 상대 히든 찾기</h3><ul><li>상대 히든이 공개되기 전, <strong>스캔</strong>을 누르고 의심되는 바닥패나 빈자리를 고르세요.</li><li>성공하면 상대 피 1장을 받고, 실패하면 내 피 1장을 줘요.</li></ul></section>
-<section><h3>무지개 히든패</h3><ul><li>카드 자체가 <strong>1~3피</strong>예요.</li><li>획득할 때 상대 피 1장도 가져와요.</li></ul></section>
-<section><h3>스페셜 히든패</h3><ul><li>카드 자체가 <strong>3피</strong>예요.</li><li>상대가 공개한 획득패 중 원하는 1장을 고르세요. <strong>7초</strong>가 지나면 무작위로 1장을 가져와요.</li></ul></section>
+<section class="guide-hidden"><h3>히든 | 내 패 숨기기</h3><ul><li>두 번째 내 차례부터 한 판에 <strong>딱 한 번만</strong> 쓸 수 있어요</li><li>히든 버튼을 누르면 상대방 몰래 먹거나 버리고 뒤집은 패까지 상대방에게 보이지 않아요</li><li>다음 상대가 먹거나 버리면 히든 결과가 공개돼요</li><li>사용할지 말지는 선택사항이에요</li></ul></section>
+<section class="guide-scan"><h3>스캔 | 상대 히든 찾기</h3><ul><li>상대 히든이 공개되기 전, 스캔을 누르고 의심되는 바닥패나 빈자리를 선택하세요</li><li>성공하면 <strong style="color:#adf9b8">상대 피 1장</strong>을 뺏어오고 실패하면 <strong style="color:#ffb3b9">내 피 1장</strong>을 뺏기게 돼요</li><li>사용할지 말지는 선택사항이에요</li></ul></section>
+<section class="guide-rainbow"><h3>무지개 히든패</h3><ul><li>랜덤으로 <strong>1~3피</strong>가 결정돼요</li><li>획득하면 상대 <strong>피 1장</strong>을 자동으로 뺏어와요</li></ul></section>
+<section class="guide-special"><h3>스페셜 히든패</h3><ul><li>기본 <strong>3피</strong>가 적용돼요</li><li>획득하면 상대방이 먹은 패들 중에 원하는 <strong class="guide-reward">1장</strong>을 뺏어올 수 있어요</li><li><strong>7초</strong>가 지나면 랜덤으로 <strong class="guide-reward">1장</strong>을 뺏어오게 돼요</li></ul></section>
+<section class="guide-ppeok"><h3>히든 뻑 회수 보상</h3><ul><li>히든으로 만든 뻑(자폭)은 <span class="guide-big">자신 피 3장</span> / <span class="guide-big">상대 피 2장</span> — 내가 회수하면 피 3장, 상대가 회수하면 피 2장을 가져와요!</li><li>일반 뻑(내가 회수하면 피 2장 · 상대가 회수하면 피 1장)보다 <strong>1장 더 많은 보상</strong>이에요</li><li>세 번째 연속 뻑(쓰리뻑)은 <strong>7점 즉시 승리</strong>예요</li></ul></section>
 </div>
 <footer><a class="rights" href="./assets/v0.1.1/art.html">화투패 그림 출처</a><form method="dialog"><button class="control">닫기</button></form></footer>
 </dialog>
-<dialog id="cupEditDialog" aria-labelledby="cupEditTitle"><h2 id="cupEditTitle">9월 열끗 용도 바꾸기</h2><p id="cupEditScore"></p><div id="cupEditCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="double">쌍피로 쓰기</button><button class="control" value="cancel">취소</button></form></dialog>
+<dialog id="cupEditDialog" aria-labelledby="cupEditTitle"><h2 id="cupEditTitle">9월 열끗 용도 바꾸기</h2><p id="cupEditScore"></p><div id="cupEditCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="cancel">취소</button><button class="control" value="double">쌍피로 쓰기</button></form></dialog>
 <dialog id="cupMoveDialog" aria-labelledby="cupMoveTitle"><h2 id="cupMoveTitle">9월 열끗을 쌍피로 옮길까요?</h2><p id="cupMoveScore"></p><div id="cupMoveCard" class="row"></div><form method="dialog"><button class="control gold" value="double">쌍피로 옮기기</button><button class="control" value="animal">열끗 유지</button></form></dialog>
 <dialog id="septemberDialog" aria-labelledby="septemberTitle"><h2 id="septemberTitle">9월 열끗 사용 선택</h2><p>이번 판에 이 패를 열끗 또는 피 두 장으로 계산할 수 있어요.</p><div id="septemberCard" class="row"></div><form method="dialog"><button class="control gold" value="animal">열끗으로 쓰기</button><button class="control" value="double">쌍피로 쓰기</button></form></dialog>
-<dialog id="shakeDialog" aria-labelledby="shakeTitle"><h2 id="shakeTitle">흔들기</h2><p id="shakeInfo"></p><div id="shakeCards" class="row"></div><form method="dialog"><button class="control gold" value="shake">흔들고 버리기</button><button class="control" value="pass">그냥 버리기</button></form></dialog>
+<dialog id="shakeDialog" aria-labelledby="shakeTitle"><h2 id="shakeTitle">흔들기</h2><p id="shakeInfo"></p><div id="shakeCards" class="row"></div><form method="dialog"><button class="control gold" value="shake">흔들기</button><button class="control" value="pass">그냥 버리기</button></form></dialog>
 <dialog id="settingsDialog" aria-labelledby="settingsTitle"><h2 id="settingsTitle">설정</h2><fieldset class="speed-options"><legend>게임 속도</legend><label><input type="radio" name="gameSpeed" value="normal"> <strong>보통</strong><small>기본 진행</small></label><label><input type="radio" name="gameSpeed" value="fast"> <strong>빠르게</strong><small>일반 대기 약 30% 단축</small></label><label><input type="radio" name="gameSpeed" value="rapid"> <strong>초고속</strong><small>일반 대기 약 55% 단축</small></label></fieldset><p class="sub">음성 안내 중에도 진행되며 특수패 선택 시간은 그대로입니다.</p><form method="dialog"><button class="control gold">닫기</button></form></dialog>
 <dialog id="accountDialog" aria-labelledby="accountTitle"><h2 id="accountTitle">체험판 닉네임</h2><form method="dialog"><input id="nickname" maxlength="20" aria-label="닉네임"><button class="control gold" value="save">저장</button><button class="control" value="cancel">취소</button></form></dialog>
 <dialog id="matchSetup" aria-labelledby="matchSetupTitle"><h2 id="matchSetupTitle">대국 설정</h2><form method="dialog">
@@ -2533,11 +3121,12 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   </button>
   <div id="aiMenu" class="ai-menu" role="listbox" aria-label="상대 AI 성향 5종" hidden></div>
 </div>
-<div class="setup-field setup-field-stake"><span class="setup-label">1점당 판돈</span><input id="stakeChoice" type="hidden" value="1000"><span class="stake-chips" role="group" aria-label="1점당 판돈 선택"><button type="button" class="stake-chip" data-stake="1000" aria-pressed="true">1,000원</button><button type="button" class="stake-chip" data-stake="5000" aria-pressed="false">5,000원</button><button type="button" class="stake-chip" data-stake="10000" aria-pressed="false">10,000원</button><button type="button" class="stake-chip" data-stake="50000" aria-pressed="false">50,000원</button></span></div>
-<div class="setup-field setup-field-series"><span class="setup-label">연속 대국</span><input id="seriesChoice" type="hidden" value="1"><span class="series-chips" role="group" aria-label="연속 대국 선택"><button type="button" class="series-chip" data-series="1" aria-pressed="true">단판</button><button type="button" class="series-chip" data-series="3" aria-pressed="false">3판</button><button type="button" class="series-chip" data-series="5" aria-pressed="false">5판</button><button type="button" class="series-chip" data-series="10" aria-pressed="false">10판</button></span></div>
+<div class="setup-field setup-field-stake"><span class="setup-label">1점당 판돈</span><input id="stakeChoice" type="hidden" value="1000"><span id="roomBalance" class="room-balance" aria-live="polite"></span><span class="stake-chips" role="group" aria-label="방 선택 (1점당 판돈)"><button type="button" class="stake-chip" data-stake="1000" aria-pressed="true"><b>1천</b><small>제한 없음</small></button><button type="button" class="stake-chip" data-stake="5000" aria-pressed="false"><b>5천</b><small>100만↑</small></button><button type="button" class="stake-chip" data-stake="10000" aria-pressed="false"><b>1만</b><small>1,000만↑</small></button><button type="button" class="stake-chip" data-stake="50000" aria-pressed="false"><b>5만</b><small>5,000만↑</small></button><button type="button" class="stake-chip" data-stake="100000" aria-pressed="false"><b>10만</b><small>1억↑</small></button></span></div>
+<div class="setup-field setup-field-series"><span class="setup-label">연속 대국</span><input id="seriesChoice" type="hidden" value="1"><span class="series-chips" role="group" aria-label="연속 대국 선택"><button type="button" class="series-chip" data-series="1" aria-pressed="true">단판</button><button type="button" class="series-chip" data-series="3" aria-pressed="false">3판</button><button type="button" class="series-chip" data-series="5" aria-pressed="false">5판</button><button type="button" class="series-chip" data-series="10" aria-pressed="false">10판</button><button type="button" class="series-chip" data-series="continuous" aria-pressed="false">계속</button></span></div>
 <div class="setup-actions"><button class="control" value="cancel">취소</button> <button class="control gold" value="start">대국 시작</button></div>
 </form></dialog>
-<dialog id="resultDialog" aria-labelledby="resultTitle"><h2 id="resultTitle">대국 결과</h2><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultLevel" aria-live="polite" hidden></p><div id="resultStreak" role="status" hidden></div><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section><form method="dialog"><button class="control gold">확인</button></form></dialog>
+<dialog id="resultDialog" aria-labelledby="resultTitle"><div id="resultFit"><div class="result-heading"><div class="title-celebrate title-celebrate-left" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div><h2 id="resultTitle">대국 결과</h2><div class="title-celebrate title-celebrate-right" aria-hidden="true"><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-trumpet"><img src="./assets/v0.1.105/celebrate-trumpet.webp" alt="" width="192" height="192" draggable="false"></span><span class="title-popper"><img src="./assets/v0.1.105/celebrate-popper.webp" alt="" width="192" height="192" draggable="false"></span><i></i><i></i><i></i><i></i></div></div><div class="result-values"><div><span id="pointsLabel">내 획득 점수</span><strong id="resultPoints"></strong></div><div id="resultLevel"><span>승점 획득</span><strong id="resultLevelPoints"></strong><span id="resultLevelLabel"></span></div><div><span id="coinsLabel">획득 코인</span><strong id="resultCoins"></strong></div></div><p id="resultDetail"></p><p id="resultRoom" hidden></p><div id="resultStreak" role="status" hidden><div class="streak-claps" aria-hidden="true"><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span></div><div class="streak-text"><div class="streak-current" id="streakCurrent"></div><div class="streak-bonus" id="streakBonus"></div></div><div class="streak-claps" aria-hidden="true"><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span><span><img src="./assets/v0.1.105/celebrate-clap.webp" alt="" width="192" height="192" draggable="false"></span></div></div><div id="resultAchievement" role="status" hidden></div><div id="resultSettlements"><section class="settlement" aria-labelledby="scoreBreakdownTitle"><h3 id="scoreBreakdownTitle">점수 계산</h3><dl id="scoreLines"></dl></section><section class="settlement" aria-labelledby="coinBreakdownTitle"><h3 id="coinBreakdownTitle">코인 정산</h3><dl id="coinLines"></dl></section></div><form method="dialog"><button class="control" id="resultExit" value="exit" hidden>대국 종료</button><button class="control gold" id="resultNext" value="next">확인</button></form></div></dialog>
+<dialog id="threePpeokDialog" aria-labelledby="threePpeokTitle"><h2 id="threePpeokTitle">쓰리뻑 승리!</h2><strong id="threePpeokScore">7점</strong><p id="threePpeokPayout"></p><p id="threePpeokDoubleInfo"></p><form method="dialog"><button class="control" id="threePpeokDouble" value="double">묻고 더블</button><button class="control" value="stop">그만하기</button></form></dialog>
 <dialog id="fourDialog" aria-labelledby="fourTitle"><h2 id="fourTitle">총통 · 고 / 스톱</h2><p id="fourInfo">같은 달 패 네 장을 받았어요. 고는 계속 진행, 스톱은 10점 즉시 정산입니다. 선택은 내 화면에만 표시돼요.</p><div id="fourCards" class="row"></div><form method="dialog"><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button></form></dialog>
 <dialog id="goDialog" aria-labelledby="goTitle"><h2 id="goTitle">고 / 스톱</h2><p id="goCountLabel"></p><div class="popup-scores"><div>내 현재 점수<strong id="goYouPoints"></strong></div><div>상대 현재 점수<strong id="goCpuPoints"></strong></div></div><div class="stop-summary"><h3>지금 스톱하면</h3><p id="stopFormula"></p><strong id="stopCoin"></strong><small id="stopLimit"></small></div><p id="goDoubleInfo"></p><form method="dialog"><button class="control" id="goCupButton" value="cup" hidden>9월 열끗 바꾸기</button><button class="control gold" value="go">고</button><button class="control" value="stop">스톱</button><button class="control" id="goDoubleButton" value="double">묻고 떠블</button></form></dialog>
 
@@ -2556,8 +3145,29 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="partyLayer" popover="manual" hidden aria-hidden="true"><canvas></canvas><div id="partyBanner"></div></div>
 <script>
 const el=id=>document.getElementById(id);
+const gameTable=document.querySelector('#gameStage .table');
+const cardArtURL=index=>'./assets/v0.1.89/cards/'+index+'.png';
+const cardArtCache=Array.from({length:48},(_,index)=>{
+  const image=new Image();
+  image.decoding='sync';
+  image.src=cardArtURL(index);
+  return image;
+});
+const bonusArtCache=['./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp'].map(src=>{
+  const image=new Image();image.src=src;return image;
+});
+const readyCardArt=image=>typeof image.decode==='function'?image.decode():new Promise((resolve,reject)=>{
+  if(image.complete){image.naturalWidth?resolve():reject();return;}
+  image.addEventListener('load',resolve,{once:true});image.addEventListener('error',reject,{once:true});
+});
+const cardArtReady=Promise.race([
+  Promise.allSettled([...cardArtCache,...bonusArtCache].map(readyCardArt)),
+  new Promise(resolve=>setTimeout(resolve,3500))
+]);
+
 const names=['송학','매화','벚꽃','등나무','창포','모란','싸리','달','국화','단풍','오동','버들'];
 const inks=['#70402d','#aa354e','#be4157','#576d86','#1c7059','#a03d42','#886746','#305974','#9a6b15','#a6442a','#215c52','#305974'];
 // Each row follows the four images in the corresponding sprite row.
@@ -2685,6 +3295,46 @@ function rivalCharInfo(){
   try{ if(typeof CHARS!=='undefined'&&CHARS.length&&typeof activeChar==='function')return activeChar(1)||null; }catch{}
   return null;
 }
+// Higher levels accept progressively more risk, without inspecting hidden cards.
+const aiAggression={
+  rabbit:{rank:1,goThreshold:2.4,doubleMax:0},
+  panda:{rank:2,goThreshold:1.1,doubleMax:9},
+  fox:{rank:3,goThreshold:-.2,doubleMax:10},
+  tiger:{rank:4,goThreshold:-1.6,doubleMax:11},
+  lion:{rank:5,goThreshold:-3,doubleMax:12}
+};
+const currentAggression=()=>aiAggression[profile.aiCharacter]??aiAggression.fox;
+function aiGoPolicy({opponent,remaining,best,matches,opportunity,risk},policy){
+  if(remaining<1||opponent>=7)return false;
+  const plausible=best>0||(policy.rank>=2&&matches>=1&&remaining>=2)||(matches>=2&&remaining>=3);
+  return plausible&&opportunity-risk>=policy.goThreshold;
+}
+function aiDoublePolicy(baseScore,stake,youBalance,cpuBalance,policy){
+  if(policy.rank<2||baseScore<7||baseScore>policy.doubleMax)return false;
+  const nextStake=stake*2;
+  // Both players must be able to cover at least the seven-point minimum in the next round.
+  return Number.isSafeInteger(nextStake*7)&&nextStake*7<=Math.min(youBalance,cpuBalance);
+}
+function cpuWantsDouble(score){
+  return canEnterRoom(series.stake,profile.balance)&&aiDoublePolicy(score,coinsPerPoint(),profile.balance,profile.cpuBalance,currentAggression());
+}
+const roomMinimum={1000:0,5000:1_000_000,10000:10_000_000,50000:50_000_000,100000:100_000_000};
+const roomLabels={1000:'1천방',5000:'5천방',10000:'1만방',50000:'5만방',100000:'10만방'};
+function canEnterRoom(stake,balance){
+  return Object.hasOwn(roomMinimum,stake)&&Number.isFinite(balance)&&balance>=roomMinimum[stake];
+}
+function roomLimitText(stake){
+  return roomLabels[stake]+' 입장 조건: '+roomMinimum[stake].toLocaleString('ko-KR')+' 코인 이상';
+}
+function seriesLength(value){
+  return value==='continuous'?Infinity:[1,3,5,10].includes(Number(value))?Number(value):1;
+}
+function nextRoundPlan(current,deferPayout,balance){
+  const total=deferPayout&&current.round===current.total?current.total+1:current.total;
+  const wantsNext=current.round<total;
+  const eligible=canEnterRoom(current.stake,balance);
+  return {total,next:wantsNext&&eligible,blocked:wantsNext&&!eligible,continuous:total===Infinity};
+}
 const currentAI=()=>{
   const base=aiCharacters[profile.aiCharacter]??aiCharacters.fox;
   const rc=rivalCharInfo();
@@ -2694,10 +3344,12 @@ const currentAI=()=>{
 const hasBatchim=word=>{const text=String(word||'').trim(); if(!text)return false; const code=text.charCodeAt(text.length-1); return code>=0xAC00&&code<=0xD7A3&&((code-0xAC00)%28)!==0;};
 const cpuName=()=>{ const rc=rivalCharInfo(); return rc&&rc.name?rc.name:'컴퓨터'; };
 const cpuGa=()=>cpuName()+(hasBatchim(cpuName())?'이':'가');
-let series={stake:1000,total:1,round:1};
+let series={stake:1000,total:1,round:1,doubleCount:0};
+const nextDoubleCount=(count,deferPayout)=>deferPayout?count+1:0;
 const coinsPerPoint=()=>game?.stake??series.stake;
 const startingCoins=100_000_000;
-let profile={name:'나',balance:startingCoins,cpuBalance:startingCoins,wins:0,losses:0,draws:0,nextDouble:false,level:1,levelPoints:0,cpuLevel:1,cpuLevelPoints:0,gameSpeed:"normal",aiCharacter:"fox",streak:0,bestStreak:0,cpuStreak:0,cpuBestStreak:0,nextStreakMultiplier:1};
+const cpuStartingCoins=500_000_000;
+let profile={name:'나',balance:startingCoins,cpuBalance:cpuStartingCoins,wins:0,losses:0,draws:0,nextDouble:false,level:1,levelPoints:0,cpuLevel:1,cpuLevelPoints:0,gameSpeed:"normal",aiCharacter:"fox",streak:0,bestStreak:0,cpuStreak:0,cpuBestStreak:0,nextStreakMultiplier:1};
 try{
   const stored=JSON.parse(localStorage.getItem('hiddenMatgoProfile'));
   profile={...profile,...stored};
@@ -2705,16 +3357,16 @@ try{
 }catch{}
 if(!profile.startingCoinsV84){
   profile.balance=Math.max(startingCoins,Number(profile.balance)||0);
-  profile.cpuBalance=Math.max(startingCoins,Number(profile.cpuBalance)||0);
+  profile.cpuBalance=Number(profile.cpuBalance)>0?Number(profile.cpuBalance):cpuStartingCoins;
   profile.startingCoinsV43=true;
   profile.startingCoinsV55=true;
   profile.startingCoinsV84=true;
   saveProfile();
 }
-if(profile.name==='게스트'||!profile.name||profile.cpuBalance<=0)saveProfile();
+if(profile.name==='게스트'||!profile.name||!Number.isFinite(profile.cpuBalance)||profile.cpuBalance<=0)saveProfile();
 function saveProfile(){
   if(profile.name==='게스트'||!profile.name)profile.name='나';
-  if(profile.cpuBalance<=0)profile.cpuBalance=startingCoins;
+  if(!Number.isFinite(profile.cpuBalance)||profile.cpuBalance<=0)profile.cpuBalance=cpuStartingCoins;
   try{
     localStorage.setItem('hiddenMatgoProfile',JSON.stringify(profile));
     localStorage.setItem('hiddenMatgoCoins',String(profile.balance));
@@ -2896,6 +3548,13 @@ function sound(kind,beat=0){
       noise.start(now+offset);
       tone(now+offset,final?125:148,length,'triangle',final?.32:.24,37);
     }
+  }else if(kind==='bombBarrage'){
+    // Match additional cartoon explosions to their fuse timing; keep existing bombImpact untouched.
+    for(let index=0;index<=beat;index++){
+      const at=now+speedMs(155+index*105)/1000;
+      tone(at,86-beat*9,.22,'sine',.16,29);
+      tone(at,190,.09,'triangle',.07,48);
+    }
   }else if(kind==='missionFx'){
     [392,523,659,784,1047,1319].forEach((note,index)=>{
       tone(now+index*.11,note,.36,'triangle',.09);
@@ -2973,6 +3632,9 @@ function sound(kind,beat=0){
   }else if(kind==='ppeok'){
     tone(now,270,.18,'square',.034,68);
     tone(now+.05,115,.28,'triangle',.085,51);
+  }else if(kind==='doubleFx'){
+    [523,659,523,659,1047].forEach((note,index)=>tone(now+index*.115,note,.28,'triangle',.085));
+    tone(now+.46,262,.4,'sine',.065);
   }else if(['qualify','go','stop'].includes(kind)){
     const notes={qualify:[392,523,659,784],go:[523,784,1047,1319],stop:[784,659,523,1047]}[kind];
     notes.forEach((note,index)=>tone(now+index*.12,note,.34,'triangle',.085));
@@ -3012,8 +3674,162 @@ function unlock(){
   }
   if(context?.state==='suspended')context.resume().catch(()=>{});
 }
+
+const partyPalettes={
+  victory:['#ffdb62','#fff3b4','#ff77a9','#68e7bd','#ad9dff','#ff884c'],
+  streak:['#ffdc75','#ff793f','#ffb34b','#fff7ce','#ff597c'],
+  level:['#87f9ff','#55aaff','#b4faff','#e7fff4','#8f9bff'],
+  achievement:['#f2b6ff','#a58cff','#ffe59c','#ff82ca','#e5faff'],
+  mission:['#a3ffc7','#ffe78d','#75e7ff','#da9eff']
+};
+function partyTier(kind,value){
+  if(kind==='streak')return value>=10&&value%10===0?Math.min(5,2+Math.floor(value/10)):Math.min(4,Math.max(2,1+Math.floor(value/10)));
+  if(kind==='level')return value>=5&&value%5===0?Math.min(5,2+Math.floor(value/5)):1;
+  if(kind==='achievement')return value>=250?5:value>=100?4:value>=50?3:value>=10?2:1;
+  return value?3:1;
+}
+function resultParties(winner,streakResult,levelResult,beforeWins,afterWins,level){
+  const events=[];
+  if(winner===0)events.push({kind:'victory',tier:3,title:'',detail:''});
+  if(winner===0&&!streakResult.pending){
+    const count=streakResult.count,before=count-streakResult.increment;
+    const firstFive=Math.max(5,(Math.floor(before/5)+1)*5),lastFive=Math.floor(count/5)*5;
+    const lastTen=Math.floor(count/10)*10;
+    if(firstFive<=lastFive){
+      const special=lastTen>=10&&lastTen>before;
+      const milestones=firstFive===lastFive?String(lastFive):firstFive+'~'+lastFive+' (5 단위)';
+      events.push({kind:'streak',tier:partyTier('streak',special?lastTen:lastFive),title:count.toLocaleString('ko-KR')+'연승 달성!',detail:milestones+'연승 '+(special?'특별 축하!':'축하!')});
+    }
+  }
+  if(levelResult.levelUp)events.push({kind:'level',tier:partyTier('level',level),title:'LEVEL UP! Lv. '+level.toLocaleString('ko-KR'),detail:level>=5&&level%5===0?'특별 레벨 달성!':'새로운 레벨 달성!'});
+  const milestones=[1,10,50,100,250,500,1000].filter(n=>beforeWins<n&&n<=afterWins);
+  const thousands=Math.floor(afterWins/1000)*1000;
+  if(thousands>1000&&thousands>beforeWins)milestones.push(thousands);
+  if(milestones.length){
+    const n=milestones.at(-1);
+    events.push({kind:'achievement',tier:partyTier('achievement',n),title:n===1?'첫 승리 업적!':'누적 '+n.toLocaleString('ko-KR')+'승 달성!',detail:'새로운 업적 달성'});
+  }
+  return events;
+}
+function partySound(kind,tier){
+  if(muted||!context||context.state!=='running')return;
+  const at=context.currentTime;
+  if(kind==='victory'){
+    // Original ceremonial fanfare, bright brass harmonics, and a sequence of soft cannon pops.
+    const notes=[392,523,523,659,784,659,784,1047];
+    notes.forEach((n,i)=>{const t=at+i*.135;tone(t,n,.26,'triangle',.095);tone(t,n*2,.20,'sine',.032);tone(t,n/2,.19,'sawtooth',.014);});
+    [392,523,659,784,1047].forEach(n=>tone(at+1.05,n,.68,'triangle',.035));
+    [0,.23,.49,.8,1.09,1.42].forEach(t=>{tone(at+t,118,.22,'triangle',.075,35);tone(at+t,780,.075,'square',.012,160);});
+
+    return;
+  }
+  const melody={streak:[392,494,587,784,988],level:[523,659,784,1047,1319],achievement:[440,554,659,880,1109],mission:[392,523,659,784,1047]}[kind];
+  const count=3+tier;
+  for(let i=0;i<count;i++){
+    const note=melody[i%melody.length]*(i>=melody.length?2:1);
+    tone(at+i*.105,note,.24+tier*.035,'triangle',.035+tier*.009);
+    tone(at+i*.105,note*2,.17,'sine',.018+tier*.004);
+  }
+  for(let i=0;i<Math.min(tier+1,5);i++){
+    const offset=.13+i*.20,len=.19+tier*.022;
+    tone(at+offset,135-i*11,len,'triangle',.042+tier*.011,46);
+  }
+  const end=at+count*.105;
+  [melody[0],melody[2],melody[3]].forEach(n=>tone(end,n,.36+tier*.06,'triangle',.034+tier*.007));
+}
+let partyFrame=0,partyTimer=0,partyRun=0;
+// Manual top-layer popover keeps effects visible above the native result dialog without blocking actions.
+function clearParties(){
+  partyRun++;
+  cancelAnimationFrame(partyFrame);clearTimeout(partyTimer);
+  const layer=el('partyLayer');
+  try{if(layer.matches(':popover-open'))layer.hidePopover();}catch{}
+  layer.hidden=true;
+  const canvas=layer.querySelector('canvas'),ctx=canvas.getContext('2d');
+  ctx?.clearRect(0,0,canvas.width,canvas.height);
+}
+function playParties(events,container=document.body,withSound=true){
+  if(!events.length)return;
+  clearParties();
+  const run=partyRun,layer=el('partyLayer'),canvas=layer.querySelector('canvas'),banner=el('partyBanner');
+  container.append(layer);
+  layer.hidden=false;
+  try{layer.showPopover?.();}catch{}
+  let ctx=canvas.getContext('2d');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let index=0;
+  function next(){
+    if(run!==partyRun)return;
+    if(index>=events.length){clearParties();return;}
+    const event=events[index++],tier=event.tier,colors=partyPalettes[event.kind];
+    const victory=event.kind==='victory';
+    const duration=victory?3500:1320+tier*310;
+    banner.hidden=victory;
+    layer.style.setProperty('--party-color',colors[0]);
+    layer.style.setProperty('--party-tier',tier);
+    banner.replaceChildren(document.createTextNode(event.title));
+    const detail=document.createElement('small');detail.textContent=event.detail;banner.append(detail);
+    banner.style.animation='none';void banner.offsetWidth;banner.style.removeProperty('animation');
+    if(withSound)partySound(event.kind,tier);
+    if(reduced||!ctx){partyTimer=setTimeout(next,duration);return;}
+    const w=Math.max(1,layer.clientWidth||innerWidth),h=Math.max(1,layer.clientHeight||innerHeight),dpr=Math.min(devicePixelRatio||1,1.5);
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+    const span=Math.min(w,h),bursts=victory?10:2+tier*2,particles=[];
+    const rect=victory&&container instanceof HTMLDialogElement?container.querySelector('.result-heading')?.getBoundingClientRect():null;
+    const started=performance.now();
+    let emitted=0;
+    const spacing=Math.min(215,(duration-650)/bursts);
+    function burst(i){
+      const x=rect?rect.left+rect.width*(i%2?.77:.23):w<600?(i%2?.78:.22)*w:(i%2?.79:.21)*w;
+      const y=rect?rect.top+rect.height*.5+(i%3-1)*8:h*(.25+.36*((i*0.382)%1));
+      const radius=span*(.115+tier*.04);
+      const n=victory?48:18+tier*6;
+      for(let j=0;j<n;j++){
+        const a=j/n*Math.PI*2+Math.random()*.13,dist=radius*(.46+Math.random()*.54);
+        particles.push({x,y,vx:Math.cos(a)*dist*1.7,vy:Math.sin(a)*dist*1.7,age:0,life:.66+Math.random()*.43,color:colors[(j+i)%colors.length],size:1.2+tier*.33+Math.random()*1.4});
+      }
+      if(victory)for(let j=0;j<25;j++){
+        particles.push({x,y,vx:(Math.random()-.5)*span*.85,vy:-30-Math.random()*100,age:0,life:1.25+Math.random()*.5,color:colors[(j+i)%colors.length],size:3+Math.random()*4,petal:j%3===0,confetti:true,angle:Math.random()*Math.PI*2,spin:(Math.random()-.5)*9});
+      }
+    }
+    let last=started;
+    function frame(now){
+      if(run!==partyRun)return;
+      const elapsed=now-started,dt=Math.min(.035,Math.max(0,(now-last)/1000));last=now;
+      while(emitted<bursts&&elapsed>=emitted*spacing)burst(emitted++);
+      ctx.clearRect(0,0,w,h);
+      ctx.lineCap='round';
+      for(let i=particles.length-1;i>=0;i--){
+        const p=particles[i];p.age+=dt;
+        if(p.age>=p.life){particles.splice(i,1);continue;}
+        const alpha=Math.min(1,(p.life-p.age)*2.4);
+        const ox=p.x,oy=p.y;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=Math.pow(.30,dt);p.vy=p.vy*Math.pow(.40,dt)+90*dt;
+        if(p.confetti){
+          p.angle+=p.spin*dt;ctx.save();ctx.globalAlpha=alpha*.9;ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.fillStyle=p.color;
+          if(p.petal){ctx.beginPath();ctx.ellipse(0,0,p.size*.55,p.size,0,0,Math.PI*2);ctx.fill();}
+          else ctx.fillRect(-p.size/2,-p.size*.65,p.size,p.size*1.3);
+          ctx.restore();continue;
+        }
+        ctx.globalAlpha=alpha*.75;ctx.strokeStyle=p.color;ctx.lineWidth=p.size;
+        ctx.beginPath();ctx.moveTo(ox-p.vx*.025,oy-p.vy*.025);ctx.lineTo(p.x,p.y);ctx.stroke();
+        ctx.globalAlpha=alpha;ctx.fillStyle='#fff9e3';ctx.beginPath();ctx.arc(p.x,p.y,p.size*.56,0,Math.PI*2);ctx.fill();
+      }
+      ctx.globalAlpha=1;
+      if(elapsed<duration){partyFrame=requestAnimationFrame(frame);}else{ctx.clearRect(0,0,w,h);next();}
+    }
+    partyFrame=requestAnimationFrame(frame);
+  }
+  next();
+}
+el('resultDialog').addEventListener('close',clearParties);
+for(const id of ['matchSetup','resultDialog','cupEditDialog','cupMoveDialog','septemberDialog','shakeDialog','threePpeokDialog','fourDialog','goDialog']){
+  const dialog=el(id);
+  dialog.addEventListener('submit',stopVoices,true);
+  dialog.addEventListener('cancel',stopVoices);
+}
+
 function message(value){el('status').textContent=value}
-function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,silentSynth=false){
+function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnabled=true){
   const preserved=['coinGold','coinPig','missionFx'].includes(kind);
   duration=preserved?duration:Math.max(kind==='revealFx'?2400:kind==='hiddenFx'?700:300,speedMs(duration));
   const overlay=el('overlay');
@@ -3023,7 +3839,7 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,silentSyn
   overlay.hidden=true;
   overlay.className='overlay '+kind;
   overlay.dataset.seat=owner===1?'cpu':'you';
-  if(['qualify','go','stop'].includes(kind))overlay.classList.add('celebration');
+  if(['qualify','go','stop','doubleFx'].includes(kind))overlay.classList.add('celebration');
   if(['ttadak','jjok','ppeok','bomb','sweep','bonus'].includes(kind))overlay.classList.add('combo');
   overlay.style.setProperty('--duration',duration+'ms');
   overlay.firstElementChild.textContent=label;
@@ -3034,12 +3850,12 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,silentSyn
   if(kind==='scanFx'&&label==='스캔 성공')voice='scan-ok';
   if(kind==='missFx')voice='scan-no';
   if(kind==='qualify')voice=label.includes('흔들기')?'shake':null;
-  if(label==='자뻑')voice='self-ppeok';
-  if(label==='뻑 회수')voice='recover';
+  if(label==='자뻑'||label.startsWith('히든 자뻑'))voice='self-ppeok';
+  if(label==='뻑 회수'||label.startsWith('히든 뻑 회수'))voice='recover';
   try{ charEffectReaction(kind,label,owner); }catch{}
   try{ fxImpact(kind,label,owner); }catch{}
   if(voice&&voiceEnabled)speak(voice);
-  if(!silentSynth&&kind!=='revealFx'&&kind!=='scanFx')sound(kind);
+  if(soundEnabled&&kind!=='revealFx'&&kind!=='scanFx')sound(kind);
   return wait(duration).then(()=>{overlay.hidden=true});
 }
 function shuffle(cards){
@@ -3129,7 +3945,7 @@ function announceMissionPrize(prize,special){
   return speak((special?'mission-special-':'mission-reward-')+prize.kind+'-'+prize.amount);
 }
 async function missionCelebration(label,special=false,prize,owner=0){
-  const effect=playEffect('missionFx',label,special?2350:2000,!prize,owner);
+  const effect=playEffect('missionFx',label,special?2350:2000,!prize,owner,owner!==0||!prize);
   if(prize)announceMissionPrize(prize,special);
   if(special)el('overlay').classList.add('special-mission');
   const confetti=document.createElement('div');
@@ -3179,7 +3995,9 @@ async function checkMissions(allowPending=false){
   render();
   const label=(mission.special?'SPECIAL MISSION':'MISSION')+' · '+(winner===0?'내가 달성':'상대가 달성');
   message((winner===0?'내가':'상대가')+' 공동 미션을 달성했어요. '+missionPrizeLabel(mission.prize));
+  if(winner===0)playParties([{kind:'mission',tier:partyTier('mission',mission.special),title:mission.special?'스페셜 미션 성공!':'미션 성공!',detail:missionPrizeLabel(mission.prize)}],document.body);
   await missionCelebration(label,mission.special,mission.prize,winner);
+  if(winner===0)clearParties();
 }
 async function decideOpeningOrder(){
   const panel=el('openingOrder');
@@ -3219,12 +4037,24 @@ async function decideOpeningOrder(){
   row.replaceChildren();
   return first;
 }
+function syncRoomChoices(){
+  const inputs=[...el('matchSetup').querySelectorAll('[name=stakeChoice]')];
+  for(const input of inputs){
+    const stake=Number(input.value);
+    input.disabled=!canEnterRoom(stake,profile.balance);
+    input.closest('label').title=input.disabled?roomLimitText(stake):roomLabels[stake]+' 입장 가능';
+    if(input.disabled)input.checked=false;
+  }
+  if(!inputs.some(input=>input.checked))inputs.find(input=>!input.disabled).checked=true;
+  el('roomBalance').textContent='내 보유 코인 '+profile.balance.toLocaleString('ko-KR')+' · 비활성 방은 입장 조건 미달';
+}
 async function startMatch(){
   if(el('start').disabled)return;
   openCharSelect('match');
 }
 async function startMatchAfterChar(chars){
   if(el('start').disabled)return;
+  stopVoices();
   const rc=chars?.[1]??activeChar(1);
   const initialAi=aiCharacters[rc?.ai]?rc.ai:(aiCharacters[profile.aiCharacter]?profile.aiCharacter:'fox');
   closeAiMenu();
@@ -3250,15 +4080,24 @@ async function startMatchAfterChar(chars){
       }
     }
   }
+  const stake=Number(el('stakeChoice')?.value)||1000;
+  const total=seriesLength(el('seriesChoice')?.value);
+  if(!canEnterRoom(stake,profile.balance)){message('방 입장 조건을 충족하지 못했습니다.');return;}
   saveProfile();
   wallet();
-  series={stake:Number(el('stakeChoice').value),total:Number(el('seriesChoice').value),round:1};
+  series={stake,total,round:1,doubleCount:0};
   matchChars=chosenChars??chars;
   pendingChars=chosenChars??chars;
   await begin();
 }
+function updateSeriesBox(){
+  el('seriesStatus').textContent=(series.total===Infinity?series.round+'판째 · 계속':series.total+'판 중 '+series.round+'판')+'\n점당 '+coinsPerPoint().toLocaleString('ko-KR')+'원';
+  el('seriesDoubleCount').hidden=series.doubleCount===0;
+  el('seriesDoubleCount').textContent=series.doubleCount?series.doubleCount+'판 연속 묻고 더블':'';
+}
 async function begin(firstPlayer,stake=series.stake){
   if(el('start').disabled)return;
+  if(!canEnterRoom(series.stake,profile.balance)){message(roomLimitText(series.stake)+' · 다른 방을 선택하세요.');return;}
   unlock();
   sound('start');
   sound('shuffle');
@@ -3266,10 +4105,12 @@ async function begin(firstPlayer,stake=series.stake){
   setTimeout(()=>el('drawPile')?.classList.remove('shuffling'),760);
   speak('start');
   game=null;
+  resetCardFit();
   render();
   el('start').disabled=true;
   el('phase').textContent='';
   message('');
+  await cardArtReady;
   const openingPlayer=firstPlayer??await decideOpeningOrder();
   const pile=Array.from({length:48},(_,id)=>({id,month:Math.floor(id/4),art:id%4}));
   const bonusSlots=shuffle(Array.from({length:20},(_,index)=>index));
@@ -3303,7 +4144,7 @@ async function begin(firstPlayer,stake=series.stake){
   game.chars=pendingChars??matchChars??defaultChars(); matchChars=game.chars; pendingChars=null; refreshCharacterVisuals();
   el('phase').textContent=(openingPlayer===0?'내가 선공':cpuName()+' 선공')+' · 첫 턴에는 히든을 쓸 수 없어요';
   el('start').textContent='다시 시작';
-  el('seriesStatus').textContent=series.total+'판 중 '+series.round+'판\n점당 '+coinsPerPoint().toLocaleString('ko-KR')+'원';
+  updateSeriesBox();
   message('손패를 골라 첫 턴을 시작하세요.');
   bgmStart();
   charSay(0,'greet',{force:true});
@@ -3371,7 +4212,8 @@ function canHide(owner){
 function visibleBoard(owner){
   const pending=game.pending;
   if(!pending||pending.owner===owner)return game.board;
-  const board=pending.boardBefore.filter(card=>card.id!==pending.exposedId);
+  const transferred=pending.scanResult?.from===pending.owner?pending.scanResult.transferred:null;
+  const board=pending.boardBefore.filter(card=>card.id!==pending.exposedId&&card.id!==transferred?.id);
   if(pending.exposedDiscard)board.push(pending.exposedDiscard);
   return board;
 }
@@ -3413,6 +4255,7 @@ async function selectCapture(matches,owner){
   const typeLabel=card=>({광:'광',십:'열끗',띠:'띠',피:piValue(card)===2?'쌍피':'피'})[typeOf(card)];
   el('captureOptions').textContent=monthLabel(first)+' · '+typeLabel(first)+' / '+typeLabel(second);
   prompt.hidden=false;
+  scheduleCardFit();
   speak('capture-choice');
   const options=matches.map(card=>el('board').querySelector('[data-card="'+card.id+'"]'));
   return new Promise(resolve=>{
@@ -3424,6 +4267,7 @@ async function selectCapture(matches,owner){
         }
       };
       const pick=()=>{
+        stopVoices();
         for(const [element,click,keydown] of bindings){
           element.classList.remove('capture-choice');
           element.removeAttribute('role');
@@ -3432,6 +4276,7 @@ async function selectCapture(matches,owner){
           element.removeEventListener('keydown',keydown);
         }
         prompt.hidden=true;
+        scheduleCardFit();
         resolve(matches[index]);
       };
       node.classList.add('capture-choice');
@@ -3547,6 +4392,17 @@ function turnCombo(card,drawn,matches){
   return card&&drawn?.month===card.month?['jjok','ppeok','ttadak'][matches.length]:null;
 }
 const moveNames={jjok:'쪽',ppeok:'뻑',ttadak:'따닥',bomb:'폭탄',sweep:'판쓸'};
+// Record how the three-card stack was created, not how the fourth card is played.
+function recordPpeok(month,owner,hidden=false){
+  game.ppeokGroups.set(month,{owner,hidden});
+}
+function takePpeokReward(month,owner){
+  const group=game.ppeokGroups.get(month);
+  game.ppeokGroups.delete(month);
+  const self=group?.owner===owner;
+  const hidden=group?.hidden===true;
+  return {label:hidden?(self?'히든 자뻑':'히든 뻑 회수'):(self?'자뻑':'뻑 회수'),count:(self?2:1)+(hidden?1:0)};
+}
 function stealPi(owner,count){
   let moved=0;
   while(moved<count&&transferPi(1-owner,owner))moved++;
@@ -3819,6 +4675,31 @@ function isLastTurn(owner){
   return hand.length+game.debt[owner]+game.bonusHands[owner].length===0||game.drawsLeft===0;
 }
 const openingPpeokAwards=[1,5,10];
+function isOpeningThreePpeok(owner,turnIndex){
+  return turnIndex===2&&game.openingPpeok[owner].length===2;
+}
+async function finishThreePpeok(owner){
+  if(game.ended)return;
+  const quote=settlementQuote(owner,7,'쓰리뻑');
+  let defer=false;
+  el('phase').textContent=(owner===0?'나':currentAI().name)+' 쓰리뻑 · 기본 7점 승리 확정';
+  if(owner===0){
+    const eligible=canEnterRoom(series.stake,profile.balance);
+    el('threePpeokScore').textContent=quote.score+'점';
+    el('threePpeokPayout').textContent='그만하기 · +' +quote.payout.toLocaleString('ko-KR')+' 코인 정산';
+    el('threePpeokDouble').disabled=!eligible;
+    el('threePpeokDoubleInfo').textContent=eligible?'묻고 더블 · 이번 판 승리 기록, 정산 0코인 · 다음 판 점당 '+(coinsPerPoint()*2).toLocaleString('ko-KR')+'코인':roomLimitText(series.stake)+' · 다음 판 입장 불가';
+    const decision=await choose(el('threePpeokDialog'),'stop');
+    defer=decision==='double'&&canEnterRoom(series.stake,profile.balance);
+  }else{
+    // The winner chooses: computer uses the same difficulty-based double policy.
+    defer=cpuWantsDouble(7);
+    const label=defer?currentAI().name+' 쓰리뻑 · 묻고 더블!':currentAI().name+' 쓰리뻑 · 7점 승리';
+    message(label);
+    await playEffect(defer?'doubleFx':'stop',label,1450,!defer,1);
+  }
+  finish(owner,7,'쓰리뻑',defer);
+}
 async function resolvePpeok(owner,turnIndex){
   const rounds=game.openingPpeok[owner];
   const consecutive=turnIndex===rounds.length&&turnIndex<openingPpeokAwards.length;
@@ -3838,10 +4719,11 @@ async function resolvePpeok(owner,turnIndex){
   const formatted=coins.toLocaleString('ko-KR');
   message(coins===0?title+'! 가져갈 코인이 없어요.':owner===0?title+'! 상대에게서 '+formatted+'코인을 가져왔어요.':'상대 '+title+'! 내 코인 '+formatted+'을 가져갔어요.');
   await playEffect('ppeok',title+' · +'+formatted+'코인',1800,true,owner);
-  if(turnIndex===2)finish(owner,7,'쓰리뻑');
+  if(turnIndex===2)await finishThreePpeok(owner);
 }
 async function flyBombCard(node,from,to,collecting=false){
   const flight=node.cloneNode(true);
+  copyCardPixels(node,flight);
   flight.classList.add('bomb-flight');
   flight.setAttribute('aria-hidden','true');
   flight.style.left=from.left+'px';
@@ -3882,6 +4764,38 @@ function showBombImpact(board,base,beat){
   }
   return blast;
 }
+function showBombBarrage(board,beat){
+  const layer=document.createElement('div');
+  layer.className='bomb-barrage';
+  layer.setAttribute('aria-hidden','true');
+  const spots=[[[23,35]],[[23,66],[76,26]],[[17,30],[80,37],[51,74]]][beat];
+  for(const [index,[x,y]] of spots.entries()){
+    const bomb=document.createElement('div');
+    bomb.className='barrage-bomb';
+    bomb.style.setProperty('--bx',x+'%');
+    bomb.style.setProperty('--by',y+'%');
+    bomb.style.setProperty('--bomb-delay',speedMs(index*105)+'ms');
+    bomb.style.setProperty('--bomb-life',speedMs(155)+'ms');
+    bomb.style.setProperty('--burst-delay',speedMs(155+index*105)+'ms');
+    bomb.style.setProperty('--burst-life',speedMs(210)+'ms');
+    for(const name of ['barrage-shell','barrage-flash','barrage-ring']){
+      const piece=document.createElement('i');
+      piece.className=name;
+      bomb.append(piece);
+    }
+    layer.append(bomb);
+  }
+  board.parentElement.append(layer);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const surface=board.closest('.shared')??board;
+    const distance=[4,7,10][beat];
+    surface.animate([0,-1,1,-.8,.7,-.45,.25,0].map((offset,index)=>({
+      transform:'translate('+offset*distance+'px,'+(index%2?offset*distance*.4:0)+'px)'
+    })),{delay:speedMs(120),duration:speedMs(245+beat*105)});
+  }
+  sound('bombBarrage',beat);
+  return layer;
+}
 async function animateBomb(cards,target,owner,origins){
   const board=el('board');
   const base=board.querySelector('[data-card="'+target.id+'"]');
@@ -3910,15 +4824,20 @@ async function animateBomb(cards,target,owner,origins){
     const blast=showBombImpact(board,base,beat);
     sound('bombImpact',beat);
     triggerShake(final?3:beat+1);
-    await pause(final?630:beat===1?380:260);
-    blast.remove();
-    spark.remove();
-    impact.remove();
+    const barrage=showBombBarrage(board,beat);
+    try{await pause(final?680:beat===1?520:400);}
+    finally{
+      barrage.remove();
+      blast.remove();
+      spark.remove();
+      impact.remove();
+    }
   }
   const from=base.getBoundingClientRect();
   const to=el(owner===0?'youEat':'cpuEat').getBoundingClientRect();
   base.style.visibility='hidden';
   const pile=base.cloneNode(true);
+  copyCardPixels(base,pile);
   pile.style.visibility='visible';
   const intake=flyBombCard(pile,from,to,true);
   base.classList.add('bomb-collected');
@@ -3965,7 +4884,7 @@ async function showTurn(card,owner,bomb=false,bombOrigins,autoPair,submittedTarg
   const awards=[];
   if(combo==='ppeok'){
     game.board.push(card,drawn);
-    game.ppeokGroups.set(card.month,owner);
+    recordPpeok(card.month,owner);
   }else if(combo==='jjok'||combo==='ttadak'||bomb){
     game.board=game.board.filter(item=>!matching.includes(item));
     game.captured[owner].push(card,...matching);
@@ -3974,9 +4893,8 @@ async function showTurn(card,owner,bomb=false,bombOrigins,autoPair,submittedTarg
       for(const item of bombExtras)hand.splice(hand.indexOf(item),1);
       game.debt[owner]+=2;
       if(drawn&&collectible(drawn,owner,undefined,selected.at(-1))===3){
-        const self=game.ppeokGroups.get(drawn.month)===owner;
-        game.ppeokGroups.delete(drawn.month);
-        awards.push([self?'자뻑':'뻑 회수',self?2:1]);
+        const reward=takePpeokReward(drawn.month,owner);
+        awards.push([reward.label,reward.count]);
       }
     }else game.captured[owner].push(drawn);
     awards.push([combo,1]);
@@ -3984,9 +4902,8 @@ async function showTurn(card,owner,bomb=false,bombOrigins,autoPair,submittedTarg
     for(const [index,[played]] of actions.entries()){
       const taken=collectible(played,owner,undefined,selected[index]);
       if(taken===3){
-        const self=game.ppeokGroups.get(played.month)===owner;
-        game.ppeokGroups.delete(played.month);
-        awards.push([self?'자뻑':'뻑 회수',self?2:1]);
+        const reward=takePpeokReward(played.month,owner);
+        awards.push([reward.label,reward.count]);
       }
     }
   }
@@ -4012,9 +4929,9 @@ async function showTurn(card,owner,bomb=false,bombOrigins,autoPair,submittedTarg
       fxPop((owner===0?'+':'-')+moved+'피',{cls:'small',color:owner===0?'#9ae3c9':'#ff9a9a',x:owner===0?57:43,y:46});
       setTimeout(()=>charSay(owner,owner===0?'cheer':'taunt'),760);
     }
-    const label=kind==='bomb'?'폭탄 + 자동 흔들기 ×'+(owner===0?shakeMultiplier():2)+(moved?' · 피 1장 이동':''):(moveNames[kind]??kind);
+    const label=kind==='bomb'?'폭탄 + 자동 흔들기 ×'+(owner===0?shakeMultiplier():2)+(moved?' · 피 1장 이동':''):(kind.startsWith('히든 ')?kind+' · 피 '+moved+'장 이동':moveNames[kind]??kind);
     await playEffect(moveNames[kind]?kind:'ppeok',label,kind==='bomb'?1700:1250,true,owner);
-    if(moved&&kind!=='자뻑')speak(owner===0?'win-pi':'lose-pi');
+    if(moved&&kind!=='자뻑'&&kind!=='히든 자뻑')speak(owner===0?'win-pi':'lose-pi');
     if(moved)await checkMissions();
   }
   if(bonus&&!cpuSpecial&&combo!=='ppeok')await bonusEffect(bonus,owner);
@@ -4037,9 +4954,9 @@ function preloadCardArt(){
   }
 }
 preloadCardArt();
-function face(card,{click,back=false,sealed=false,shown=false,matchable=false,guaranteed=false,bombReady=false}={}){
-  const node=document.createElement(click?'button':'div');
-  if(click){node.type='button';node.addEventListener('click',click)}
+function face(card,{click,interactiveSlot=false,back=false,sealed=false,shown=false,matchable=false,guaranteed=false,bombReady=false}={}){
+  const node=document.createElement(click||interactiveSlot?'button':'div');
+  if(node.tagName==='BUTTON'){node.type='button';node.disabled=!click;node.onclick=click?function(){stopVoices();click(this);}:null;}
   node.className=['card',back?'back':'front',sealed?'sealed':'',shown?'shown':'',matchable?'matchable':'',guaranteed?'guaranteed':'',!back&&marks(card)?'secret':''].join(' ');
   node.dataset.card=card.id;
   if(card.bonus)node.classList.add('bonus',card.bonus);
@@ -4096,6 +5013,57 @@ function face(card,{click,back=false,sealed=false,shown=false,matchable=false,gu
   node.setAttribute('aria-label',back?(sealed?'숨겨진 패':'뒷면'):monthLabel(card)+' '+(piValue(card)===2?'쌍피':typeOf(card))+(matchable?', 바닥에 같은 달 패 있음':'')+(bombReady?', 자동 흔들기와 폭탄 가능':guaranteed?', 굳은 패':''));
   return node;
 }
+// Keep existing visual nodes alive; update only changed attributes and badges.
+function copyCardPixels(from,to){
+  const originals=from.querySelectorAll('canvas.art'),copies=to.querySelectorAll('canvas.art');
+  originals.forEach((canvas,index)=>copies[index]?.getContext('2d')?.drawImage(canvas,0,0));
+}
+function cardKey(node){
+  if(node.dataset.card!==undefined&&!node.classList.contains('stack-play')&&!node.classList.contains('discard-play'))return 'card:'+node.dataset.card;
+  return node.dataset.renderKey??null;
+}
+function patchCard(old,next){
+  if(old.tagName!==next.tagName||old.classList.contains('back')!==next.classList.contains('back'))return next;
+  if(old.className!==next.className)old.className=next.className;
+  for(const name of ['aria-label','title','style','role','tabindex','data-card','data-render-key']){
+    const value=next.getAttribute(name);
+    if(value===null){if(old.hasAttribute(name))old.removeAttribute(name);}
+    else if(old.getAttribute(name)!==value)old.setAttribute(name,value);
+  }
+  if(old.tagName==='BUTTON'){old.disabled=next.disabled;old.onclick=next.onclick;}
+  if(old.classList.contains('blank-hand')||old.classList.contains('scan-empty')){
+    if(old.textContent!==next.textContent)old.textContent=next.textContent;
+    return old;
+  }
+  const existingArt=[...old.children].find(n=>n.classList.contains('art')||n.tagName==='I'&&old.classList.contains('back'));
+  const newArt=[...next.children].find(n=>n.classList.contains('art')||n.tagName==='I'&&next.classList.contains('back'));
+  if(!existingArt||!newArt)return next;
+  const decorations=node=>[...node.children].filter(n=>n!==existingArt&&n!==newArt);
+  const before=decorations(old),after=decorations(next);
+  if(before.map(n=>n.outerHTML).join('')!==after.map(n=>n.outerHTML).join('')){
+    before.forEach(n=>n.remove());old.append(...after);
+  }
+  return old;
+}
+function syncCardChildren(parent,desired){
+  const prior=new Map([...parent.children].map(node=>[cardKey(node),node]).filter(([key])=>key!==null));
+  const kept=new Set();
+  let cursor=parent.firstElementChild;
+  for(const next of desired){
+    const key=cardKey(next),old=key===null?null:prior.get(key);
+    let node=next;
+    if(old){
+      if(next.classList.contains('ppeok-stack')&&old.classList.contains('ppeok-stack')){
+        syncCardChildren(old,[...next.children]);node=old;
+      }else node=patchCard(old,next);
+    }
+    if(node!==cursor)parent.insertBefore(node,cursor);
+    kept.add(node);
+    cursor=node.nextElementSibling;
+  }
+  for(const child of [...parent.children])if(!kept.has(child))child.remove();
+}
+
 function canBombWith(card,hand,board){
   return Boolean(card)&&hand.filter(item=>item.month===card.month).length===3
     &&board.filter(item=>item.month===card.month).length===1;
@@ -4179,8 +5147,8 @@ function render(){
   el('scan').textContent=game?.scanChoosing?'스캔 취소':'스캔';
   el('scan').setAttribute('aria-pressed',String(Boolean(game?.scanChoosing)));
   const cpuPoints=game?roundScore(1,visibleCaptures(1)):0, youPoints=game?roundScore(0):0;
-  el('cpuScore').textContent=currentAI().name+' · '+cpuPoints+'점 · '+(game?visibleCaptures(1).length:0)+'장';
-  el('youScore').textContent='나 · '+youPoints+'점 · '+(game?.captured[0].length??0)+'장';
+  el('cpuScore').textContent=currentAI().name+' · '+cpuPoints+'점'+(game?.go[1]?' · '+game.go[1]+'고':'')+' · '+(game?visibleCaptures(1).length:0)+'장';
+  el('youScore').textContent='나 · '+youPoints+'점'+(game?.go[0]?' · '+game.go[0]+'고':'')+' · '+(game?.captured[0].length??0)+'장';
   updateScoreBadges(cpuPoints,youPoints,Boolean(game));
   renderDrawPile();
   el('round').textContent=game?.ended?'대국 종료':game?'턴 '+Math.min(10,game.turns[0]+1)+' / 10':'';
@@ -4234,29 +5202,30 @@ function render(){
   }
   const blanks=(owner)=>Array.from({length:game?.debt[owner]??0},(_,index)=>{
     const clickable=ready&&owner===0;
-    const node=document.createElement(clickable?'button':'div');
+    const node=document.createElement(owner===0?'button':'div');
+    node.dataset.renderKey='blank:'+index;
     node.className='card front blank-hand';
     node.textContent='무지패';
     node.setAttribute('aria-label','무지패 '+(index+1)+(clickable?' 버리기':''));
-    if(clickable){node.type='button';node.onclick=()=>play(null);}
+    if(owner===0){node.type='button';node.disabled=!clickable;node.onclick=clickable?()=>play(null):null;}
     return node;
   });
-  el('cpu').replaceChildren(...(game?.cpu??[]).map(card=>face(card,{back:true})),...blanks(1),...(game?.bonusHands[1]??[]).map(card=>face(card,{back:true})));
+  syncCardChildren(el('cpu'),[...(game?.cpu??[]).map(card=>face(card,{back:true})),...blanks(1),...(game?.bonusHands[1]??[]).map(card=>face(card,{back:true}))]);
   const sortedHand=[...(game?.you??[])].sort((first,second)=>first.month-second.month||first.art-second.art);
-  el('hand').replaceChildren(...sortedHand.map(card=>face(card,{
-    click:ready?()=>play(card):null,
+  syncCardChildren(el('hand'),[...sortedHand.map(card=>face(card,{
+    interactiveSlot:true,click:ready?()=>play(card):null,
     matchable:ready&&visibleBoard(0).some(item=>item.month===card.month),
     guaranteed:ready&&isGuaranteed(card),
     bombReady:ready&&canBombWith(card,game.you,visibleBoard(0))
-  })),...blanks(0),...(game?.bonusHands[0]??[]).map(card=>face(card,{click:ready?()=>useHandBonus(card):null})));
+  })),...blanks(0),...(game?.bonusHands[0]??[]).map(card=>face(card,{interactiveSlot:true,click:ready?()=>useHandBonus(card):null}))]);
   const board=el('board');
-  board.replaceChildren();
+  const boardNodes=[];
   const stacks=new Map();
   const visibleCards=game?visibleBoard(0):[];
   const monthCounts=new Map();
   for(const card of visibleCards)monthCounts.set(card.month,(monthCounts.get(card.month)??0)+1);
   for(const card of visibleCards){
-    const node=face(card,{click:game.scanChoosing?()=>scanCard(card,node):null});
+    const node=face(card,{click:game.scanChoosing?actual=>scanCard(card,actual):null});
     if(game.scanChoosing){
       node.classList.add('scan-choice');
       node.setAttribute('aria-label',monthLabel(card)+' '+typeOf(card)+' 스캔');
@@ -4265,22 +5234,25 @@ function render(){
       if(!stacks.has(card.month)){
         const stack=document.createElement('div');
         stack.className='ppeok-stack';
+        stack.dataset.renderKey='ppeok:'+card.month;
         stack.setAttribute('aria-label',monthLabel(card)+' 뻑패 묶음');
         stacks.set(card.month,stack);
-        board.append(stack);
+        boardNodes.push(stack);
       }
       stacks.get(card.month).append(node);
-    }else board.append(node);
+    }else boardNodes.push(node);
   }
   if(game?.scanChoosing){
     const slot=document.createElement('button');
     slot.className='card scan-empty';
+    slot.dataset.renderKey='scan-empty';
     slot.type='button';
     slot.textContent='빈자리';
     slot.setAttribute('aria-label','빈자리 스캔');
-    slot.onclick=()=>scanCard(null,slot);
-    board.append(slot);
+    slot.onclick=function(){scanCard(null,this);};
+    boardNodes.push(slot);
   }
+  syncCardChildren(board,boardNodes);
   if(el('eatDialog')?.open)renderEatDialog();
 }
 let eatDialogOwner=null;
@@ -4332,6 +5304,7 @@ function scan(){
   const pending=game?.pending;
   if(!game||game.ended||pending?.owner!==1||pending.scanned)return;
   if(game.scanChoosing){
+    stopVoices();
     game.scanChoosing=false;
     game.busy=false;
     el('phase').textContent='내 차례';
@@ -4341,6 +5314,7 @@ function scan(){
     return;
   }
   if(game.busy)return;
+  stopVoices();
   unlock();
   game.scanChoosing=true;
   game.busy=true;
@@ -4364,18 +5338,21 @@ function transferPi(from,to,pending,excludedCard){
     ??eligible[0];
   if(!pi)return false;
   transferCaptured(pi,from,to,pending);
-  return true;
+  return pi;
 }
 function transferCaptured(card,from,to,pending){
   const source=game.captured[from];
   const before=game.go[from]>0?roundScore(from):0;
-  source.splice(source.indexOf(card),1);
+  const index=source.indexOf(card);
+  if(index<0)return false;
+  source.splice(index,1);
   if(before>=7&&roundScore(from)<=6)game.goRecovery[from]=true;
   game.captured[to].push(card);
   if(pending){
     if(from===pending.owner)pending.capturedBefore=pending.capturedBefore.filter(item=>item!==card);
-    else pending.capturedBefore.push(card);
+    else if(!pending.capturedBefore.includes(card))pending.capturedBefore.push(card);
   }
+  return true;
 }
 function puff(node){
   node.classList.add('scan-vanish');
@@ -4387,9 +5364,33 @@ function puff(node){
     node.append(particle);
   }
 }
+function resolveScan(pending,guess,scanner){
+  const target=guess==null?null:pending.boardBefore.find(card=>card.id===guess.id);
+  const found=target
+    ?pending.revealCards.find(card=>card.id===target.id&&!game.board.some(item=>item.id===card.id))??null
+    :guess==null&&pending.discardedCard&&game.board.some(item=>item.id===pending.discardedCard.id)?pending.discardedCard:null;
+  const hit=Boolean(found);
+  if(hit&&target)pending.exposedId=found.id;
+  else if(hit)pending.exposedDiscard=found;
+  const from=hit?pending.owner:scanner,to=1-from;
+  const transferred=transferPi(from,to,pending,found)||null;
+  const result={scanner,guess:target,found,hit,from,to,transferred};
+  pending.scanResult=result;
+  return result;
+}
+function scanCardName(card){
+  return card?monthLabel(card)+' '+(piValue(card)===2?'쌍피':piValue(card)===3?'3피':typeOf(card)):'없음';
+}
+function scanResultText(result){
+  const target=result.guess?scanCardName(result.guess):'빈자리';
+  const found=result.hit?'찾은 패: '+scanCardName(result.found):'선택: '+target+' · 실패';
+  const move=result.transferred?(result.to===0?'내가 받은 피: ':'상대가 받은 피: ')+scanCardName(result.transferred):'이동한 피 없음';
+  return found+' · '+move;
+}
 async function scanCard(card,node){
   const pending=game.pending;
   if(!game.scanChoosing||pending?.owner!==1||pending.scanned||(card?!visibleBoard(0).includes(card):!node.classList.contains('scan-empty')))return;
+  stopVoices();
   game.scanChoosing=false;
   pending.scanned=true;
   for(const choice of el('board').querySelectorAll('button')){
@@ -4403,36 +5404,34 @@ async function scanCard(card,node){
   sound('scanSweep');
   await sweep;
   batooSweep(950);
-  const foundDiscard=!card&&pending.discardedCard;
-  const hit=card?!game.board.includes(card):Boolean(foundDiscard);
-  if(hit&&card){
+  const result=resolveScan(pending,card,0);
+  if(result.hit&&card){
     puff(node);
     scanPulse(node);
     batooBurst(node,'found');
     /* v0.2.5: 스캔으로 히든을 찾았을 때(성공)만 — 오투게임 스캔 적중 사운드(깨지는 사운드) */
     batooSfx('scan_find_success');
     await pause(900);
-    pending.exposedId=card.id;
-  }else if(foundDiscard){
-    const found=face(pending.discardedCard,{shown:true});
+  }else if(result.hit){
+    const found=face(result.found,{shown:true});
     found.classList.add('revealed-hidden');
     node.replaceWith(found);
     batooBurst(found,'found');
     batooSfx('scan_find_success');
-    pending.exposedDiscard=pending.discardedCard;
+    sound('scanPop');
     await pause(650);
   }
-  const transferred=hit?transferPi(1,0,pending,card??pending.discardedCard):transferPi(0,1,pending);
-  const label=hit?'스캔 성공':'스캔 실패';
+  const label=result.hit?'스캔 성공':'스캔 실패';
   el('phase').textContent=label;
-  message((foundDiscard?'빈자리에서 상대 히든패를 찾았어요. ':'')+(transferred?(hit?'상대 피 1장을 가져왔어요.':'내 피 1장이 상대에게 넘어갔어요.'):piNotice(hit?0:1,0)));
+  message(scanResultText(result));
   render();
   /* v0.2.5: 실패는 밝은 팡파레 없이 어둡게 꺾여 떨어지는 좌절 사운드만 */
-  if(!hit)scanFailFx();
-  await playEffect(hit?'scanFx':'missFx',label,1500,true,0,!hit);
-  el('phase').textContent=label+' · '+matchLine(hit?'scanOk':'scanMiss');
-  if(transferred){
-    speak(hit?'win-pi':'lose-pi');
+  if(!result.hit)scanFailFx();
+  if(result.hit)sound('scanFx');
+  await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1500,true,0,result.hit),showScanResult(result)]);
+  el('phase').textContent=label+' · '+matchLine(result.hit?'scanOk':'scanMiss');
+  if(result.transferred){
+    speak(result.hit?'win-pi':'lose-pi');
     await checkMissions(true);
   }
   await offerCupSwitch();
@@ -4463,11 +5462,10 @@ async function hideMove(card,owner,submittedTarget){
   const pending={owner,turnIndex:game.turns[owner],lastTurn,finalDraw:drawn&&game.pile.length===0,boardBefore:[...game.board],capturedBefore:[...game.captured[owner]],
     marked:new Set(),combo,label:labels[combo],piReward:Number(combo==='jjok'||combo==='ttadak'),bonusCard:bonus,scanned:false};
   game.pending=pending;
-  let handTarget;
+  if(owner===0)render();
+  let handTarget=combo||lastTurn&&possibleCombo==='ttadak'
+    ?matching[0]:matching.includes(submittedTarget)?submittedTarget:await selectCapture(matching,owner);
   if(owner===0){
-    render();
-    handTarget=combo||lastTurn&&possibleCombo==='ttadak'
-      ?matching[0]:matching.includes(submittedTarget)?submittedTarget:await selectCapture(matching,owner);
     el('phase').textContent='내 히든패 놓기';
     await previewPlacement(card,handTarget,Boolean(handTarget)&&combo!=='ppeok');
     await pause(790);
@@ -4475,7 +5473,7 @@ async function hideMove(card,owner,submittedTarget){
   batooBurst(el('board').querySelector('[data-card="'+card.id+'"]')||el(owner===0?'hand':'cpu'),'use',{duration:1500});
   if(combo==='ppeok'){
     game.board.push(card,drawn);
-    game.ppeokGroups.set(card.month,owner);
+    recordPpeok(card.month,owner,true);
     for(const item of [card,drawn,...matching])pending.marked.add(item.id);
   }else if(combo){
     game.board=game.board.filter(item=>!matching.includes(item));
@@ -4486,15 +5484,20 @@ async function hideMove(card,owner,submittedTarget){
     for(const item of [card,drawn]){
       if(!item)continue;
       let target=handTarget;
-      if(item===drawn&&owner===0){
-        render();
+      if(item===drawn){
+        if(owner===0)render();
         target=await selectCapture(game.board.filter(candidate=>candidate.month===item.month),owner);
-        await previewPlacement(item,target);
-        await pause(420);
+        if(owner===0){
+          await previewPlacement(item,target);
+          await pause(420);
+        }
       }
       if(collectible(item,owner,pending.marked,target)===3){
-        if(!lastTurn)pending.piReward+=game.ppeokGroups.get(item.month)===owner?2:1;
-        game.ppeokGroups.delete(item.month);
+        const reward=takePpeokReward(item.month,owner);
+        if(!lastTurn){
+          pending.piReward+=reward.count;
+          (pending.ppeokRewards??=[]).push(reward);
+        }
       }
     }
   }
@@ -4533,13 +5536,12 @@ function revealVoiceKeys(owner,captures,discarded,retained=[]){
 function announceReveal(owner,captures,discarded,retained){
   if(!muted)enqueueVoices(revealVoiceKeys(owner,captures,discarded,retained).map(cue=>voiceItem(cue,true)));
 }
-async function showHiddenResults(captures,discarded,owner){
+async function showCardResult(panels,owner,title,note='',duration=3000){
   const results=el('hiddenResults');
   el(owner===1?'cpuSeatEffects':'youSeatEffects').append(results);
   const name=document.createElement('div');
   name.className='hidden-owner';
-  name.textContent=(owner===1?cpuName():profile.name)+' · 히든 공개';
-  const panels=[['히든으로 먹은 패',captures],['히든으로 버린 패',discarded]];
+  name.textContent=title;
   results.replaceChildren(name,...panels.map(([label,cards])=>{
     const panel=document.createElement('div');
     panel.className='hidden-result';
@@ -4552,9 +5554,24 @@ async function showHiddenResults(captures,discarded,owner){
     panel.append(title,faces);
     return panel;
   }));
+  if(note){
+    const info=document.createElement('div');
+    info.className='scan-transferred';info.textContent=note;results.append(info);
+  }
   results.hidden=false;
-  await wait(3000);
+  await wait(duration);
   results.hidden=true;
+}
+function showScanResult(result){
+  const title=(result.scanner===0?'내':'상대')+' 스캔 '+(result.hit?'성공':'실패');
+  const selected=result.hit?result.found:result.guess;
+  return showCardResult([[result.hit?'찾은 패':'선택한 패',selected?[selected]:[]],
+    [result.to===0?'내가 받은 피':'상대가 받은 피',result.transferred?[result.transferred]:[]]],result.scanner,title,
+    result.guess===null?'빈자리 스캔':'',Math.max(1600,speedMs(2200)));
+}
+function showHiddenResults(captures,discarded,owner,moved){
+  const note=moved?'히든 획득 후 스캔으로 이동: '+scanCardName(moved):'';
+  return showCardResult([['히든으로 먹은 패',captures],['히든으로 버린 패',discarded]],owner,(owner===1?cpuName():profile.name)+' · 히든 공개',note);
 }
 async function reveal(){
   const pending=game.pending;
@@ -4564,7 +5581,8 @@ async function reveal(){
   const who=pending.owner===0?'내':'상대';
   const ghosts=pending.owner===1?visibleBoard(0).filter(card=>!game.board.includes(card)):[];
   const remaining=game.board.filter(card=>pending.marked.has(card.id));
-  const captures=pending.revealCards.filter(card=>!card.bonus);
+  const movedByScan=pending.scanResult?.from===pending.owner&&pending.revealCards.includes(pending.scanResult.transferred)?pending.scanResult.transferred:null;
+  const captures=pending.revealCards.filter(card=>!card.bonus&&game.captured[pending.owner].includes(card));
   const discarded=remaining.filter(card=>!pending.boardBefore.includes(card));
   const retained=remaining.filter(card=>pending.boardBefore.includes(card));
   el('phase').textContent=who+' 히든 · 공개 중';
@@ -4592,6 +5610,7 @@ async function reveal(){
   const outcomes=['먹은 패 '+describe(captures)];
   if(discarded.length||!captures.length)outcomes.push('놓은 패 '+describe(discarded));
   if(retained.length)outcomes.push('남은 패 '+describe(retained));
+  if(movedByScan)outcomes.push('히든 획득 후 스캔 이동: '+scanCardName(movedByScan));
   if(pending.piReward&&pending.lastTurn)outcomes.push('마지막 차례 · 추가 피 없음');
   else if(pending.piReward&&!cpuSpecial)outcomes.push(piNotice(pending.owner,moved));
   message(outcomes.join(' · '));
@@ -4601,7 +5620,7 @@ async function reveal(){
   if(captures.length)sound('cardCrack');
   announceReveal(pending.owner,captures,discarded,retained);
   await Promise.all([
-    effect,showHiddenResults(captures,discarded,pending.owner),
+    effect,showHiddenResults(captures,discarded,pending.owner,movedByScan),
     discarded.length?pause(captures.length?160:0).then(()=>sound('cardThud')):undefined
   ]);
   await settlePig();
@@ -4617,10 +5636,28 @@ async function reveal(){
     speak(pending.owner===0?'win-pi':'lose-pi');
     await checkMissions();
   }
+  for(const reward of pending.ppeokRewards??[]){
+    if(reward.label.startsWith('히든 '))await playEffect('ppeok',reward.label+' · 최대 피 '+reward.count+'장 보상',950,true,pending.owner);
+  }
   if(pending.sweep)await playEffect('sweep','히든 판쓸',1200,true,pending.owner);
   if(pending.bonusCard&&!cpuSpecial)await bonusEffect(pending.bonusCard,pending.owner);
   if(pending.combo==='ppeok')await resolvePpeok(pending.owner,pending.turnIndex);
 }
+function fitResultDialog(){
+  const dialog=el('resultDialog'),content=el('resultFit');
+  if(!dialog.open)return;
+  content.style.zoom='1';
+  const css=getComputedStyle(dialog);
+  const inset=parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)+parseFloat(css.borderTopWidth)+parseFloat(css.borderBottomWidth);
+  const available=Math.max(60,Math.min(window.innerHeight,window.visualViewport?.height??window.innerHeight)-12-inset);
+  for(let i=0;i<4;i++){
+    const height=content.getBoundingClientRect().height;
+    if(height<=available+0.5)break;
+    content.style.zoom=String(Math.max(.1,Number(content.style.zoom)*available/height*.99));
+  }
+}
+window.addEventListener('resize',fitResultDialog);
+window.visualViewport?.addEventListener('resize',fitResultDialog);
 function settlementRows(id,rows){
   const scoreGrid=id==='scoreLines';
   el(id).replaceChildren(...rows.flatMap(([label,value,style,kind])=>{
@@ -4679,12 +5716,13 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const {lost,baseScore,goCount,go,subtotal,factors,score,computed,payout:quotedPayout}=settlementQuote(winner,forcedScore,forcedReason);
   const payout=deferPayout?0:quotedPayout;
   const nextStake=deferPayout?coinsPerPoint()*2:series.stake;
-  const deferredLabel=deferPayout?'이번 판 정산 0코인 · 다음 판 점당 '+nextStake.toLocaleString('ko-KR')+'코인':'';
+  const deferredLabel=deferPayout?(winner===1?currentAI().name+' 묻고 더블! · ':'묻고 더블! · ')+'이번 판 정산 0코인 · 다음 판 점당 '+nextStake.toLocaleString('ko-KR')+'코인':'';
   const voidGo=winner===null&&game.go.some((count,owner)=>count>0&&!qualifiesForGo(owner));
   game.ended=true;
   game.busy=false;
   const loss=lost?payout:0;
   const beforeBalance=profile.balance;
+  const beforeWins=profile.wins;
   if(winner===0){profile.balance+=payout;profile.cpuBalance-=payout;profile.wins++;}
   else if(lost){profile.balance-=loss;profile.cpuBalance+=payout;profile.losses++;}
   else if(!voidGo)profile.draws++;
@@ -4692,31 +5730,37 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const streakResult=recordStreak(winner,voidGo,coinsPerPoint(),deferPayout,game.streakMultiplier);
   profile.balance+=streakResult.bonus;
   const levelResult=awardRoundLevelPoints(winner);
+  const parties=resultParties(winner,streakResult,levelResult,beforeWins,profile.wins,profile.level);
   saveProfile();
   wallet();
-  const title=winner===null?(voidGo?'무효판':'나가리'):forcedReason==='쓰리뻑'?(lost?'상대 쓰리뻑 승리':'쓰리뻑 승리!'):lost?currentAI().name+' 승리':'승리!';
+  const title=winner===null?(voidGo?'무효판':'나가리'):forcedReason==='쓰리뻑'?(lost?'상대 쓰리뻑 승리':'쓰리뻑 승리!')+(deferPayout?' · 묻고 더블':''):lost?currentAI().name+(deferPayout?' 더블 승리!':' 승리'):'아싸~ 이겼다~~!!!';
   const coins=payout.toLocaleString('ko-KR');
   const lossText=loss.toLocaleString('ko-KR');
   const balance=profile.balance.toLocaleString('ko-KR');
   el('phase').textContent='대국 종료';
   message(deferPayout?title+' · '+deferredLabel:lost?title+' · '+score+'점 · 내 손실 '+lossText+' 코인':title+' · 내 점수 '+score+'점 · 코인 +'+coins);
   render();
-  el('resultDialog').className=winner===0?'win':lost?'loss':voidGo?'void':'';
+  el('resultDialog').className=(winner===0?'win':lost?'loss':voidGo?'void':'')+(deferPayout?' double-result':'');
   el('resultTitle').textContent=title;
   el('pointsLabel').textContent=lost?'상대 승리 점수':'내 획득 점수';
   el('coinsLabel').textContent=lost?'상대 획득 코인':'획득 코인';
   el('resultPoints').textContent=score+'점';
   el('resultCoins').textContent='+'+coins;
   const levelNotice=el('resultLevel');
-  levelNotice.hidden=levelResult.amount===0;
   levelNotice.classList.toggle('level-up',levelResult.levelUp);
-  levelNotice.textContent=levelResult.amount===0?'':'승점 +'+levelResult.amount+' · '+(levelResult.levelUp?'레벨 UP! ':'')+'Lv. '+profile.level;
+  el('resultLevelPoints').textContent='+'+levelResult.amount.toLocaleString('ko-KR')+'점';
+  el('resultLevelLabel').textContent=(levelResult.levelUp?'레벨 UP! · ':'')+'Lv. '+profile.level.toLocaleString('ko-KR');
   const streakNotice=el('resultStreak');
-  streakNotice.hidden=winner!==0&&!voidGo;
+  streakNotice.hidden=winner!==0&&!voidGo&&!deferPayout;
   streakNotice.className=streakResult.bonus?'streak-'+streakResult.milestones.at(-1):'';
-  streakNotice.textContent=streakResult.pending?'연승 유지 · 다음 판 승리 시 +'+profile.nextStreakMultiplier: winner===0?'🔥 '+streakResult.count+'연승 (+'+streakResult.increment+')'+(streakResult.bonus?' · '+streakResult.milestones.join('·')+'연승 보상 +'+streakResult.bonus.toLocaleString('ko-KR')+' 코인':''):'';
-  el('resultDetail').hidden=!lost&&!voidGo&&!deferPayout;
-  el('resultDetail').textContent=deferPayout?deferredLabel:voidGo?'고 이후 추가 점수 없음 · 다음 판 2배':lost?'내 손실 −'+lossText+' 코인':'';
+  el('streakCurrent').textContent='현재 '+streakResult.count.toLocaleString('ko-KR')+'연승 '+(streakResult.pending?'유지 중':'중');
+  el('streakBonus').textContent='연승 보너스 '+(streakResult.bonus?'+':'')+streakResult.bonus.toLocaleString('ko-KR')+' 코인';
+  const achievements=parties.filter(event=>event.kind==='achievement');
+  el('resultAchievement').hidden=!achievements.length;
+  el('resultAchievement').textContent=achievements.map(event=>event.title).join(' · ');
+  const goEnd=winner!==null&&forcedScore===undefined&&goCount>0?goCount+'고 후 스톱 · ':'';
+  el('resultDetail').hidden=!lost&&!voidGo&&!deferPayout&&!goEnd;
+  el('resultDetail').textContent=deferPayout?deferredLabel:voidGo?'고 이후 추가 점수 없음 · 다음 판 2배':lost?goEnd+'내 손실 −'+lossText+' 코인':goEnd?goEnd.slice(0,-3):'';
   const scoreRows=[];
   const pointOwner=lost?1:0;
   if(forcedScore!==undefined)scoreRows.push([forcedReason+' 기본 점수',forcedScore+'점','','item']);
@@ -4754,23 +5798,30 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   }
   const during=beforeBalance-startBalance-total(earned)+total(paid)-cardNet;
   if(during)coinRows.push(['기타 대국 보상',(during>0?'+':'−')+Math.abs(during).toLocaleString('ko-KR')+' 코인']);
-  coinRows.push([deferPayout?'묻고 떠블 · 정산 포기':lost?'정산 차감':'정산 합산',(lost?'−':'+')+coins+' 코인',lost?'loss-line':false]);
+  coinRows.push([deferPayout?'묻고 떠블 · 정산 포기':lost?'정산 차감':'정산 합산',(lost?'−':'+')+coins+' 코인',lost?'settlement-sum loss-line':'settlement-sum']);
   if(streakResult.bonus)coinRows.push([streakResult.milestones.join('·')+'연승 특별 보상','+'+streakResult.bonus.toLocaleString('ko-KR')+' 코인',true]);
   coinRows.push(['최종 잔액',balance+' 코인','result-total balance-line']);
   settlementRows('coinLines',coinRows);
   const dialog=el('resultDialog');
-  if(deferPayout&&series.round===series.total)series.total++;
-  const next=series.round<series.total;
-  dialog.querySelector('form button').textContent=next?'다음 판 ('+(series.round+1)+' / '+series.total+')':'확인';
-  if(next){
+  const plan=nextRoundPlan(series,deferPayout,profile.balance);
+  series.total=plan.total;
+  el('resultRoom').hidden=!plan.blocked;
+  el('resultRoom').textContent=plan.blocked?roomLimitText(series.stake)+' · 보유 코인 부족으로 연속 대국 종료':'';
+  el('resultExit').hidden=!(plan.next&&plan.continuous);
+  el('resultNext').textContent=plan.next?(plan.continuous?'다음 판 ('+(series.round+1)+'판째)':'다음 판 ('+(series.round+1)+' / '+series.total+')'):'확인';
+  dialog.returnValue='next';
+  if(plan.next){
     const nextStarter=winner??game.openingPlayer;
     dialog.addEventListener('close',()=>{
+      if(dialog.returnValue==='exit'){message('연속 대국 종료 · 다시 시작에서 방을 선택하세요.');return;}
       series.round++;
+      series.doubleCount=nextDoubleCount(series.doubleCount,deferPayout);
       void begin(nextStarter,nextStake);
     },{once:true});
   }
   dialog.showModal();
-  sound('end');
+  fitResultDialog();
+  if(winner!==0)sound('end');
   speak('end');
   bgmStop(true);
   if(game.chars){
@@ -4778,6 +5829,7 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
     if(winner!==null)setTimeout(()=>charSay(winner===0?1:0,'lose',{force:true,silent:true}),1750);
     else setTimeout(()=>charSay(0,'cheer',{force:true,silent:true}),1300);
   }
+  playParties(parties,dialog);
 }
 function shakeMultiplier(){return game.doubleShake?4:game.shaken?2:1;}
 function qualifiesForGo(owner,score=roundScore(owner)){
@@ -4847,25 +5899,21 @@ async function maybeComputerScan(){
   if(pending?.owner!==0||pending.scanned||Math.random()>=currentAI().scan)return;
   const guess=aiScanGuess(visibleBoard(1),game.cpu);
   pending.scanned=true;
-  const foundDiscard=guess===null&&pending.discardedCard;
-  const hit=guess? !game.board.includes(guess):Boolean(foundDiscard);
-  if(hit&&guess)pending.exposedId=guess.id;
-  else if(foundDiscard)pending.exposedDiscard=pending.discardedCard;
-  const transferred=hit?transferPi(0,1,pending,guess??pending.discardedCard):transferPi(1,0,pending);
-  const label=currentAI().name+' 스캔 '+(hit?'성공':'실패');
+  const result=resolveScan(pending,guess,1);
+  const label=currentAI().name+' 스캔 '+(result.hit?'성공':'실패');
   render();
   el('phase').textContent=label;
-  message(label+' · '+(transferred?(hit?'내 피 1장이 상대에게 넘어갔어요.':'상대 피 1장을 가져왔어요.'):'추가 피 없음'));
+  message(scanResultText(result));
   sound('scanSweep');
-  await playEffect(hit?'scanFx':'missFx',label,1000,true,1);
-  if(transferred)await checkMissions(true);
+  await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1000,true,1),showScanResult(result)]);
+  if(result.transferred)await checkMissions(true);
 }
 function cpuWantsGo(score){
   const mine=game.captured[1], opponentCards=game.pending?.owner===0?game.pending.capturedBefore:game.captured[0];
   const opponent=roundScore(0,opponentCards),gap=score-opponent;
   const remaining=Math.min(game.you.length+game.debt[0],game.cpu.length+game.debt[1]);
   if(remaining<1||opponent>=7)return false;
-  if(profile.aiCharacter==='rabbit')return opponent<=2&&remaining>=4&&Math.random()<.4;
+
   const board=visibleBoard(1), hand=game.cpu;
   const options=hand.filter(card=>board.some(c=>c.month===card.month)).map(card=>{
     const matches=board.filter(c=>c.month===card.month);
@@ -4880,8 +5928,29 @@ function cpuWantsGo(score){
   const currentMultiplier=(piTotal(opponentCards)<6?2:1)*(lightPoints(mine)>0&&!counts('광')?2:1)*(game.go[0]>0?2:1);
   const risk=opponent*.9+threat+(remaining===1?2:remaining===2?1:0)+(game.go[1]>0?1.4:0)+(currentMultiplier>=4?1.5:0)+(matches===0?3:0);
   const opportunity=best*1.7+Math.min(matches,3)*.85+Math.min(remaining,4)*.55+Math.min(gap,10)*.4;
-  const threshold=({panda:2.8,fox:1.2,tiger:-.7,lion:.8})[profile.aiCharacter]??1.2;
-  return best>0&&opportunity-risk>=threshold;
+  return aiGoPolicy({opponent,remaining,best,matches,opportunity,risk},currentAggression());
+}
+async function finishRegular(winner,showStop=false){
+  if(game.ended)return;
+  if(winner===1&&cpuWantsDouble(roundScore(1))){
+    const label=currentAI().name+' 묻고 더블! · 다음 판 점당 '+(coinsPerPoint()*2).toLocaleString('ko-KR')+'코인';
+    el('phase').textContent=label;
+    message(label+' · 이번 판 정산 0코인');
+    // Doubling ends this round; it is not a GO declaration.
+    const koreanVoice=globalThis.speechSynthesis?.getVoices().find(voice=>voice.lang.startsWith('ko'));
+    if(koreanVoice)enqueueVoices([{text:'묻고 더블! 다음 판으로 진행합니다.',voice:koreanVoice,timeout:2600}],true);
+    else stopVoices();
+    await playEffect('doubleFx',label,1800,false,1);
+    finish(1,undefined,undefined,true);
+    return;
+  }
+  if(showStop&&winner!==null){
+    const label=(winner===0?'나':currentAI().name)+(game.go[winner]?' '+game.go[winner]+'고 후':'')+' 스톱 · '+roundScore(winner)+'점';
+    el('phase').textContent=label;
+    message(label);
+    await playEffect('stop',label,1500,true,winner);
+  }
+  finish(winner);
 }
 async function checkScore(owner){
   if(game.ended)return;
@@ -4891,7 +5960,7 @@ async function checkScore(owner){
   if(!qualifiesForGo(owner,score))return;
   const canContinue=game.you.length+game.debt[0]>0&&game.cpu.length+game.debt[1]>0;
   if(!canContinue){
-    if(game.go[owner]>0){finish(owner);return;}
+    if(game.go[owner]>0){await finishRegular(owner,true);return;}
     if(!game.finalCandidates.includes(owner))game.finalCandidates.push(owner);
     return;
   }
@@ -4910,7 +5979,9 @@ async function checkScore(owner){
       el('stopFormula').textContent=first+(expression?' × '+expression:'')+' = '+quote.score.toLocaleString('ko-KR')+'점';
       el('stopCoin').textContent='+'+quote.payout.toLocaleString('ko-KR')+' 코인';
       el('stopLimit').textContent=quote.payout<quote.computed?'상대 잔액 한도 적용 · 원래 정산액 '+quote.computed.toLocaleString('ko-KR')+'코인':'';
-      el('goDoubleInfo').textContent='묻고 떠블 · 이번 판 승리 기록, 정산 0코인 · 다음 판 점당 '+(coinsPerPoint()*2).toLocaleString('ko-KR')+'코인';
+      const roomEligible=canEnterRoom(series.stake,profile.balance);
+      el('goDoubleButton').disabled=!roomEligible;
+      el('goDoubleInfo').textContent=roomEligible?'묻고 떠블 · 이번 판 승리 기록, 정산 0코인 · 다음 판 점당 '+(coinsPerPoint()*2).toLocaleString('ko-KR')+'코인':roomLimitText(series.stake)+' · 다음 판 입장 불가';
       const cup=ownCup();
       el('goCupButton').hidden=!cup;
       /* v0.2.5: 실제 고/스톱 팝업이 열린 뒤에만 안내 음성 재생 */
@@ -4924,6 +5995,7 @@ async function checkScore(owner){
         continue;
       }
       if(decision==='double'){
+        if(!canEnterRoom(series.stake,profile.balance))continue;
         finish(owner,undefined,undefined,true);
         return;
       }
@@ -4935,6 +6007,7 @@ async function checkScore(owner){
         const go=goReward(count);
         const label=count+'고!'+(go.multiplier>1?' · 승리 시 ×'+go.multiplier:'');
         el('phase').textContent=label;
+        render();
         await playEffect('go',label,1450);
         return;
       }
@@ -4948,13 +6021,13 @@ async function checkScore(owner){
       const rcGo=rivalCharInfo(), goLines=rcGo?.lines?.go?.length?rcGo.lines.go:currentAI().lines;
       const label=currentAI().name+' '+game.go[1]+'고! · '+goLines[game.go[1]%goLines.length];
       el('phase').textContent=label;
+      render();
       await playEffect('go',label,1450,true,1);
       return;
     }
     el('phase').textContent=cpuName()+' '+score+'점 · 스톱';
   }
-  await playEffect('stop',owner===0?'스톱 · '+score+'점':cpuName()+' 스톱',1500,true,owner);
-  finish(owner);
+  await finishRegular(owner,true);
   }finally{goStopGate=false;}
 }
 async function takeTurn(card,owner,hidden){
@@ -5025,6 +6098,11 @@ async function takeTurn(card,owner,hidden){
   }
   if(hidden&&!bomb&&!autoPair){
     await hideMove(card,owner,submittedTarget);
+    // A third consecutive opening ppeok ends now, including hidden moves.
+    if(game.pending?.combo==='ppeok'&&isOpeningThreePpeok(owner,game.pending.turnIndex)){
+      await reveal();
+      if(game.ended)return;
+    }
     const last=hand.length+game.debt[owner]===0;
     if(last&&game.go[owner]>0&&qualifiesForGo(owner)){
       await reveal();
@@ -5053,6 +6131,7 @@ async function playComputerTurn(){
 }
 async function play(card){
   if(!game||game.busy||game.ended||(card?!game.you.includes(card):!game.debt[0]))return;
+  stopVoices();
   unlock();
   const hidden=Boolean(card)&&game.armed&&canHide(0);
   game.busy=true;
@@ -5071,7 +6150,7 @@ async function play(card){
     if(pendingOwner!==undefined)await checkScore(pendingOwner);
     if(!game.ended){
       const winner=game.finalCandidates.find(owner=>qualifiesForGo(owner));
-      finish(winner??null);
+      await finishRegular(winner??null);
     }
     return;
   }
@@ -5655,6 +6734,7 @@ el('start').onclick=startMatch;
 el('scan').onclick=scan;
 el('hide').onclick=()=>{
   if(!game||game.busy||game.ended||!canHide(0))return;
+  stopVoices();
   game.armed=!game.armed;
   if(game.armed){ armedNoticeAutoHidden=false; armedNoticeShowing=false; }
   message(game.armed?'':'히든 선택을 취소했습니다.');
@@ -5725,8 +6805,9 @@ for(const [id,owner] of [['cpuEat',1],['youEat',0]]){
 el('eatDialogClose')?.addEventListener('click',()=>el('eatDialog').close());
 el('eatDialog')?.addEventListener('click',event=>{ if(event.target===el('eatDialog')) el('eatDialog').close(); });
 el('eatDialog')?.addEventListener('close',()=>{ if(eatDialogOwner!==null){ eatDialogOwner=null; } });
-/* ---------- 대국 설정: AI 성향 선택 메뉴 · 판돈/연속 대국 4버튼 ---------- */
+/* ---------- 대국 설정: AI 성향 선택 메뉴 · 방 5개 / 연속 대국 5개 버튼 ---------- */
 const AI_MENU_ORDER=['rabbit','panda','fox','tiger','lion'];
+const STAKE_ORDER=[1000,5000,10000,50000,100000];
 function aiMappedCharacters(key){
   try{ return (typeof CHARS!=='undefined'?CHARS:[]).filter(c=>c.ai===key); }catch{ return []; }
 }
@@ -5781,12 +6862,24 @@ document.addEventListener('click',event=>{
 });
 function syncStakeChips(){
   const input=el('stakeChoice'); if(!input)return;
-  for(const chip of document.querySelectorAll('#matchSetup .stake-chip')){
-    chip.setAttribute('aria-pressed',String(chip.dataset.stake===String(input.value)));
+  const chips=[...document.querySelectorAll('#matchSetup .stake-chip')];
+  for(const chip of chips){
+    const stake=Number(chip.dataset.stake);
+    const ok=canEnterRoom(stake,profile.balance);
+    chip.disabled=!ok;
+    chip.setAttribute('aria-disabled',String(!ok));
+    chip.title=ok?roomLabels[stake]+' 입장 가능':roomLimitText(stake);
   }
+  let value=Number(input.value);
+  if(!canEnterRoom(value,profile.balance))value=STAKE_ORDER.find(stake=>canEnterRoom(stake,profile.balance))??1000;
+  input.value=String(value);
+  for(const chip of chips)chip.setAttribute('aria-pressed',String(chip.dataset.stake===input.value));
+  const info=el('roomBalance');
+  if(info)info.textContent='내 보유 코인 '+profile.balance.toLocaleString('ko-KR')+' · 입장 기준 미달 방은 잠겨요';
 }
 for(const chip of document.querySelectorAll('#matchSetup .stake-chip')){
   chip.addEventListener('click',()=>{
+    if(chip.disabled)return;
     const input=el('stakeChoice'); if(!input)return;
     input.value=chip.dataset.stake;
     syncStakeChips();
@@ -5810,16 +6903,25 @@ for(const chip of document.querySelectorAll('#matchSetup .series-chip')){
 renderAiPicker(el('aiChoice')?.value||profile.aiCharacter||'fox');
 syncStakeChips();
 syncSeriesChips();
-const gameTable=document.querySelector('#gameStage .table');
 let fitFrame=0;
 function fitCards(parent,property,areas,maximum){
-  parent.style.removeProperty(property);
-  if(areas.every(area=>area.scrollHeight<=area.clientHeight+1&&area.scrollWidth<=area.clientWidth+1))return;
+  // Bottom-aligned wrapped hands may overflow upwards without increasing scrollHeight.
+  // Check actual card geometry as well as scroll extents.
+  const fits=()=>areas.every(area=>{
+    if(area.scrollHeight>area.clientHeight+1||area.scrollWidth>area.clientWidth+1)return false;
+    if(!['hand','cpu','board'].includes(area.id))return true;
+    const bounds=area.getBoundingClientRect();
+    return [...area.children].filter(node=>node.matches('.card,.ppeok-stack')).every(node=>{
+      const rect=node.getBoundingClientRect();
+      return rect.top>=bounds.top-1&&rect.bottom<=bounds.bottom+1&&rect.left>=bounds.left-1&&rect.right<=bounds.right+1;
+    });
+  });
+  if(fits())return;
   let low=1, high=maximum;
   while(low<high){
     const width=Math.ceil((low+high)/2);
     parent.style.setProperty(property,width+'px');
-    if(areas.every(area=>area.scrollHeight<=area.clientHeight+1&&area.scrollWidth<=area.clientWidth+1))low=width;
+    if(fits())low=width;
     else high=width-1;
   }
   parent.style.setProperty(property,low+'px');
@@ -5965,10 +7067,11 @@ function scheduleCardFit(){
     fitFrame=0;
     fitOpeningCards();
     fitCapturePiles();
+    fitPortraitStage();
     const portrait=portraitStageMQ.matches;
     const phoneLandscape=matchMedia('(max-height:520px) and (orientation:landscape) and (max-width:1000px)').matches;
-    fitPortraitStage();
-    if(portrait)gameTable.style.removeProperty('--fit-play-card');
+    const previewActive=Boolean(el('board').querySelector('.stack-play,.discard-play,.placement-target'));
+    if(portrait||previewActive)gameTable.style.removeProperty('--fit-play-card');
     else fitCards(gameTable,'--fit-play-card',phoneLandscape?[el('board')]:[el('board'),el('cpu'),el('hand')],69);
     for(const id of ['cpuEat','youEat']){
       const captured=el(id);
@@ -5978,6 +7081,23 @@ function scheduleCardFit(){
     fitPlayerPopups();
   });
 }
+function resetCardFit(){
+  gameTable.style.removeProperty('--fit-play-card');
+  for(const id of ['cpuEat','youEat'])el(id).style.removeProperty('--fit-taken-card');
+}
+function fitCardLayout(){
+  const portrait=portraitStageMQ.matches;
+  const phoneLandscape=matchMedia('(max-height:520px) and (orientation:landscape) and (max-width:1000px)').matches;
+  const previewActive=Boolean(el('board').querySelector('.stack-play,.discard-play,.placement-target'));
+  if(portrait)gameTable.style.removeProperty('--fit-play-card');
+  else if(!previewActive)fitCards(gameTable,'--fit-play-card',phoneLandscape?[el('board')]:[el('board'),el('cpu'),el('hand')],69);
+  for(const id of ['cpuEat','youEat']){
+    const captured=el(id);
+    if(portrait||phoneLandscape)captured.style.removeProperty('--fit-taken-card');
+    else fitCards(captured,'--fit-taken-card',[captured],47);
+  }
+}
+window.addEventListener('resize',()=>{resetCardFit();scheduleCardFit();});
 new ResizeObserver(scheduleCardFit).observe(gameTable);
 new MutationObserver(scheduleCardFit).observe(gameTable,{childList:true,subtree:true});
 window.addEventListener('resize',scheduleCardFit);
