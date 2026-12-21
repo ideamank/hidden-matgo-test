@@ -3804,10 +3804,11 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   #resultDialog #resultLevel{position:relative!important}
   #resultDialog #resultLevelPoints{font-size:clamp(20px,6.2vw,27px)!important}
   #resultDialog #resultLevelLabel{
-    position:absolute!important;left:0;right:0;bottom:6px;margin:0!important;
+    position:absolute!important;left:0;right:0;bottom:6px;margin:0!important;white-space:nowrap;
     font-size:clamp(13px,3.55vw,15.5px)!important;line-height:1.1!important;font-weight:900!important;letter-spacing:0;
     color:#e6ffc2!important;text-shadow:0 0 8px #abd97b55!important;
   }
+  #resultDialog #resultLevel.level-up #resultLevelLabel{color:#ffe27a!important;text-shadow:0 0 8px #ffd24a77!important}
   #resultDialog #resultStreak{padding:8px 10px!important;gap:0!important;justify-content:center!important}
   #resultStreak .streak-claps{display:none!important}
   #resultStreak .streak-text{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 10px!important;width:100%;min-width:0}
@@ -6724,7 +6725,8 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const levelNotice=el('resultLevel');
   levelNotice.classList.toggle('level-up',levelResult.levelUp);
   el('resultLevelPoints').textContent='+'+levelResult.amount.toLocaleString('ko-KR')+'점';
-  el('resultLevelLabel').textContent=(levelResult.levelUp?'레벨 UP! · ':'')+'Lv. '+profile.level.toLocaleString('ko-KR');
+  /* v0.3.3: Lv. 배지를 키운 만큼 레벨업 문구는 짧게(한 줄 유지) */
+  el('resultLevelLabel').textContent=(levelResult.levelUp?'▲ ':'')+'Lv. '+profile.level.toLocaleString('ko-KR');
   const streakNotice=el('resultStreak');
   streakNotice.hidden=winner!==0&&!voidGo&&!deferPayout;
   streakNotice.className=streakResult.bonus?'streak-'+streakResult.milestones.at(-1):'';
