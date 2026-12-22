@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.3.7</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.3.8</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v0.1.89/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -4392,12 +4392,84 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   font:900 clamp(9px,2.6cqw,11px)/1.25 system-ui,sans-serif;letter-spacing:-.02em;box-shadow:0 0 8px #b98cff88,0 2px 5px #000a}
 .secret-shake-badge[hidden]{display:none!important}
 
+/* ============================================================
+   히든 맞고 v0.3.8 (세로형 전용 CSS 추가 — 가로형/데스크톱 레이아웃 규칙은 건드리지 않는다)
+   ============================================================ */
+@media (max-width:849px) and (orientation:portrait){
+  /* v0.3.8(항목5): 우측 상대(#cpuEat>#cpuScoreBadge) ↔ 내(#youEat>#youScoreBadge) 점수 박스 크기·글씨 완전 동일화.
+     v0.3.7에서 N고·N뻑이 턴 칩으로 빠져 배지 내부 표시는 숨겨졌지만 hidden 속성은 남아 있어,
+     :has(.go-count-badge:not([hidden])) 컴팩트 규칙이 고·뻑을 보유한 쪽 점수 박스에만 걸려
+     한쪽만 작아지고 글씨가 작아지던 문제를 두 박스 공통 고정 규칙으로 해결한다. */
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge,
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge,
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge:has(.go-count-badge:not([hidden])),
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge:has(.go-count-badge:not([hidden])),
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge:has(.ppeok-count:not([hidden])),
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge:has(.ppeok-count:not([hidden])){
+    display:flex!important;flex-direction:row!important;align-items:baseline!important;justify-content:space-between!important;
+    gap:3px!important;padding:2px 5px!important;box-sizing:border-box!important;
+    width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+    flex-wrap:nowrap!important;row-gap:normal!important;align-content:normal!important;
+    line-height:1.05!important;font-weight:900!important;letter-spacing:-.02em!important;border-radius:9px!important;
+  }
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge span,
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge span,
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge:has(.go-count-badge:not([hidden])) span,
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge:has(.go-count-badge:not([hidden])) span,
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge:has(.ppeok-count:not([hidden])) span,
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge:has(.ppeok-count:not([hidden])) span{
+    flex:0 1 auto!important;min-width:0!important;text-align:left!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;
+    font-size:clamp(10.5px,2.75cqw,12px)!important;line-height:1.15!important;letter-spacing:-.02em!important;font-weight:900!important;opacity:1!important;
+  }
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge b,
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge b,
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge:has(.go-count-badge:not([hidden])) b,
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge:has(.go-count-badge:not([hidden])) b,
+  #gameViewport #gameStage .arena #cpuEat>#cpuScoreBadge:has(.ppeok-count:not([hidden])) b,
+  #gameViewport #gameStage .arena #youEat>#youScoreBadge:has(.ppeok-count:not([hidden])) b{
+    flex:0 0 auto!important;margin-left:0!important;text-align:right!important;
+    font-size:clamp(13.5px,3.75cqw,16.5px)!important;line-height:1.05!important;letter-spacing:-.02em!important;font-weight:900!important;
+  }
+
+  /* v0.3.8(항목7): 스캔 성공/실패 결과 팝업('찾은 패'/'내가 받은 피') 화투패 하단 잘림 수정.
+     v0.3.7은 grid 행 압축 + .hidden-result{min-height:100%;overflow:hidden} 때문에 팝업 높이가 빠듯하면
+     카드 하단이 잘렸다 → 행 자동(auto)·overflow:visible로 잘림 자체를 없애고,
+     한 장짜리 패널(스캔 결과의 '찾은 패'/'선택한 패'/'…받은 피')은 카드를 더 크게(30~39px) 그리며
+     하단 패딩을 7px로 넉넉히 줘서 카드가 팝업 테두리 안에 확실히 들어오게 한다(110px 존에서도 겹침 0 유지). */
+  #gameViewport #gameStage #youSeatEffects #hiddenResults,
+  #gameViewport #gameStage #cpuSeatEffects #hiddenResults{
+    max-height:100%!important;height:auto!important;overflow:visible!important;
+    grid-template-rows:auto auto auto!important;align-content:center!important;
+    padding:4px 8px!important;gap:3px!important;
+  }
+  #gameViewport #gameStage #hiddenResults .hidden-owner{font-size:clamp(11px,3.1cqw,13px)!important;line-height:1.15!important;}
+  #gameViewport #gameStage #hiddenResults .hidden-result{min-height:0!important;overflow:visible!important;padding:3px 4px 5px!important;}
+  #gameViewport #gameStage #hiddenResults .hidden-result:has(.card:only-child){padding-bottom:7px!important;}
+  #gameViewport #gameStage #hiddenResults .hidden-result strong{white-space:nowrap!important;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px!important;line-height:1.18!important;}
+  #gameViewport #gameStage #hiddenResults .hidden-result-cards{align-items:flex-start!important;min-height:0;overflow:visible!important;}
+  #gameViewport #gameStage #hiddenResults .hidden-result-cards:has(.card:only-child){gap:4px!important;}
+  #gameViewport #gameStage #hiddenResults .hidden-result-cards .card:only-child{width:clamp(30px,min(12cqw,4.6cqh),46px)!important;max-width:none!important;min-width:0!important;height:auto!important;aspect-ratio:8/13!important;flex:0 0 auto!important;}
+  #gameViewport #gameStage #hiddenResults .scan-transferred{font-size:clamp(10px,2.8cqw,12px)!important;line-height:1.2!important;}
+}
+
+/* v0.3.8(항목6): 황금 동전 더미 이동 연출 — 최상위 고정 레이어(top-layer 팝오버) + 큼직·선명한 골드 스택 */
+.coin-flight-layer{position:fixed!important;inset:0!important;z-index:9999!important;pointer-events:none!important;overflow:hidden!important;border:0!important;margin:0!important;padding:0!important;background:transparent!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;}
+.coin-flight-layer[popover]{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;overflow:hidden!important;color:inherit;}
+.coin-stack-fly{position:absolute;left:0;top:0;width:var(--stack-w,42px);height:calc(var(--stack-w,42px)*1.46);pointer-events:none;will-change:transform,opacity;
+  filter:drop-shadow(0 5px 7px #000c) drop-shadow(0 0 12px #ffd24acc) drop-shadow(0 0 2px #fff6b0ee);}
+.coin-stack-fly .coin-disc{position:absolute;left:0;bottom:calc(var(--stack-i,0) * var(--stack-step,4.4px));width:100%;height:calc(var(--stack-w,42px)*.56);border-radius:50%;box-sizing:border-box;
+  background:radial-gradient(ellipse at 34% 28%,#fffbe0 0%,#ffe66d 26%,#f5b91d 56%,#c27f0d 82%,#7a4a05 100%);
+  border:2px solid #fff0a8;box-shadow:0 0 0 1.5px #a8640a,inset 0 -2px 4px #8f5205cc,inset 0 2px 3px #fffbe0;display:grid;place-items:center;
+  font:900 calc(var(--stack-w,42px)*.36)/1 Georgia,serif;color:#6e4204;text-shadow:0 1px 0 #fff6c0;font-style:normal;z-index:calc(var(--stack-i,0) + 1);}
+.coin-stack-fly .coin-disc:last-of-type{z-index:30;bottom:calc(var(--stack-i,0) * var(--stack-step,4.4px) + 3px);box-shadow:0 0 0 1.5px #a8640a,inset 0 -2px 4px #8f5205cc,inset 0 2px 3px #fffbe0,0 0 10px #ffe066aa;}
+.coin-stack-fly .coin-stack-shine{position:absolute;left:16%;top:6%;width:30%;height:24%;border-radius:50%;background:#fffbe6;opacity:.8;filter:blur(1px);pointer-events:none;z-index:31;}
+
 </style></head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v0.3.7 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v0.3.8 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -4462,7 +4534,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v0.3.7 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v0.3.8 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -4627,6 +4699,68 @@ function voiceSource(key,detail=false){
   if(key==='ppeok'||key==='ppeok-ddong')return './assets/v0.3.7/voice/'+nextVoice(key)+'.mp3';
   return key==='special-card-name'?'./assets/v0.1.62/special-card-name.mp3':key.startsWith('special-result-')?'':key==='special-capture-choice'?'./assets/v0.1.48/special-capture-choice.mp3':key.startsWith('mission-special-')?'./assets/v0.1.13/voice/bonus.mp3':key.startsWith('mission-reward-')?'./assets/v0.1.45/voice/'+key+'.mp3':key==='capture-choice'?'./assets/v0.1.39/voice/capture-choice.mp3':detail?'./assets/v0.1.30/voice/'+key+'.mp3':(key==='opponent-hidden'?'./assets/v0.1.19/voice/':'./assets/v0.1.13/voice/')+nextVoice(key)+'.mp3';
 }
+/* ============================================================
+   v0.3.8(항목2): 7초 카운트다운 음성("7"…"1") + 0초 랜덤 선택
+   - 매 초 짧고 또렷한 한국어 TTS("7","6",…,"1"), 전체 음소거(muted) 존중
+   - 사용자가 먼저 선택하거나 팝업이 닫히면 진행 중인 카운트 음성·타이머 즉시 취소
+   ============================================================ */
+const countdownVoice={session:0,active:false,second:null,utterance:null,preempt:false};
+function startCountdownVoice(){
+  countdownVoice.session++;
+  countdownVoice.active=true;
+  countdownVoice.second=null;
+  countdownVoice.utterance=null;
+  return countdownVoice.session;
+}
+function stopCountdownVoice(){
+  const had=countdownVoice.utterance;
+  countdownVoice.session++;
+  countdownVoice.active=false;
+  countdownVoice.second=null;
+  countdownVoice.utterance=null;
+  if(had){
+    countdownVoice.preempt=true;
+    try{ globalThis.speechSynthesis?.cancel(); }catch{}
+    setTimeout(()=>{countdownVoice.preempt=false;},120);
+  }
+}
+function countdownVoiceTick(session,remaining){
+  if(!countdownVoice.active||session!==countdownVoice.session)return;
+  if(!(remaining>=1&&remaining<=9))return;
+  if(countdownVoice.second===remaining)return;
+  countdownVoice.second=remaining;
+  if(muted)return;
+  if(typeof globalThis.speechSynthesis==='undefined'||typeof SpeechSynthesisUtterance!=='function')return;
+  try{
+    countdownVoice.preempt=true;
+    globalThis.speechSynthesis.cancel();
+    const utterance=new SpeechSynthesisUtterance(String(remaining));
+    const voice=typeof pickKoVoice==='function'?pickKoVoice():null;
+    if(voice)utterance.voice=voice;
+    utterance.lang='ko-KR';
+    utterance.rate=1.22;
+    utterance.pitch=1.08;
+    utterance.volume=.95;
+    countdownVoice.utterance=utterance;
+    utterance.onend=utterance.onerror=()=>{ if(countdownVoice.utterance===utterance)countdownVoice.utterance=null; };
+    globalThis.speechSynthesis.speak(utterance);
+    setTimeout(()=>{countdownVoice.preempt=false;},80);
+  }catch{ countdownVoice.preempt=false; }
+}
+/* v0.3.8(항목2): 0초 시간 초과 시 다이얼로그의 유효한 선택 버튼 중 무작위 선택 */
+function randomTimedChoice(dialog,fallback){
+  try{
+    const buttons=[...dialog.querySelectorAll('button[value]')].filter(button=>{
+      if(button.disabled||button.hidden)return false;
+      if(button.value===''||button.value==='cup')return false; /* 고/스톱 창의 9월 전환 토글은 선택지가 아님 */
+      const style=getComputedStyle(button);
+      if(style.display==='none'||style.visibility==='hidden')return false;
+      return true;
+    });
+    if(!buttons.length)return fallback;
+    return buttons[Math.floor(Math.random()*buttons.length)].value;
+  }catch{ return fallback; }
+}
 function stopVoices(){
   voiceEpoch++;
   voiceQueue.length=0;
@@ -4634,15 +4768,20 @@ function stopVoices(){
   announcer.pause();
   try{ charSampleAudio.pause(); }catch{}
   globalThis.speechSynthesis?.cancel();
+  /* v0.3.8: 카운트다운 음성이 다른 음성에 끊기면 다음 틱에 현재 숫자를 다시 발성하게 한다 */
+  countdownVoice.utterance=null;
+  if(countdownVoice.active)countdownVoice.second=null;
 }
 function playVoiceClip(item){
   return new Promise(resolve=>{
     /* v0.3.1: '고 할까요, 스톱할까요?' points.mp3는 실제 고/스톱 팝업이 열린 흐름(goStopGate)에서만 재생 */
     if(item.src&&/\/points(-\d+)?\.mp3(\?|$)/.test(item.src)&&!goStopVoiceAllowed()){ resolve(); return; }
-    let timer,doneAlready=false,speech;
+    let timer,doneAlready=false,speech,startWatch=null;
+    const clearStartWatch=()=>{ if(startWatch){clearTimeout(startWatch);startWatch=null;} };
     const done=()=>{
       if(doneAlready)return;
       doneAlready=true;
+      clearStartWatch();
       clearTimeout(timer);
       announcer.removeEventListener('ended',done);
       announcer.removeEventListener('error',done);
@@ -4665,6 +4804,9 @@ function playVoiceClip(item){
     /* v0.3.7 (GPT v0.1.126): TTS 항목에 동봉 MP3(src)가 있으면 합성 오류 시 그 MP3로 안전하게 폴백 */
     const speechFailed=()=>{
       if(doneAlready)return;
+      clearStartWatch();
+      /* v0.3.8: 카운트다운 숫자 음성을 위해 취소된 TTS는 MP3 폴백을 재생하지 않는다 */
+      if(countdownVoice.preempt){ speech=null; done(); return; }
       if(!item.src){done();return;}
       if(speech){speech.onend=null;speech.onerror=null;try{globalThis.speechSynthesis?.cancel();}catch{}speech=null;}
       clearTimeout(timer);
@@ -4681,6 +4823,11 @@ function playVoiceClip(item){
         if(item.rate!==undefined)speech.rate=Math.max(.5,Math.min(2,item.rate));
         speech.volume=.95;
         speech.onend=done;speech.onerror=speechFailed;
+        if(item.fallbackOnStall&&item.src){
+          /* v0.3.8(항목3): TTS가 실제로 시작되지 않으면(무음/차단) 잠시 후 동봉 MP3로 확실히 폴백 */
+          speech.onstart=()=>clearStartWatch();
+          startWatch=setTimeout(()=>{ if(!doneAlready)speechFailed(); },item.ttsStartTimeout??800);
+        }
         globalThis.speechSynthesis?.speak(speech);
       }else playRecorded();
     }catch{speechFailed();}
@@ -4695,6 +4842,8 @@ async function drainVoices(){
       for(const item of batch){
         if(muted||epoch!==voiceEpoch)break;
         if(!voiceAllowed(item))continue;
+        /* v0.3.8: 카운트다운 숫자 음성 재생 중에는 텍스트 TTS 항목을 양보(소리 겹침 방지) */
+        if(countdownVoice.active&&item.text)continue;
         activeVoiceItem=item;
         try{await playVoiceClip(item);}finally{activeVoiceItem=null;}
       }
@@ -4706,7 +4855,7 @@ function enqueueVoices(items,urgent=false){
   if(muted||!items.length)return;
   if(urgent)stopVoices();
   // Keep up with play: old waiting messages must not spill into later turns.
-  if(voiceQueue.length>=2)voiceQueue.shift();
+  if(voiceQueue.length>=3)voiceQueue.shift();
   voiceQueue.push(items);
   void drainVoices();
 }
@@ -4733,16 +4882,34 @@ function speak(key,detail=false,force=false,guide=HIDDEN_SCAN_VOICE_KEYS.has(key
   if(!item)return;
   enqueueVoices([item],urgent);
 }
-/* v0.3.7 (GPT v0.1.126): 내 히든 버튼으로 숨길 패 선택 모드를 켤 때만 안내 1회 — TTS 우선, 실패 시 동봉 히든 MP3 폴백 */
+/* v0.3.7 (GPT v0.1.126): 내 히든 버튼으로 숨길 패 선택 모드를 켤 때만 안내 1회 — TTS 우선, 실패 시 동봉 히든 MP3 폴백
+   v0.3.8(항목3): 모바일(삼성 브라우저)에서도 확실히 들리도록 —
+   - 클릭 제스처 안에서 unlock() 후 즉시 발성
+   - 한국어 TTS 음성은 캐시(pickKoVoice) 사용 + voiceschanged 대응
+   - TTS가 실제로 시작(onstart)되지 않으면 watchdog 후 동봉 MP3(hidden.mp3)로 즉시 폴백 */
 function announceHiddenUse(){
-  if(muted||!voiceAllowed({guide:true}))return;
+  if(muted||hiddenScanVoiceMuted())return;
   const item=voiceItem('hidden');
   if(!item)return;
   let koreanVoice=null;
-  try{ koreanVoice=canSpeech()?globalThis.speechSynthesis?.getVoices?.().find(voice=>String(voice.lang||'').toLowerCase().startsWith('ko')):null; }catch{}
+  try{ koreanVoice=canSpeech()?pickKoVoice():null; }catch{}
   if(koreanVoice&&typeof SpeechSynthesisUtterance==='function'){
-    enqueueVoices([{...item,text:'히든을 사용합니다.',voice:koreanVoice,timeout:item.timeout??3600}],true);
+    enqueueVoices([{...item,text:'히든을 사용합니다.',voice:koreanVoice,timeout:item.timeout??3600,fallbackOnStall:true,ttsStartTimeout:800}],true);
   }else enqueueVoices([item],true);
+}
+/* v0.3.8(항목3): 스캔 성공/실패 명확 안내 음성 + 다양한 멘트 — 주체(나/상대)×결과(성공/실패) 4조합 전용 풀(반대 멘트 0건) */
+const SCAN_RESULT_VOICE_POOLS={
+  '0-hit':['스캔 성공! 상대 히든을 찾았어요!','스캔 성공! 상대가 숨긴 히든을 찾았어요!','스캔 적중! 상대 히든을 찾았어요!','찾았어요! 스캔 성공, 상대 히든 발견!'],
+  '0-miss':['스캔 실패! 못 찾았어요!','스캔 실패! 히든을 못 찾았어요!','아쉽지만 스캔 실패! 못 찾았어요!','스캔이 빗나갔어요. 못 찾았어요!'],
+  '1-hit':['상대 스캔 성공! 내 히든을 찾았어요!','앗, 상대 스캔 성공! 내 히든이 들켰어요!','상대 스캔 적중! 내가 숨긴 히든을 찾았어요!'],
+  '1-miss':['상대 스캔 실패! 내 히든을 못 찾았어요!','상대 스캔이 빗나갔어요! 못 찾았어요!','휴, 상대 스캔 실패! 내 히든은 안전해요!']
+};
+function queueScanResultIntro(scanner,hit){
+  if(muted||hiddenScanVoiceMuted())return;
+  const key=String(scanner===1?1:0)+'-'+(hit?'hit':'miss');
+  const text=pickPhrase('scan-intro:'+key,SCAN_RESULT_VOICE_POOLS[key]);
+  const ko=canSpeech()?pickKoVoice():null;
+  enqueueVoices([{text,guide:true,voice:ko||undefined,rate:1.06,pitch:1.04,timeout:3600}],false);
 }
 
 const aiCharacters={
@@ -5324,6 +5491,62 @@ function setGuidanceOwner(owner){
 function message(value,owner){el('status').textContent=value; if(owner===0||owner===1)setGuidanceOwner(owner);}
 function phase(value,owner){el('phase').textContent=value; if(owner===0||owner===1)setGuidanceOwner(owner);}
 setGuidanceOwner(0);
+/* ============================================================
+   v0.3.8(항목4): 음성·팝업이 게임 진행을 막지 않는다(Non-blocking)
+   - 음성은 독립 큐에서 재생되며 어떤 게임 대기도 음성 길이를 기다리지 않는다
+   - 연출·안내 대기(presentationWaiters)는 사용자가 화면(패·버튼)을 누르는 순간 즉시 해제
+   - 누르는 순간 재생 중인 음성과 떠 있던 일회성 안내 팝업(overlay·hiddenResults·fxPop 등)을 바로 정리
+   ============================================================ */
+const presentationWaiters=new Set();
+let presentationSkipBurst=false;
+function waitPresentation(ms){
+  if(presentationSkipBurst)return Promise.resolve();
+  return new Promise(resolve=>{
+    let done=false;
+    const finish=()=>{ if(done)return; done=true; clearTimeout(timer); presentationWaiters.delete(finish); resolve(); };
+    const timer=setTimeout(finish,Math.max(0,ms));
+    presentationWaiters.add(finish);
+  });
+}
+const pausePresentation=ms=>waitPresentation(speedMs(ms));
+function dismissTransientPopups(){
+  try{
+    const overlay=el('overlay');
+    if(overlay){
+      overlay.hidden=true;
+      overlay.querySelector('.reveal-cards')?.remove();
+      overlay.querySelector('.mission-confetti')?.remove();
+      overlay.querySelector('.mission-flare')?.remove();
+    }
+    const results=el('hiddenResults'); if(results)results.hidden=true;
+    const fx=el('fxLayer'); if(fx)fx.replaceChildren();
+    document.querySelectorAll('#gameStage .batoo-layer,#gameStage .scan-radar,#gameStage .gold-sweep,#gameStage .hidden-fog').forEach(node=>node.remove());
+  }catch{}
+  try{ if(typeof clearParties==='function')clearParties(); }catch{}
+}
+function presentationActive(){
+  return Boolean(voiceRunning||voiceQueue.length||activeVoiceItem||presentationWaiters.size||(el('overlay')&&!el('overlay').hidden)||(el('hiddenResults')&&!el('hiddenResults').hidden));
+}
+function skipPresentation(){
+  dismissTransientPopups();
+  stopVoices();
+  presentationSkipBurst=true;
+  for(const finish of [...presentationWaiters])finish();
+  presentationWaiters.clear();
+}
+function resetPresentationSkip(){ presentationSkipBurst=false; }
+document.addEventListener('pointerdown',event=>{
+  if(event.button!==undefined&&event.button!==0)return;
+  /* 열린 다이얼로그 버튼/배경은 그 다이얼로그의 선택으로 처리하므로 건드리지 않는다 */
+  if(event.target&&typeof event.target.closest==='function'&&event.target.closest('dialog[open]'))return;
+  if(presentationActive())skipPresentation();
+},true);
+document.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){
+    if(event.target&&typeof event.target.closest==='function'&&event.target.closest('dialog[open]'))return;
+    if(presentationActive())skipPresentation();
+  }
+},true);
 let overlaySeq=0;
 /* v0.3.1: 짧은 알림/이슈 팝업은 노출 시간을 현재 대비 2배로 */
 const DOUBLE_POPUP_KINDS=new Set(['ppeok','ttadak','jjok','sweep','bomb','hiddenFx','revealFx','scanFx','missFx','go','stop','doubleFx']);
@@ -5361,11 +5584,14 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnab
   /* v0.3.7: 팝업이 뜨는 그 순간 이슈 안내 음성이 먼저 '즉시' 재생되고, 캐릭터 멘트(텍스트 TTS)가 바로 뒤를 잇는다 */
   const cueQueued=Boolean(voice&&voiceEnabled);
   if(cueQueued)speak(voice,false,true,HIDDEN_SCAN_VOICE_KEYS.has(voice)||String(label).startsWith('히든 ')||['hiddenFx','revealFx','scanFx','missFx'].includes(kind),true);
+  /* v0.3.8(항목3): 스캔 결과(성공/실패) 명확 안내 TTS를 먼저, 이어서 캐릭터 멘트 TTS(scanOk·scanCaught / taunt·scanMiss)가 재생된다 */
+  if(cueQueued&&(kind==='scanFx'||kind==='missFx')&&(voice==='scan-ok'||voice==='scan-no'))queueScanResultIntro(owner===1?1:0,voice==='scan-ok');
   /* v0.3.5: 스캔 시작 연출('스캔 사용')에서는 결과 멘트/캐릭터 반응을 미리 내지 않는다 */
   if(!(kind==='scanFx'&&/^스캔 사용$/.test(String(label).trim()))){ try{ charEffectReaction(kind,label,owner,{cueQueued,ddong:voice==='ppeok-ddong'}); }catch{} }
   try{ fxImpact(kind,label,owner); }catch{}
   if(soundEnabled&&kind!=='revealFx'&&kind!=='scanFx')sound(kind);
-  return wait(duration);
+  /* v0.3.8(항목4): 팝업 표시 대기는 음성 길이가 아니라 표시 시간이며, 화면을 누르면 즉시 해제된다 */
+  return waitPresentation(duration);
 }
 function shuffle(cards){
   for(let i=cards.length-1;i>0;i--){
@@ -5560,6 +5786,8 @@ async function checkMissions(allowPending=false){
     else profile.cpuBalance+=amount;
     saveProfile();
     wallet();
+    /* v0.3.8(항목6): 미션 코인 보상 — MISSION 박스 → 획득한 계정으로 황금 동전 더미가 천천히 이동 */
+    try{ animateCoinsTransfer('mission', winner===0?0:1, 10); }catch{}
   }
   render();
   const label=(mission.special?'SPECIAL MISSION':'MISSION')+' · '+(winner===0?'내가 달성':'상대가 달성');
@@ -5735,6 +5963,7 @@ function updateSeriesBox(){
 }
 async function begin(firstPlayer,stake=series.stake,setup=null){
   if(el('start').disabled)return;
+  resetPresentationSkip();
   if(!canEnterRoom(series.stake,profile.balance)){message(roomLimitText(series.stake)+' · 다른 방을 선택하세요.',0);return;}
   try{
     unlock();
@@ -5817,7 +6046,7 @@ async function begin(firstPlayer,stake=series.stake,setup=null){
   const mission=makeMission(pile,stake);
   game={openingPlayer,stake,pigAwarded:false,coinBonuses:[],doubleRound:profile.nextDouble===true,streakMode:roundStreakMode,openingBalance:profile.balance,openingPpeok:[[],[]],ppeokCount:[0,0],mission,missionPoints:[0,0],pile,you:pile.splice(0,handSizes[0]),cpu:pile.splice(0,handSizes[1]),board:pile.splice(0,8),bonuses,bonusHands,drawsLeft:20,debt:[0,0],
     captured:[[],[]], ppeokGroups:new Map(), pending:null, turns:[0,0], go:[0,0], lastGoScore:[0,0], goRecovery:[false,false],
-    busy:false, cupOfferDeclined:false, scanChoosing:false, ended:false, hideUsed:[false,false], armed:false, shakeOffered:new Set(), shaken:false, cpuShaken:false, hiddenShake:[false,false], fourCombo:null, doubleShake:false};
+    busy:false, cupOfferDeclined:false, cupAutoOfferedTurn:'', scanChoosing:false, ended:false, hideUsed:[false,false], armed:false, shakeOffered:new Set(), shaken:false, cpuShaken:false, hiddenShake:[false,false], fourCombo:null, doubleShake:false};
   game.chars=pendingChars??matchChars??defaultChars(); matchChars=game.chars; pendingChars=null; refreshCharacterVisuals();
   phase((openingPlayer===0?'내가 선공':cpuName()+' 선공')+' · 첫 턴에는 히든을 쓸 수 없어요',openingPlayer);
   el('start').textContent='다시 시작';
@@ -5864,6 +6093,7 @@ async function begin(firstPlayer,stake=series.stake,setup=null){
     message(tableTongNotice+' · 손패를 골라 첫 턴을 시작하세요.',0);
   }
   game.busy=false;
+  resetPresentationSkip();
   render();
 }
 function openingTableTongCards(board){
@@ -5972,8 +6202,9 @@ async function selectCapture(matches,owner){
   speak('capture-choice');
   const options=matches.map(card=>el('board').querySelector('[data-card="'+card.id+'"]'));
   return new Promise(resolve=>{
-    /* v0.3.7: 바닥 같은 달 2장 선택에도 7초 카운트다운 — 0초가 되면 AI 정책(가치 높은 패)으로 자동 선택.
-       수동 선택(클릭/Enter) 시 타이머 즉시 정리하고 settled 가드로 이중 실행을 막는다. */
+    /* v0.3.7: 바닥 같은 달 2장 선택에도 7초 카운트다운.
+       v0.3.8(항목2): 매 초 카운트다운 음성("7"…"1"), 0초가 되면 두 패 중 무작위로 선택.
+       수동 선택(클릭/Enter) 시 타이머·카운트 음성을 즉시 정리하고 settled 가드로 이중 실행을 막는다. */
     const secondsEl=el('captureSeconds');
     const deadline=performance.now()+CHOICE_TIMEOUT_MS;
     let settled=false, interval=null;
@@ -5992,6 +6223,7 @@ async function selectCapture(matches,owner){
     };
     const settle=card=>{
       if(settled)return; settled=true;
+      stopCountdownVoice();
       stopVoices();
       teardown();
       resolve(card);
@@ -6013,11 +6245,14 @@ async function selectCapture(matches,owner){
     });
     options[0].focus();
     if(secondsEl)secondsEl.textContent='7초';
+    const session=startCountdownVoice();
+    choiceCountdown(secondsEl,deadline,session);
     interval=setInterval(()=>{
       if(settled){clearInterval(interval);interval=null;return;}
-      if(choiceCountdown(secondsEl,deadline)<=0){
+      if(choiceCountdown(secondsEl,deadline,session)<=0){
         clearInterval(interval);interval=null;
-        settle(aiCaptureChoice(matches));
+        /* v0.3.8(항목2): 0초가 되면 후보 두 패 중 무작위 선택 */
+        settle(matches[Math.floor(Math.random()*matches.length)]);
       }
     },50);
   });
@@ -6035,6 +6270,8 @@ async function chooseSeptember(owner){
       card.cupUse=before;
       return d>a?'double':'animal';
     })():'animal';
+    /* v0.3.8(항목1): 플레이어가 이번 턴에 9월 역할을 직접 골랐으므로 같은 턴의 offerCupSwitch 자동 팝업 중복 금지 */
+    if(game)game.cupAutoOfferedTurn=cupTurnKey();
     card.cupUse=await chooseTimed(el('septemberDialog'),'animal',auto);
   }else{
     card.cupUse='animal';
@@ -6045,6 +6282,14 @@ async function chooseSeptember(owner){
 }
 function ownCup(){
   return game.captured[0].find(card=>isSeptemberCup(card)&&card.cupUse);
+}
+/* v0.3.8(항목1): 같은 턴(한 차례의 연쇄 회수·특수 패·히든 공개 진행 포함) 판정용 키.
+   히든 패가 대기 중이면 그 히든을 처리할 차례 기준으로 계산해 hideMove→reveal→checkScore가 한 턴으로 묶인다. */
+function cupTurnKey(){
+  const t0=game?.turns?.[0]??0, t1=game?.turns?.[1]??0;
+  const pending=game?.pending;
+  if(pending)return pending.owner===0?(t0+1)+':'+t1:t0+':'+(t1+1);
+  return t0+':'+t1;
 }
 async function editCup(card){
   if(!game||game.ended||ownCup()!==card)return false;
@@ -6065,17 +6310,20 @@ async function editCup(card){
   if(decision==='cancel'||decision===card.cupUse)return false;
   card.cupUse=decision==='double'?'double':'animal';
   game.cupOfferDeclined=false; game.cupOfferKey='';
+  if(game)game.cupAutoOfferedTurn=cupTurnKey();
   render();
-  message('9월 패를 '+(card.cupUse==='double'?'쌍피':'열끗')+'로 바꿨어요. 현재 '+roundScore(0)+'점.',0);
+  message('9월 패를 '+(card.cupUse==='double'?'쌍피':'열끗')+'로 바꿨어요. 현재 '+roundScore(0)+'점. '+pickPhrase('lbl:cupAppeal',V038_APPEAL.cup),0);
   return true;
 }
 async function useCupControl(card){
   if(!game||game.busy||game.ended||ownCup()!==card)return;
+  resetPresentationSkip();
   game.busy=true;
   render();
   if(await editCup(card)&&!game.pending)await checkScore(0);
   if(game.ended)return;
   game.busy=false;
+  resetPresentationSkip();
   render();
 }
 async function offerCupSwitch(){
@@ -6101,6 +6349,15 @@ async function offerCupSwitch(){
   }
   const key=card.cupUse+'|'+before+'|'+after;
   if(game.cupOfferKey===key)return false;
+  /* v0.3.8(항목1): 같은 턴(연쇄 회수·스페셜/무지개 히든패·히든 공개 포함)에는 offerCupSwitch 자동 팝업이 1회만.
+     이번 턴에 이미 9월 역할을 물었으면(chooseSeptember·직접 전환·앞선 자동 팝업 포함) 같은 턴에서 다시 자동으로 묻지 않는다.
+     다음 턴에 점수 상태가 새로 성립/변하면 다시 묻고, 패를 직접 눌러 전환하는 무제한 자유 전환은 그대로 유지한다. */
+  const turnKey=cupTurnKey();
+  if(game.cupAutoOfferedTurn===turnKey){
+    game.cupOfferKey=key;
+    return false;
+  }
+  game.cupAutoOfferedTurn=turnKey;
   const curLabel=card.cupUse==='double'?'쌍피':'열끗';
   const nextLabel=other==='double'?'쌍피':'열끗';
   el('cupMoveTitle').textContent='9월 '+curLabel+'을 '+nextLabel+'로 바꿀까요?';
@@ -6115,7 +6372,7 @@ async function offerCupSwitch(){
     card.cupUse=other;
     game.cupOfferKey=''; game.cupOfferDeclined=false;
     render();
-    message('9월 패를 '+nextLabel+'로 바꿨어요. 현재 '+roundScore(0)+'점.',0);
+    message('9월 패를 '+nextLabel+'로 바꿨어요. 현재 '+roundScore(0)+'점. '+pickPhrase('lbl:cupAppeal',V038_APPEAL.cup),0);
     return true;
   }
   game.cupOfferKey=key;
@@ -6140,7 +6397,7 @@ function placeCardPreview(card,target,hidden=false){
 }
 async function previewPlacement(card,target,willCapture=Boolean(target),impactLabel){
   const placed=placeCardPreview(card,target);
-  await pause(130);
+  await pausePresentation(130);
   if(impactLabel){
     const base=placed.parentElement;
     const spark=document.createElement('i');
@@ -6300,6 +6557,8 @@ async function chooseSpecialCapture(pool){
   const seconds=el('specialPickSeconds');
   const dialog=el('stealDialog');
   const dialogSeconds=el('stealSeconds');
+  /* v0.3.8: 안내 음성(긴급)을 카운트다운 시작 전에 큐잉해 첫 "7" 음성이 끊겨 두 번 발성되지 않게 한다 */
+  enqueueVoices([voiceItem('special-card-name'),voiceItem('special-capture-choice')],true);
   const selection=new Promise(resolve=>{
     const pick={cards:new Set(pool),cardIds:new Set(pool.map(card=>String(card.id))),deadline:Infinity,press:null,finish:null};
     let interval;
@@ -6307,6 +6566,7 @@ async function chooseSpecialCapture(pool){
       if(specialPick!==pick)return;
       specialPick=null;
       clearInterval(interval);
+      stopCountdownVoice();
       guide.hidden=true;
       if(dialog?.open)dialog.close();
       resolve({card,automatic});
@@ -6328,12 +6588,15 @@ async function chooseSpecialCapture(pool){
     render();
     // Rendering the selectable cards is not part of the seven-second window.
     pick.deadline=performance.now()+7000;
+    const session=startCountdownVoice();
+    countdownVoiceTick(session,7);
     interval=setInterval(()=>{
-      if(specialPick!==pick){clearInterval(interval);return;}
+      if(specialPick!==pick){clearInterval(interval);stopCountdownVoice();return;}
       const now=performance.now(),remaining=Math.ceil((pick.deadline-now)/1000);
       if(remaining>0){
         seconds.textContent=remaining+'초';
         if(dialogSeconds)dialogSeconds.textContent=remaining+'초';
+        countdownVoiceTick(session,remaining);
         return;
       }
       if(pick.press&&now<pick.press.graceUntil){seconds.textContent='선택 중';return;}
@@ -6341,7 +6604,6 @@ async function chooseSpecialCapture(pool){
       settle(eligible[Math.floor(Math.random()*eligible.length)],true);
     },40);
   });
-  enqueueVoices([voiceItem('special-card-name'),voiceItem('special-capture-choice')],true);
   return selection;
 }
 for(const type of ['cancel','close']){
@@ -6373,7 +6635,7 @@ async function coinCardReward(owner,kind,points,card){
   const effect=playEffect(golden?'coinGold':'coinPig',label,golden?2600:1900,false,owner);
   triggerShake(golden?3:2);
   /* v0.3.6: 상대 계정 박스 → 내 계정 박스(또는 반대)로 황금 동전이 촤르르 날아가는 연출 */
-  try{animateCoinsTransfer(1-owner,owner,golden?10:7);}catch{}
+  try{animateCoinsTransfer(1-owner,owner,golden?10:8);}catch{}
   fxPop((golden?'황금패 +':'돼지패 +')+amount.toLocaleString('ko-KR')+' 코인',{cls:golden?'neon':'',color:golden?'#ffd23f':'#ff8da5',y:30});
   const overlay=el('overlay');
   const row=document.createElement('div');
@@ -6456,7 +6718,7 @@ async function bonusEffect(bonus,owner,action='발견'){
     const title=stolen?scanCardName(stolen):'';
     transferLabel=stolen?(owner===0?(automatic?'시간 초과 자동 획득: ':'선택 획득: '):cpuGa()+' 가져간 카드: ')+title:'가져올 수 있는 상대 패 없음';
     render();
-    message(owner===1&&stolen?cpuGa()+' 스페셜 히든패로 내 '+title+' 한 장을 가져갔어요.':transferLabel,owner);
+    message((owner===1&&stolen?cpuGa()+' 스페셜 히든패로 내 '+title+' 한 장을 가져갔어요.':transferLabel)+' '+pickPhrase('lbl:specialAppeal',V038_APPEAL.special),owner);
   }
   if(rainbowClaim){
     const moved=transferPi(1-owner,owner,game.pending);
@@ -6469,7 +6731,7 @@ async function bonusEffect(bonus,owner,action='발견'){
     const cardName=received&&piValue(received)===2?'쌍피':'피';
     transferLabel=moved?(owner===0?'상대 '+cardName+' 1장 획득':'내 '+cardName+' 1장 넘어감'):'추가 피 없음';
     render();
-    message(moved?(owner===0?'무지개 히든패로 상대 '+cardName+' 한 장을 가져왔어요.':'상대 무지개 히든패로 내 '+cardName+' 한 장이 넘어갔어요.'):piNotice(owner,0),owner);
+    message((moved?(owner===0?'무지개 히든패로 상대 '+cardName+' 한 장을 가져왔어요.':'상대 무지개 히든패로 내 '+cardName+' 한 장이 넘어갔어요.'):piNotice(owner,0))+' '+pickPhrase('lbl:specialAppeal',V038_APPEAL.special),owner);
   }
   const label=monthLabel(bonus)+' '+action+' · '+bonus.value+'피';
   phase((owner===0?'나':cpuName())+' · '+label,owner);
@@ -6480,7 +6742,7 @@ async function bonusEffect(bonus,owner,action='발견'){
   if(!nameAnnounced)items.push(voiceItem(cardVoice??'bonus'));
   if(specialCapture)items.push(...specialCaptureVoices(stolen,owner));
   enqueueVoices(items);
-  await (specialCapture?wait(3000):pause(1500));
+  await (specialCapture?waitPresentation(3000):pausePresentation(1500));
   if(action!=='지급'){
     const animations=[[bonus,bonusFace],[anotherCard,extraFace]].map(async([card,node])=>{
       if(!card||!node)return;
@@ -6515,11 +6777,12 @@ async function redeemBonus(bonus,owner){
     (owner===0?game.you:game.cpu).push(replacement);
     render();
     phase((owner===0?'내 손패':cpuName()+' 손패')+' · 새 패 1장 받음',owner);
-    await pause(420);
+    await pausePresentation(420);
   }
 }
 async function useHandBonus(bonus){
   if(!game||game.busy||game.ended||!game.bonusHands[0].includes(bonus))return;
+  resetPresentationSkip();
   unlock();
   game.busy=true;
   render();
@@ -6758,7 +7021,7 @@ async function animateBomb(cards,target,owner,origins){
     sound('bombImpact',beat);
     triggerShake(final?3:beat+1);
     const barrage=showBombBarrage(board,beat);
-    try{await pause(final?680:beat===1?520:400);}
+    try{await pausePresentation(final?680:beat===1?520:400);}
     finally{
       barrage.remove();
       blast.remove();
@@ -6811,7 +7074,7 @@ async function showTurn(card,owner,bomb=false,bombOrigins,autoPair,submittedTarg
     }
     if(!matches.length)stagedBoard.push(played);
     else for(const item of (matches.length>=3?matches:[target]))stagedBoard.splice(stagedBoard.indexOf(item),1);
-    await pause(bomb&&played===card?180:autoPair&&(played===card||played===autoPair)?300:660);
+    await pausePresentation(bomb&&played===card?180:autoPair&&(played===card||played===autoPair)?300:660);
   }
   const beforeCount=game.captured[owner].length;
   const awards=[];
@@ -6870,7 +7133,7 @@ async function showTurn(card,owner,bomb=false,bombOrigins,autoPair,submittedTarg
   if(bonus&&!cpuSpecial&&combo!=='ppeok')await bonusEffect(bonus,owner);
   render();
   phase(player+(captured?' · '+captured+'장 한꺼번에 획득':' · 바닥패 처리 완료'),owner);
-  await pause(420);
+  await pausePresentation(420);
 }
 const CARD_ART_BASE='./assets/v0.1.89/cards/';
 const BONUS_ART_URL={joker:'./assets/v0.1.9/joker.svg','hidden-bonus':'./assets/v0.1.9/hidden.webp','mission-pi':'./assets/v0.1.9/hidden.webp','special-rainbow':'./assets/v0.1.9/hidden.webp'};
@@ -7289,42 +7552,52 @@ async function playStealFlights(flights){
   })().catch(()=>{}));
   await Promise.all(jobs);
 }
-/* ---------- v0.3.6: 코인(돈) 이동 — 황금 동전이 계정 박스 사이를 호 궤적으로 촤르르 ---------- */
+/* ---------- v0.3.6: 코인(돈) 이동 — 황금 동전이 계정 박스 사이를 호 궤적으로 촤르르
+   v0.3.8(항목6): 안 보이던 근본 원인 수정 —
+   ① 좌측 계정 박스(폭 ~65px)에서 호 궤적 bowX(±34px)가 화면 밖(x<0)으로 밀려 잘리고,
+      스택이 가늘고 작아(30px·3개) 프로필 박스와 겹쳐 눈에 띄지 않던 문제
+      → 좌표·호 궤적을 화면 안으로 클램프 + 38~50px 큼직하고 선명한 골드 스택(₩ 디스크)
+   ② body 직속 fixed 레이어(z-index 62)가 최상위 top-layer(결과 다이얼로그) 뒤에 숨던 문제
+      → popover="manual" top-layer 레이어 + z-index 9999
+   ③ 미션 코인 보상(MISSION 박스 → 계정)·승리 정산(패자 계정 → 승자 계정) 코인 이동 누락 → 전부 호출
+   ④ Web Audio 동전 떨어뜨리는 소리(playCoinJingle)를 이동 시작~도착에 맞춰 재생(소리 OFF 존중) */
 function coinTransferEl(side){
+  if(side&&typeof side==='object'&&typeof side.getBoundingClientRect==='function')return side;
+  if(side==='mission')return el('missionBox');
   const you=side===0||side==='0'||side==='you'||side==='me'||side==='player';
   return el(you?'youProfile':'cpuProfile');
 }
 /* v0.3.7: Web Audio 합성 — 동전 떨어뜨리는 찰랑/짤랑 코인 SFX (전체 음소거 존중) */
-function playCoinJingle(durationMs=1120){
+function playCoinJingle(durationMs=1240){
   if(muted||!context||!audioBus||context.state!=='running')return false;
   try{
-    const now=context.currentTime, dur=Math.max(.35,Math.min(2.4,durationMs/1000));
+    const now=context.currentTime, dur=Math.max(.35,Math.min(2.6,durationMs/1000));
     const sr=context.sampleRate;
-    const clinks=11;
+    const clinks=15;
     for(let i=0;i<clinks;i++){
       const last=i===clinks-1;
-      const at=now+dur*(.05+.86*(i/(clinks-1)))+(Math.random()*.045);
-      const base=last?3100:2600+Math.random()*2300;
-      [1,1.53,2.08].forEach((mult,idx)=>{
+      const at=now+dur*(.04+.9*(i/(clinks-1)))+(Math.random()*.05);
+      const base=last?3200:2500+Math.random()*2400;
+      [1,1.53,2.08,2.71].forEach((mult,idx)=>{
         const o=context.createOscillator(), g=context.createGain();
         o.type=idx?'sine':'triangle';
         o.frequency.setValueAtTime(base*mult,at);
-        o.frequency.exponentialRampToValueAtTime(base*mult*.84,at+.085);
+        o.frequency.exponentialRampToValueAtTime(base*mult*.82,at+.09);
         g.gain.setValueAtTime(.0001,at);
-        g.gain.exponentialRampToValueAtTime((idx?.045:.07)*(.7+Math.random()*.5),at+.006);
-        g.gain.exponentialRampToValueAtTime(.0001,at+.075+Math.random()*.055);
-        o.connect(g).connect(audioBus); o.start(at); o.stop(at+.17);
+        g.gain.exponentialRampToValueAtTime((idx?.05:.085)*(.7+Math.random()*.5),at+.006);
+        g.gain.exponentialRampToValueAtTime(.0001,at+.085+Math.random()*.06);
+        o.connect(g).connect(audioBus); o.start(at); o.stop(at+.2);
       });
-      const len=.028;
+      const len=.03;
       const buf=context.createBuffer(1,Math.max(1,Math.ceil(sr*len)),sr);
       const d=buf.getChannelData(0);
-      for(let j=0;j<d.length;j++){const t=j/sr; d[j]=(Math.random()*2-1)*Math.exp(-t*155);}
+      for(let j=0;j<d.length;j++){const t=j/sr; d[j]=(Math.random()*2-1)*Math.exp(-t*150);}
       const src=context.createBufferSource(); src.buffer=buf;
-      const bp=context.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=3800+Math.random()*2400; bp.Q.value=3.2;
-      const ng=context.createGain(); ng.gain.value=.14+Math.random()*.1;
+      const bp=context.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=3600+Math.random()*2600; bp.Q.value=3.4;
+      const ng=context.createGain(); ng.gain.value=.16+Math.random()*.12;
       src.connect(bp).connect(ng).connect(audioBus); src.start(at);
     }
-    [1568,1976,2637].forEach((f,i)=>tone(now+dur*.9+i*.045,f,.24,'triangle',.055));
+    [1568,1976,2637].forEach((f,i)=>tone(now+dur*.9+i*.045,f,.26,'triangle',.06));
     return true;
   }catch{return false;}
 }
@@ -7341,22 +7614,29 @@ function animateCoinsTransfer(fromSide,toSide,count){
       layer=document.createElement('div');
       layer.className='coin-flight-layer';
       layer.setAttribute('aria-hidden','true');
+      layer.setAttribute('popover','manual');
       document.body.append(layer);
     }
+    /* 최상위(top-layer) 팝오버로 올려 결과 다이얼로그·오버레이 위에서도 반드시 보이게 */
+    try{ if(typeof layer.showPopover==='function'&&!layer.matches(':popover-open'))layer.showPopover(); }catch{}
     const bank=fromEl.querySelector('.bank strong')||fromEl;
     const br=bank.getBoundingClientRect();
+    const vw=Math.max(200,window.innerWidth||document.documentElement.clientWidth||360);
+    const vh=Math.max(200,window.innerHeight||document.documentElement.clientHeight||640);
     const startX=br.left+br.width*0.5, startY=br.top+br.height*0.5;
-    const targetX=tr.left+tr.width*0.5, targetY=tr.top+Math.min(tr.height*0.28,50);
-    /* v0.3.7: 동전 하나씩이 아니라 '여러 동전이 쌓인 더미(스택)'가 천천히(보통 ~1120ms) 이동 */
-    const durBase=reduced?140:1120, stackDelay=reduced?0:130;
+    const targetX=tr.left+tr.width*0.5, targetY=tr.top+tr.height*0.42;
+    const durBase=reduced?140:1240, stackDelay=reduced?0:90;
     const stacks=total>=8?3:total>=5?2:1;
-    const discCount=Math.max(3,Math.min(6,Math.round(total/stacks)));
+    const discCount=Math.max(4,Math.min(7,Math.round(total/stacks)+1));
+    const stepPx=4.6;
     const runs=[];
     for(let s=0;s<stacks;s++){
+      const isLead=s===Math.floor((stacks-1)/2);
+      const w=reduced?20:(isLead?46:38)+Math.round(Math.random()*4);
       const stack=document.createElement('span');
-      stack.className='coin-stack-fly';
-      const w=reduced?18:30+Math.round(Math.random()*4);
+      stack.className='coin-stack-fly'+(isLead?' lead':'');
       stack.style.setProperty('--stack-w',w+'px');
+      stack.style.setProperty('--stack-step',stepPx+'px');
       stack.dataset.stackCoins=String(discCount);
       for(let k=0;k<discCount;k++){
         const disc=document.createElement('i');
@@ -7368,33 +7648,46 @@ function animateCoinsTransfer(fromSide,toSide,count){
       const shine=document.createElement('u'); shine.className='coin-stack-shine';
       stack.append(shine);
       layer.append(stack);
-      const sx=startX+(s-(stacks-1)/2)*Math.min(16,fr.width*0.2)+(Math.random()*2-1)*4;
-      const sy=startY+(Math.random()*2-1)*4;
-      const tx=targetX+(s-(stacks-1)/2)*Math.min(14,tr.width*0.18)+(Math.random()*2-1)*4;
-      const ty=targetY+(Math.random()*2-1)*6;
+      const spread=Math.min(16,fr.width*0.24);
+      const targetSpread=Math.min(14,tr.width*0.22);
+      const sh=Math.round(w*1.46);
+      let sx=startX+(s-(stacks-1)/2)*spread+(Math.random()*2-1)*3;
+      let sy=startY+(Math.random()*2-1)*5;
+      let tx=targetX+(s-(stacks-1)/2)*targetSpread+(Math.random()*2-1)*3;
+      let ty=targetY+(Math.random()*2-1)*5;
+      /* 화면 안으로 좌표 클램프(확대 scale 1.14와 회전 여유를 포함해 스택이 화면 밖으로 잘리지 않게) */
+      const halfX=w*0.62+6, halfY=sh*0.62+6;
+      sx=Math.max(halfX,Math.min(vw-halfX,sx)); tx=Math.max(halfX,Math.min(vw-halfX,tx));
+      sy=Math.max(halfY,Math.min(vh-halfY,sy)); ty=Math.max(halfY,Math.min(vh-halfY,ty));
       const dx=tx-sx, dy=ty-sy;
-      const arc=30+Math.abs(dy)*0.16+Math.random()*18;
-      const bowX=(s-(stacks-1)/2)*Math.min(34,Math.abs(dy)*0.22+12)+(Math.random()*2-1)*8;
-      const tilt=(Math.random()*2-1)*10;
-      const delay=s*stackDelay+Math.random()*20;
-      const dur=durBase+Math.round(Math.random()*60);
-      const sw=w, sh=Math.round(w*1.14);
-      const lx=sx-sw/2, ly=sy-sh/2, ex=tx-sw/2, ey=ty-sh/2;
+      const arc=Math.max(18,Math.min(54,Math.abs(dy)*0.10+16));
+      let bowX=(s-(stacks-1)/2)*Math.max(8,Math.min(22,Math.abs(dy)*0.08+8))+(Math.random()*2-1)*4;
+      const midX=sx+dx*0.5+bowX;
+      const edge=w*0.62+6;
+      if(midX-edge<0)bowX+=(edge-midX);
+      if(midX+edge>vw)bowX-=((midX+edge)-vw);
+      const tilt=(Math.random()*2-1)*9;
+      const delay=s*stackDelay+Math.random()*15;
+      const dur=Math.round(durBase+Math.random()*70);
+      const lx=sx-w/2, ly=sy-sh/2, ex=tx-w/2, ey=ty-sh/2;
       stack.dataset.travelMs=String(dur+Math.round(delay));
       const anim=stack.animate([
-        {transform:'translate('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px) rotate('+(tilt*.4).toFixed(1)+'deg) scale(.55)',opacity:0,offset:0},
-        {transform:'translate('+(lx+dx*.14).toFixed(1)+'px,'+(ly+dy*.14-14).toFixed(1)+'px) rotate('+(tilt*.7).toFixed(1)+'deg) scale(1.08)',opacity:1,offset:.14},
-        {transform:'translate('+(lx+dx*.52+bowX).toFixed(1)+'px,'+(ly+dy*.52-arc).toFixed(1)+'px) rotate('+tilt.toFixed(1)+'deg) scale(1.02)',opacity:1,offset:.55},
-        {transform:'translate('+(ex+(s-(stacks-1)/2)*-3).toFixed(1)+'px,'+(ey-2).toFixed(1)+'px) rotate('+(tilt*.5).toFixed(1)+'deg) scale(.9)',opacity:1,offset:.9},
-        {transform:'translate('+ex.toFixed(1)+'px,'+ey.toFixed(1)+'px) rotate('+(tilt*.2).toFixed(1)+'deg) scale(.72)',opacity:0,offset:1}
-      ],{duration:dur,delay,easing:'cubic-bezier(.28,.56,.3,1)',fill:'both'});
+        {transform:'translate('+lx.toFixed(1)+'px,'+ly.toFixed(1)+'px) rotate('+(tilt*.4).toFixed(1)+'deg) scale(.80)',opacity:.15,offset:0},
+        {transform:'translate('+(lx+dx*.09).toFixed(1)+'px,'+(ly+dy*.09-arc*.18).toFixed(1)+'px) rotate('+(tilt*.7).toFixed(1)+'deg) scale(1.14)',opacity:1,offset:.08},
+        {transform:'translate('+(lx+dx*.5+bowX).toFixed(1)+'px,'+(ly+dy*.5-arc).toFixed(1)+'px) rotate('+tilt.toFixed(1)+'deg) scale(1.06)',opacity:1,offset:.5},
+        {transform:'translate('+(lx+dx*.86+bowX*.4).toFixed(1)+'px,'+(ly+dy*.86-arc*.4).toFixed(1)+'px) rotate('+(tilt*.6).toFixed(1)+'deg) scale(1.0)',opacity:1,offset:.86},
+        {transform:'translate('+ex.toFixed(1)+'px,'+ey.toFixed(1)+'px) rotate('+(tilt*.2).toFixed(1)+'deg) scale(.9)',opacity:.95,offset:1}
+      ],{duration:dur,delay,easing:'cubic-bezier(.26,.52,.3,1)',fill:'both'});
       runs.push(anim.finished.catch(()=>{}).finally(()=>{
         stack.remove();
-        if(layer.isConnected&&!layer.childElementCount)layer.remove();
+        if(layer.isConnected&&!layer.childElementCount){
+          try{ if(layer.matches(':popover-open'))layer.hidePopover(); }catch{}
+          layer.remove();
+        }
       }));
     }
-    /* 동전 이동 타이밍에 맞춰 찰랑/짤랑 코인 소리 (소리 OFF·reduced motion 존중) */
-    if(!reduced)try{playCoinJingle(durBase+stacks*stackDelay);}catch{}
+    /* 동전 이동 타이밍에 맞춰 찰랑/짤랑 동전 떨어뜨리는 소리 (소리 OFF·reduced motion 존중) */
+    if(!reduced)try{ playCoinJingle(durBase+stacks*stackDelay); }catch{}
     return Promise.all(runs).then(()=>{});
   }catch(e){return Promise.resolve();}
 }
@@ -7636,7 +7929,7 @@ function choose(dialog,dismissValue){
    - 사용자가 먼저 고르면 타이머 즉시 정리(clearInterval), 이중 실행 불가(settled 가드)
    ============================================================ */
 const CHOICE_TIMEOUT_MS=7000;
-function choiceCountdown(secondsEl,deadline){
+function choiceCountdown(secondsEl,deadline,session){
   const remaining=Math.max(0,Math.ceil((deadline-performance.now())/1000));
   if(secondsEl){
     const text=remaining+'초';
@@ -7644,36 +7937,42 @@ function choiceCountdown(secondsEl,deadline){
     const box=secondsEl.closest('.choice-timer');
     if(box)box.classList.toggle('urgent',remaining<=3);
   }
+  /* v0.3.8: 매 초 카운트다운 숫자 음성("7"…"1") */
+  if(session!==undefined)countdownVoiceTick(session,remaining);
   return remaining;
 }
 function chooseTimed(dialog,dismissValue,autoValue=dismissValue,timeout=CHOICE_TIMEOUT_MS){
   const secondsEl=dialog.querySelector('.choice-seconds');
   return new Promise(resolve=>{
     dialog.returnValue=dismissValue;
-    let settled=false, interval=null;
+    let settled=false, interval=null, session=0;
     const deadline=performance.now()+timeout;
     const stopTimer=()=>{ if(interval){clearInterval(interval);interval=null;} };
     const finish=(value)=>{
       if(settled)return; settled=true;
       stopTimer();
+      stopCountdownVoice();
       resolve(value);
     };
+    const onButtonClick=event=>{ const btn=event.target.closest?.('button'); if(btn&&dialog.contains(btn)){stopTimer();stopCountdownVoice();} };
     dialog.addEventListener('close',()=>finish(dialog.returnValue||dismissValue),{once:true});
-    const onButtonClick=event=>{ const btn=event.target.closest?.('button'); if(btn&&dialog.contains(btn))stopTimer(); };
     dialog.addEventListener('click',onButtonClick);
     dialog.addEventListener('close',()=>dialog.removeEventListener('click',onButtonClick),{once:true});
-    choiceCountdown(secondsEl,deadline);
+    dialog.showModal();
+    session=startCountdownVoice();
+    choiceCountdown(secondsEl,deadline,session);
     interval=setInterval(()=>{
       if(settled){stopTimer();return;}
-      if(choiceCountdown(secondsEl,deadline)<=0){
+      if(choiceCountdown(secondsEl,deadline,session)<=0){
         stopTimer();
         if(settled)return;
-        dialog.returnValue=autoValue;
-        try{ if(dialog.open)dialog.close(autoValue); else finish(autoValue); }catch{ finish(autoValue); }
+        /* v0.3.8(항목2): 0초가 되면 후보 중 무작위(Math.random())로 선택 */
+        const picked=randomTimedChoice(dialog,autoValue);
+        dialog.returnValue=picked;
+        try{ if(dialog.open)dialog.close(picked); else finish(picked); }catch{ finish(picked); }
         /* close 이벤트가 없는 환경 대비(이미 settled면 무시됨) */
       }
     },50);
-    dialog.showModal();
   });
 }
 function scan(){
@@ -7690,6 +7989,7 @@ function scan(){
     return;
   }
   if(game.busy)return;
+  resetPresentationSkip();
   stopVoices();
   unlock();
   game.scanChoosing=true;
@@ -7789,7 +8089,7 @@ async function scanCard(card,node){
     batooBurst(node,'found');
     /* v0.2.5: 스캔으로 히든을 찾았을 때(성공)만 — 오투게임 스캔 적중 사운드(깨지는 사운드) */
     batooSfx('scan_find_success');
-    await pause(900);
+    await pausePresentation(900);
   }else if(result.hit){
     const found=face(result.found,{shown:true});
     found.classList.add('revealed-hidden');
@@ -7797,7 +8097,7 @@ async function scanCard(card,node){
     batooBurst(found,'found');
     batooSfx('scan_find_success');
     sound('scanPop');
-    await pause(650);
+    await pausePresentation(650);
   }
   const label=result.hit?pickPhrase('lbl:scanOk',V035_POOLS.scanOk):pickPhrase('lbl:scanNo',V035_POOLS.scanNo);
   phase(label,0);
@@ -7809,11 +8109,13 @@ async function scanCard(card,node){
   await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1500,true,0,result.hit,result.hit?'scan-ok':'scan-no'),showScanResult(result)]);
   phase(label+' · '+matchLine(result.hit?'scanOk':'scanMiss'),0);
   if(result.transferred){
-    speak(result.hit?'win-pi':'lose-pi',false,false,true);
+    /* v0.3.8(항목3): urgent=true로 대기열을 끊지 않고 스캔 결과 멘트 뒤에 자연스럽게 잇는다 */
+    speak(result.hit?'win-pi':'lose-pi',false,false,true,false);
     await checkMissions(true);
   }
   await offerCupSwitch();
   game.busy=false;
+  resetPresentationSkip();
   render();
 }
 function showHiddenFog(){
@@ -7846,7 +8148,7 @@ async function hideMove(card,owner,submittedTarget){
   if(owner===0){
     phase('내 히든패 놓기',0);
     await previewPlacement(card,handTarget,Boolean(handTarget)&&combo!=='ppeok');
-    await pause(790);
+    await pausePresentation(790);
   }
   batooBurst(el('board').querySelector('[data-card="'+card.id+'"]')||el(owner===0?'hand':'cpu'),'use',{duration:1500});
   if(combo==='ppeok'){
@@ -7867,7 +8169,7 @@ async function hideMove(card,owner,submittedTarget){
         target=await selectCapture(game.board.filter(candidate=>candidate.month===item.month),owner);
         if(owner===0){
           await previewPlacement(item,target);
-          await pause(420);
+          await pausePresentation(420);
         }
       }
       if(collectible(item,owner,pending.marked,target)===3){
@@ -7897,8 +8199,11 @@ async function hideMove(card,owner,submittedTarget){
   phase(owner===0?'내 히든 적용 · 상대가 패를 내면 공개':'상대 히든 사용 · 내 차례에 스캔 가능',owner);
   if(notice)await notice;
   if(owner===0&&pending.combo&&pending.combo!=='ppeok'){
-    message(pending.combo==='ppeok'?'같은 달 세 장이 바닥에 남아요.':pending.label+' · 공개하면 상대 피 '+pending.piReward+'장을 가져와요.',0);
-    await playEffect(pending.combo,pending.label,1300,true,owner,true,pending.combo==='ppeok'?(pending.month===10?'ppeok-ddong':'ppeok'):null);
+    /* v0.3.8(항목9.2·9.3): 히든 쪽/따닥 전용 어필 멘트 + 히든 보너스 +1장 어필 */
+    const hiddenComboLabel=pending.combo==='jjok'?pickPhrase('lbl:hiddenJjok',AWARD_PHRASES['히든 쪽']):pending.combo==='ttadak'?pickPhrase('lbl:hiddenTtadak',AWARD_PHRASES['히든 따닥']):pending.label;
+    const bonusAppeal=pending.hiddenBonus?' · '+pickPhrase('lbl:hiddenBonusAppeal',V038_APPEAL.hiddenBonus):'';
+    message(pending.combo==='ppeok'?'같은 달 세 장이 바닥에 남아요.':hiddenComboLabel+' · 공개하면 상대 피 '+pending.piReward+'장을 가져와요.'+bonusAppeal,0);
+    await playEffect(pending.combo,hiddenComboLabel,1300,true,owner,true,pending.combo==='ppeok'?(pending.month===10?'ppeok-ddong':'ppeok'):null);
   }
 }
 function revealVoiceKeys(owner,captures,discarded,retained=[]){
@@ -7944,15 +8249,18 @@ async function showCardResult(panels,owner,title,note='',duration=3000){
     info.className='scan-transferred';info.textContent=note;results.append(info);
   }
   results.hidden=false;
-  await wait(duration);
+  /* v0.3.8(항목4): 결과 팝업 표시 대기 — 화면을 누르면 즉시 닫히고 다음 진행으로 넘어간다 */
+  await waitPresentation(duration);
   results.hidden=true;
 }
 function showScanResult(result){
-  const title=(result.scanner===0?'내':'상대')+' 스캔 '+(result.hit?'성공':'실패');
+  /* v0.3.8(항목7): 빈자리 스캔 안내는 제목 줄에 합쳐 3번째 행을 없앤다(하단 잘림 원인 제거) */
+  const blank=result.guess===null;
+  const title=(result.scanner===0?'내':'상대')+' 스캔 '+(result.hit?'성공':'실패')+(blank?' · 빈자리 스캔':'');
   const selected=result.hit?result.found:result.guess;
   return showCardResult([[result.hit?'찾은 패':'선택한 패',selected?[selected]:[]],
     [result.to===0?'내가 받은 피':'상대가 받은 피',result.transferred?[result.transferred]:[]]],result.scanner,title,
-    result.guess===null?'빈자리 스캔':'',Math.max(1600,speedMs(2200)));
+    '',Math.max(1600,speedMs(2200)));
 }
 function showHiddenResults(captures,discarded,owner,moved){
   const note=moved?'히든 획득 후 스캔으로 이동: '+scanCardName(moved):'';
@@ -7975,7 +8283,7 @@ async function reveal(){
   for(const card of ghosts)el('board').querySelector('[data-card="'+card.id+'"]')?.classList.add('hidden-ghost');
   const effect=playEffect('revealFx',who+' '+pickPhrase('lbl:reveal',V035_POOLS.reveal),3600,true,pending.owner);
   if(pending.combo)el('overlay').classList.add('combo');
-  await pause(980);
+  await pausePresentation(980);
   sound(pending.combo??'revealFx');
   if(ghosts.length){
     for(const card of ghosts){
@@ -7983,7 +8291,7 @@ async function reveal(){
       if(node)puff(node);
     }
     sound('scanPop');
-    await pause(1200);
+    await pausePresentation(1200);
   }
   game.pending=null;
   const cpuSpecial=pending.owner===1&&pending.bonusCard?.bonus==='special-rainbow';
@@ -7996,6 +8304,7 @@ async function reveal(){
   if(discarded.length||!captures.length)outcomes.push('놓은 패 '+describe(discarded));
   if(retained.length)outcomes.push('남은 패 '+describe(retained));
   if(movedByScan)outcomes.push('히든 획득 후 스캔 이동: '+scanCardName(movedByScan));
+  if(pending.hiddenBonus)outcomes.push('히든 보너스 +1장 · '+pickPhrase('lbl:hiddenBonusAppeal',V038_APPEAL.hiddenBonus));
   if(pending.piReward&&pending.lastTurn)outcomes.push('마지막 차례 · 추가 피 없음');
   else if(pending.piReward&&!cpuSpecial)outcomes.push(piNotice(pending.owner,moved));
   /* v0.3.7(item21): 히든 흔들기는 공개(reveal) 시점에야 isShakeVisibleTo(owner, viewer, revealed=true)로 모두에게 공개 */
@@ -8030,7 +8339,7 @@ async function reveal(){
   for(const reward of pending.ppeokRewards??[]){
     if(reward.label.startsWith('히든 '))await playEffect('ppeok',reward.label+' · 최대 피 '+reward.count+'장 보상',950,true,pending.owner);
   }
-  if(pending.sweep)await playEffect('sweep','히든 판쓸',1200,true,pending.owner);
+  if(pending.sweep)await playEffect('sweep',pickPhrase('lbl:hiddenSweep',AWARD_PHRASES['히든 판쓸']),1200,true,pending.owner);
   if(pending.bonusCard&&!cpuSpecial)await bonusEffect(pending.bonusCard,pending.owner);
   if(pending.combo==='ppeok')await resolvePpeok(pending.owner,pending.turnIndex,pending.month);
 }
@@ -8237,6 +8546,10 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   }
   dialog.showModal();
   fitResultDialog();
+  /* v0.3.8(항목6): 승리 정산 코인 이동 — 패자 계정 → 승자 계정 (다이얼로그 top-layer 위 팝오버 레이어로 표시) */
+  if(winner!==null&&!deferPayout&&payout>0){
+    try{ const winnerSide=winner===0?0:1; animateCoinsTransfer(1-winnerSide,winnerSide,10); }catch{}
+  }
   if(winner!==0)sound('end');
   speak('end');
   bgmStop(true);
@@ -8404,7 +8717,7 @@ async function checkScore(owner){
       if(cup)el('goCupButton').textContent=cup.cupUse==='double'?'쌍피 → 9월 열끗 전환':'9월 열끗 → 쌍피 전환';
       /* v0.2.5: 실제 고/스톱 팝업이 열린 뒤에만 안내 음성 재생 */
       const choice=chooseTimed(el('goDialog'),'stop','stop');
-      if(goStopVoiceAllowed()&&el('goDialog').open)speak('points');
+      if(goStopVoiceAllowed()&&el('goDialog').open)speak('points',false,false,undefined,false);
       const decision=await choice;
       if(decision==='cup'&&cup){
         /* v0.3.7: 고/스톱 창에서는 누를 때마다 반대 역할로 즉시 전환·재계산 (횟수 제한 없음) */
@@ -8413,7 +8726,7 @@ async function checkScore(owner){
         game.cupOfferKey='';
         render();
         score=roundScore(owner);
-        message('9월 패를 '+(other==='double'?'쌍피':'열끗')+'로 바꿨어요. 현재 '+score+'점.',0);
+        message('9월 패를 '+(other==='double'?'쌍피':'열끗')+'로 바꿨어요. 현재 '+score+'점. '+pickPhrase('lbl:cupAppeal',V038_APPEAL.cup),0);
         if(!qualifiesForGo(owner,score))return;
         continue;
       }
@@ -8470,7 +8783,7 @@ async function takeTurn(card,owner,hidden){
     }
     const submitted=card?placeCardPreview(card,submittedTarget,hidden):null;
     phase((owner===0?'나':cpuName())+(card?(hidden?' · 바닥에 히든패 냄':' · 바닥에 손패 냄'):' · 무지패 버림'),owner);
-    await pause(550);
+    await pausePresentation(550);
     await reveal();
     submitted?.remove();
     await checkScore(priorOwner);
@@ -8507,8 +8820,9 @@ async function takeTurn(card,owner,hidden){
         /* v0.3.7(item21): 히든 신청 상태에서 흔들기 = 비밀 흔들기 —
            내 화면에만 조용한 표시, 공개 배너·상대 반응/도발·안내 음성 없음. 공개되면 그때 드러난다. */
         markSecretShake(0);
-        message('비밀 흔들기! 히든 공개 전까지 상대에게 알리지 않아요.',0);
-        await pause(380);
+        /* v0.3.8(항목9.4): 히든 흔들기 어필 멘트 — owner===0(본인 화면)에서만 표시하며 상대 화면·공개 배너에는 내보내지 않는다 */
+        message('비밀 흔들기! 히든 공개 전까지 상대에게 알리지 않아요. · '+pickPhrase('lbl:hiddenShakeAppeal',V038_APPEAL.hiddenShake),0);
+        await pausePresentation(380);
       }else{
         /* v0.3.7: 일반 흔들기 선언 순간 화면 좌우 스윙 + 재치 있는 흔들기 멘트(공용 풀) + 캐릭터 멘트 */
         playShakeSwing();
@@ -8536,7 +8850,7 @@ async function takeTurn(card,owner,hidden){
     render();
     phase((owner===0?'내':cpuName())+' 무지패가 사라졌어요',owner);
     sound('cardThud');
-    await pause(430);
+    await pausePresentation(430);
   }
   if(hidden&&!bomb&&!autoPair){
     await hideMove(card,owner,submittedTarget);
@@ -8565,7 +8879,7 @@ async function takeTurn(card,owner,hidden){
 async function playComputerTurn(){
   const ai=currentAI();
   phase(ai.name+' 차례',1);
-  await pause(850);
+  await pausePresentation(850);
   await maybeComputerScan();
   if(game.ended)return;
   const board=visibleBoard(1);
@@ -8575,6 +8889,7 @@ async function playComputerTurn(){
 }
 async function play(card){
   if(!game||game.busy||game.ended||(card?!game.you.includes(card):!game.debt[0]))return;
+  resetPresentationSkip();
   stopVoices();
   unlock();
   const hidden=Boolean(card)&&game.armed&&canHide(0);
@@ -8597,6 +8912,7 @@ async function play(card){
     return;
   }
   game.busy=false;
+  resetPresentationSkip();
   phase('내 차례',0);
   message(game.pending?'상대가 히든을 사용했어요. 스캔하거나 바로 손패를 내세요.':'',0);
   render();
@@ -8679,6 +8995,29 @@ for(const c of CHARS){ const extra=EXTRA_LINES_7[c.key]; if(extra){ for(const [c
 /* v0.3.7: 11월 오동(똥) 뻑 전용 캐릭터 멘트 추가 보강(각 8줄) */
 const EXTRA_LINES_7B={"nari": ["똥 쌌네~ 11월 똥패! 아잉, 창피해용~", "아이쿠, 오동 똥 쌌네용! 히힛, 냄새는 비밀!", "똥 쌌네! 11월 오동 뻑은 나리도 어쩔 수 없당!", "똥 쌌네용~ 11월 똥은 냄새가 달라용? ㅋㅋ"], "chloe": ["똥 쌌네요. 11월 오동이라니, 정말… 독특하네요.", "똥 쌌네요. 민망하지만 인정해야죠.", "아이쿠, 오동 똥 쌌네요. 다음엔 우아하게 만회하죠.", "똥 쌌네요. 11월 뻑은 이래서 조심해야 해요."], "nia": ["똥 쌌네! 11월 오동 뻑! 으앗, 창피해!", "아이쿠, 오동 똥 쌌네! 누가 코 막아! ㅋㅋ", "똥 쌌네! 11월 똥 뻑이라니, 달려서 만회한다!", "똥 쌌네! 오동 뻑! 이 정도 실수는 애교야!"], "minjae": ["똥 쌌네~ 형, 11월 오동 뻑이야 ㅋㅋ", "아이쿠, 오동 똥 쌌네! 형 웃지 마~ ㅋㅋ", "똥 쌌네! 11월 똥패 뻑! 오늘도 잘 풀리네? ㅋㅋ", "똥 쌌네! 이제 11월 뻑은 공식이지 ㅋㅋ"], "leo": ["똥 쌌네요~ 11월 오동 뻑~ 하하, 민망하네요.", "아이쿠, 오동 똥 쌌네요~ 냄새까지 멋지네요~", "똥 쌌네요~ 11월 뻑은 이렇게 되는 거군요~", "똥 쌌네요~ 다음 장에서 멋지게 만회하죠~ ㅎㅎ"], "marcus": ["똥 쌌네. 11월 오동 뻑이다. 받아들이지.", "아이쿠, 오동 똥 쌌네. 흠, 흔치 않은 실수군.", "똥 쌌네. 11월 뻑은 계산에 없었다.", "똥 쌌네. 다음 장에서 정확히 수습하지."], "hana": ["똥 쌌네요~ 11월 오동 뻑! 히히, 창피해요~", "아이쿠, 오동 똥 쌌네요! 하나 부끄러워요 ㅠ", "똥 쌌네요! 11월 똥패 뻑이에요!", "똥 쌌네요~ 다음엔 꼭 잘 낼 거예요!"], "tori": ["똥 쌌네~ 11월 오동 뻑! 히히, 토리 창피!", "아이쿠, 오동 똥 쌌네! 메롱~ 웃지 마!", "똥 쌌네! 11월 똥패 뻑! 우하하, 냄새 나?", "똥 쌌네~ 토리 실수! 다음엔 잘 낼 거야!"], "yeongsoon": ["똥 쌌네~ 11월 오동 뻑이구먼~ 어이구.", "아이쿠, 오동 똥 쌌네~ 할미도 이런 날이 있지~", "똥 쌌네~ 11월 똥패 뻑이라니~ 허허.", "똥 쌌네~ 얘, 창문 좀 열어 두려무나~"], "manbok": ["똥 쌌네~ 11월 오동 뻑이구먼! 하하하!", "아이쿠, 오동 똥 쌌네~ 호탕하게 넘기세!", "똥 쌌네~ 11월 똥패 뻑! 이거 참 웃기구먼!", "똥 쌌네~ 영감도 11월 똥엔 장사 없네!"]};
 for(const c of CHARS){ const extra=EXTRA_LINES_7B[c.key]; if(extra){ c.lines.ppeokDdong=[...new Set([...(c.lines.ppeokDdong||[]),...extra])]; } }
+
+/* ============================================================
+   v0.3.8(항목8·9): 〈히든 맞고〉 매력 어필 멘트 + 히든 맞고 고유 규칙 시그니처 멘트
+   - 정확한 표기 '히든 맞고'('마코'/'마커' 오타 금지, '마커스'는 캐릭터 이름)
+   - 캐릭터별 hidden·reveal·scanOk·scanMiss·scanCaught 대사에 성격에 맞춰 자연스럽게 섞고,
+     셔플 가방(pickCharLine/pickPhrase)으로 연속 중복 0 유지
+   - 히든 흔들기(비밀) 멘트는 당사자 본인 화면(message)에만 표시
+   ============================================================ */
+const EXTRA_LINES_8={"nari": {"hidden": ["나리가 몰래 숨겨 버렸당~ 이게 바로 히든 맞고의 매력이지!", "안개 속 비밀은 나리 거~ 이 맛이 히든 맞고지!", "숨기고 찾고! 이게 진짜 히든 맞고란 거얌!"], "reveal": ["짜잔~ 안개가 걷히면 판이 뒤집히는 게 히든 맞고의 맛이지!", "두구두구~ 히든 공개! 일반 맞고엔 없는 짜릿함이당!", "이 한 수로 판이 뒤집히는 게 히든 맞고의 재미얌!"], "scanOk": ["딱 걸렸다~! 히든 맞고에서 스캔은 나리 특기라구!", "찾았당~! 숨기고 찾고, 이게 진짜 히든 맞고죠!", "스캔 성공~ 크, 이 맛이 히든 맞고지!"], "scanMiss": ["아앗~ 안개에 속다니! 이래서 히든 맞고는 눈썰미가 중요하당!", "이번엔 빗나갔지만~ 다음 스캔은 꼭 맞힐 거얌! 히든 맞고니까!", "흐잉~ 히든 맞고의 안개는 한 수 위라니까~"], "scanCaught": ["앗 들켰다~! 스캔에 걸리는 것도 히든 맞고의 묘미지!", "아이쿠, 나리 히든이 딱 걸렸어용~ 그래도 이게 히든 맞고의 맛!", "히든이 들통났네용! 숨기고 찾는 심리전, 역시 히든 맞고얌!"]}, "chloe": {"hidden": ["안개 속에서 반짝이는 비밀이죠. 이게 바로 히든 맞고의 품격이에요.", "숨기고 찾는 심리전… 일반 맞고엔 없는 히든 맞고만의 매력이죠.", "히든 맞고의 진짜 재미는 보이지 않는 곳에 있답니다."], "reveal": ["자, 공개할 시간이에요. 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이죠.", "기다렸죠? 숨기고 찾고! 이게 진짜 히든 맞고예요.", "히든 공개~ 일반 맞고엔 없는 짜릿함이 이 맛이에요."], "scanOk": ["찾았어요. 히든 맞고의 스캔은 정확해야죠.", "역시 감은 틀리지 않네요. 이게 바로 히든 맞고만의 매력이에요.", "적중. 심리전의 끝판왕은 역시 히든 맞고죠."], "scanMiss": ["어머, 빗나갔네요. 히든 맞고의 안개는 만만치 않아요.", "한 번 봐 드리죠. 다음 스캔에 찾으면 이게 진짜 히든 맞고의 재미예요.", "이번엔 눈이 속았지만… 히든 맞고는 한 수가 많은 게임이죠."], "scanCaught": ["흠, 들켰네요. 숨기고 찾는 이 심리전이 히든 맞고의 매력이죠.", "적중당했어요… 스캔 한 번에 판이 흔들리는 게 히든 맞고예요.", "제법인데요? 이래서 히든 맞고는 방심할 수 없어요."]}, "nia": {"hidden": ["니아의 히든 등장~! 이게 바로 히든 맞고만의 매력이지!", "안개 속의 여왕은 나야! 크, 이 맛이 히든 맞고지!", "숨겼다~! 못 찾으면 한 판 내내 히든 맞고의 맛을 보여 줄게!"], "reveal": ["짜잔!! 판을 뒤집는 한 방, 이게 히든 맞고의 짜릿함이야!", "두구두구~! 안개가 걷히는 순간이 히든 맞고의 맛이지!", "공개한다~! 일반 맞고엔 없는 한 방, 히든 맞고를 봐라!"], "scanOk": ["딱 걸렸어!! 히든 맞고의 스캔은 내 눈을 못 속여!", "찾았다~! 숨기고 찾고, 이게 진짜 히든 맞고지!", "우~ 적중! 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛!"], "scanMiss": ["아~ 빗나갔네! 안개가 까다롭다니까, 히든 맞고답게!", "쳇, 이번엔 봐 준 거야! 다음엔 꼭 찾는다, 히든 맞고니까!", "허탕! 그래도 이 긴장감이 히든 맞고의 재미 아니겠어?"], "scanCaught": ["으앗, 들켰다! 아이쿠, 내 히든이 딱 걸렸어!", "앗~ 스캔에 걸렸지만, 이 심리전이 히든 맞고의 맛이지!", "히든이 들통났네! 한 번에 판을 뒤집는 게 히든 맞고라니까!"]}, "minjae": {"hidden": ["안개 깔았다~ 히든 맞고는 이 맛으로 하는 거지!", "형, 숨바꼭질 시작~ 이게 바로 히든 맞고만의 매력이야!", "히든~! 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이지!"], "reveal": ["짜잔~! 공개한다! 안개가 걷히면 판이 흔들리는 게 히든 맞고지!", "히든 공개~ 일반 맞고엔 없는 짜릿함, 이 맛이지!", "두구두구~ 숨기고 찾고! 이게 진짜 히든 맞고야~ ㅋㅋ"], "scanOk": ["헤헷, 딱 걸렸다! 히든 맞고에서 스캔은 이걸로 먹는 거지!", "찾았다~! 숨기고 찾고! 이게 진짜 히든 맞고라는 거야!", "적중~ 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이지!"], "scanMiss": ["아따~ 빗나갔네? 이래서 히든 맞고는 눈썰미가 중요해!", "엉뚱한 델 찔렀네 ㅋㅋ 다음엔 찾아 보자, 히든 맞고니까!", "앗~ 안개가 너무 짙어! 이게 히든 맞고의 함정이지!"], "scanCaught": ["으앗, 걸렸다! 스캔 한 방에 판이 흔들리는 게 히든 맞고지!", "히든이 딱 들켰네~ 이 긴장감이 히든 맞고의 맛이지!", "어라? 내 히든이 보이네 ㅋㅋ 숨기고 찾는 게 히든 맞고야!"]}, "leo": {"hidden": ["은근슬쩍 히든! 이게 바로 히든 맞고만의 매력이죠~", "안개 속에 숨겨 둘게요~ 이 맛이 히든 맞고지~ ㅎㅎ", "숨기고 찾는 게 히든 맞고의 재미 아니겠어요?"], "reveal": ["자~ 깜깜이 끝! 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이죠.", "공개합니다~ 일반 맞고엔 없는 짜릿함, 이게 히든 맞고예요~", "짜잔~ 안개가 걷히는 순간이 히든 맞고의 매력이죠."], "scanOk": ["오~ 딱 맞네요. 히든 맞고의 스캔은 이 맛이죠~", "찾았어요. 숨기고 찾고! 이게 진짜 히든 맞고랍니다~", "적중~ 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이에요."], "scanMiss": ["어라~ 빗나갔네요. 안개는 한 수 위인가요? 히든 맞고답네요~", "다음엔 찾아 보죠. 이 긴장감이 히든 맞고의 매력이니까요~", "아쉽지만 괜찮아요. 히든 맞고는 한 수가 많은 게임이거든요~"], "scanCaught": ["앗, 들켰네요~ 숨기고 찾는 이 심리전이 히든 맞고의 매력이죠.", "오~ 여기 숨어 있었네요? 이게 히든 맞고의 묘미죠~", "히든이 딱 들통났군요. 이래서 히든 맞고는 방심할 수 없어요~"]}, "marcus": {"hidden": ["안개가 짙다. 숨기고 찾는 싸움, 이게 히든 맞고지.", "몰래 숨긴다. 일반 맞고엔 없는 짜릿함이군.", "히든은 심리전이다. 한 수 뒤의 한 수를 보는 게 히든 맞고의 매력이지."], "reveal": ["공개한다. 안개가 걷히면 판이 뒤집히는 게 히든 맞고의 맛이군.", "드러냈다. 숨기고 찾고, 이게 진짜 히든 맞고지.", "짜잔, 어떤 패인지 봐라. 이 한 수로 판이 뒤집히는 게 히든 맞고다."], "scanOk": ["적중. 히든 맞고의 스캔은 이 한 장으로 끝내는 거야.", "찾았다. 숨기고 찾는 이 심리전, 역시 히든 맞고가 제맛이군.", "눈썰미는 인정하지. 이게 바로 히든 맞고만의 매력이다."], "scanMiss": ["빗나갔다. 안개가 한 수 위군. 이래서 히든 맞고는 방심할 수 없어.", "흠, 감이 어긋났다. 다음 스캔에 찾으면 이게 진짜 히든 맞고의 재미지.", "아쉽군. 한 수가 많은 게임, 그게 히든 맞고다."], "scanCaught": ["들켰군. 스캔 한 번에 판이 흔들리는 게 히든 맞고의 맛이지.", "적중당했다. 숨기고 찾는 이 긴장감, 이래서 히든 맞고를 못 놓아.", "제법이다. 역시 히든 맞고는 방심이 금물이군."]}, "hana": {"hidden": ["하나 숨겼어요~ 이게 바로 히든 맞고의 매력이에요!", "안개 안개~ 못 찾으면 히든 맞고에서 지는 거예요!", "쉿! 숨기고 찾고, 이게 진짜 히든 맞고예요! 히히"], "reveal": ["짜잔~ 공개할게요! 이 한 수로 판이 뒤집히는 게 히든 맞고예요!", "두구두구~ 안개가 걷히면 신나는 히든 맞고~!", "히히, 히든 공개! 일반 맞고엔 없는 짜릿함이에요!"], "scanOk": ["찾았어요~! 히든 맞고의 스캔은 하나가 제일 잘해요!", "딱 걸렸어요~! 숨기고 찾고, 이게 진짜 히든 맞고죠!", "히히, 적중! 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이에요!"], "scanMiss": ["앗~ 아니었네요 ㅠㅠ 안개가 너무 짙어요, 히든 맞고답게!", "에이~ 다음엔 꼭 찾을 거예요! 히든 맞고는 한 수가 많으니까요!", "흥~ 이번엔 봐 줄게요! 다음 스캔엔 꼭 맞힐 거예요!"], "scanCaught": ["앗, 들켰어요! 히든이 딱 걸리면 얼굴이 빨개져요~", "으앙~ 스캔에 걸렸지만, 숨기고 찾는 게 히든 맞고의 재미인걸요!", "히히, 들통났어요! 이래서 히든 맞고는 방심할 수 없어요~"]}, "tori": {"hidden": ["히히, 토리 숨겼다~ 이게 바로 히든 맞고의 매력이지!", "안개 발사~! 못 찾으면 히든 맞고에서 지는 거야!", "쉿쉿~ 숨기고 찾는 게 진짜 히든 맞고야!"], "reveal": ["짜잔~ 공개! 이 한 수로 판이 뒤집히는 게 히든 맞고지!", "두구두구~ 히든 공개! 일반 맞고엔 없는 짜릿함!", "히히, 안개 걷힌다~ 이게 진짜 히든 맞고야!"], "scanOk": ["딱 잡았다~! 히든 맞고의 스캔은 토리가 최고지!", "찾았다~! 숨기고 찾고, 이게 진짜 히든 맞고지!", "적중~! 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이야!"], "scanMiss": ["에헤이~ 못 찾았네! 안개가 너무 짙어, 히든 맞고답게!", "쳇, 다음엔 꼭 찾을 거야! 히든 맞고는 한 수가 많으니까!", "빗나갔다~ 다음 스캔엔 꼭 맞힌다, 히든 맞고니까!"], "scanCaught": ["으앗, 들켰다! 스캔 한 방에 판이 흔들리는 게 히든 맞고야!", "앗, 들켰어~ 이 심리전이 히든 맞고의 맛이지!", "히힛, 들통났네! 히든 맞고에선 방심이 금물이야!"]}, "yeongsoon": {"hidden": ["할미가 슬쩍 감춰 둔다~ 이게 히든 맞고의 매력이지~", "안개 속에 넣어 두지~ 못 찾으면 할미 승리다~ 히히!", "어이구~ 숨기고 찾고, 이게 진짜 히든 맞고라네~"], "reveal": ["이제 드러났네~ 이 한 수로 판이 뒤집히는 게 히든 맞고지~", "허허, 안개가 걷히면 신나는 법이지~ 히든 맞고~", "공개한다~ 일반 맞고엔 없는 짜릿함이구먼~"], "scanOk": ["어이구 딱 걸렸네~ 히든 맞고의 스캔은 할미 촉이 제일이지~", "찾았다~ 숨기고 찾고, 이게 진짜 히든 맞고구먼~", "허허, 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이라네~"], "scanMiss": ["아이고~ 빗나갔네. 안개가 짙어서 놓쳤구먼~ 히든 맞고답지~", "다음엔 잘 찾아 보자꾸나~ 히든 맞고는 한 수가 많은 게임이야~", "어허~ 스캔은 눈썰미라네~ 다음엔 꼭 맞혀 보자~"], "scanCaught": ["어이구~ 들켜 버렸네! 이 심리전이 히든 맞고의 맛이지~", "얘~ 숨긴 게 딱 걸렸어~ 그래도 이게 히든 맞고라네~", "허허, 스캔 한 방에 판이 흔들리는 게 히든 맞고지~"]}, "manbok": {"hidden": ["영감이 슬쩍 감춰 두지~ 이게 히든 맞고의 매력이구먼! 하하!", "안개 속으로 한 번 넣어 보자꾸나~ 못 찾으면 영감 승리지!", "허허~ 숨기고 찾고, 이게 진짜 히든 맞고라네!"], "reveal": ["자, 다 드러냈다~ 이 한 수로 판이 뒤집히는 게 히든 맞고지! 하하!", "호탕하게 공개~ 일반 맞고엔 없는 짜릿함이구먼!", "안개가 걷힌다~ 이게 바로 히든 맞고의 맛이야! 호홍!"], "scanOk": ["하하! 딱 찾았구먼! 히든 맞고의 스캔은 영감 촉이 제일이지!", "찾았네~ 숨기고 찾는 이 맛, 이게 바로 히든 맞고구먼!", "허허, 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛이라네!"], "scanMiss": ["허허~ 빗나갔구먼. 안개가 짙어서 놓쳤네~ 히든 맞고답지!", "어라~ 스캔이 빗나갔네. 다음엔 잘 맞혀 보자꾸나~", "호홍~ 한 번 헛짚었지만 히든 맞고는 한 수가 많은 게임이야~"], "scanCaught": ["어허~ 딱 걸렸네! 이 심리전이 히든 맞고의 맛이지!", "호홍, 영감 히든이 들켰구먼~ 이래서 히든 맞고는 방심이 금물이야!", "허허, 스캔 한 방에 판이 흔들리는 게 히든 맞고라네~"]}};
+for(const c of CHARS){
+  const extra=EXTRA_LINES_8[c.key];
+  if(!extra)continue;
+  for(const [cat,arr] of Object.entries(extra)){
+    c.lines[cat]=[...new Set([...(c.lines[cat]||[]),...arr])];
+  }
+}
+const V038_APPEAL={"cup": ["고정이 아니죠! 원할 때마다 자유자재, 히든 맞고!", "열끗 됐다 쌍피 됐다~ 이 맛이 히든 맞고!", "마음대로 바꾸는 자유 전환, 이게 히든 맞고의 묘미!", "열끗이냐 쌍피냐, 고민 없이 바꾸는 게 히든 맞고지!", "9월 패는 주인 마음! 이게 바로 히든 맞고만의 매력!", "바꾸고 또 바꿔도 그대로~ 자유롭다, 히든 맞고!"], "special": ["무지개 히든패 등장! 히든 맞고만의 짜릿함!", "스페셜 히든패! 일반 맞고엔 없는 한 방!", "반짝이는 무지개 히든패~ 이게 히든 맞고의 맛이지!", "스페셜 히든패로 판을 뒤집는다! 역시 히든 맞고!", "무지개빛 한 방! 이 맛이 히든 맞고지!", "스페셜 히든패 발견! 심리전의 끝판왕, 히든 맞고!"], "hiddenBonus": ["히든이라 피 한 장 더! 역시 히든 맞고!", "히든 쪽쓸 3장! 이게 히든 맞고의 맛이죠!", "숨기고 찾고, 피까지 한 장 더~ 이게 진짜 히든 맞고!", "히든 보너스 +1장! 일반 맞고엔 없는 보너스, 히든 맞고!", "히든으로 한 장 더 챙긴다~ 크, 이 맛이 히든 맞고지!"], "hiddenShake": ["아무도 모르게 흔든다~ 히든 맞고만의 심리전!", "몰래 흔드는 비밀 무기~ 이게 히든 맞고의 맛이지!", "안개 속에서 슬쩍 흔들기~ 히든 맞고만의 매력!", "아무도 모르게 두 배! 이게 진짜 히든 맞고의 심리전!", "비밀 흔들기~ 숨기고 찾고 또 흔드는 게 히든 맞고지!"], "hiddenJjok": ["히든 쪽! 이 한 수로 판이 뒤집히는 게 히든 맞고의 맛!", "안개 속 쪽~ 히든 맞고만의 짜릿함이지!", "히든 쪽으로 한 방! 역시 히든 맞고예요!", "히든 쪽! 일반 맞고엔 없는 짝꿍, 히든 맞고죠!", "숨긴 쪽이 터졌다~ 이게 바로 히든 맞고만의 재미!", "쪽! 히든에서만 나오는 짝꿍 한 방, 히든 맞고!", "안개 속에서 쪽! 일반 맞고엔 없는 짜릿함, 히든 맞고지!", "히든 쪽 한 방에 판이 뒤집힌다~ 역시 히든 맞고!"], "hiddenTtadak": ["히든 따닥! 일반 맞고엔 없는 한 방!", "히든 따닥으로 판을 뒤집는다! 이 맛이 히든 맞고지!", "숨겼다가 따닥! 이게 바로 히든 맞고만의 매력!", "히든 따닥 두 장~ 크, 이 맛이 히든 맞고지!", "히든 따닥! 숨기고 찾는 사이 두 장~ 히든 맞고의 맛!", "따닥따닥! 히든에서만 보는 한 방, 히든 맞고지!", "히든 따닥 한 번에 두 장! 이게 바로 히든 맞고만의 매력!", "숨긴 패로 따닥까지~ 일반 맞고엔 없는 히든 맞고!"], "hiddenSweep": ["히든 판쓸! 싹 쓸어 가는 게 히든 맞고의 맛!", "안개 걷히니 바닥이 텅~ 이게 히든 맞고지!", "히든 판쓸 한 방! 역시 히든 맞고예요!", "히든으로 바닥 싹쓸이! 이게 진짜 히든 맞고죠!", "히든 판쓸! 바닥을 싹쓸이하는 게 히든 맞고의 맛!", "쓸어 버렸다~ 히든 판쓸 한 방, 역시 히든 맞고!", "안개 걷히고 바닥이 텅~ 이 짜릿함이 히든 맞고지!", "히든 판쓸로 판을 끝낸다! 일반 맞고엔 없는 히든 맞고!"]};
+/* 히든 고유 보너스 — 기존 '히든 자뻑/히든 뻑 회수' 풀 보강 + '히든 쪽/따닥/판쓸' 전용 풀 추가 */
+AWARD_PHRASES['히든 자뻑']=[...new Set([...AWARD_PHRASES['히든 자뻑'],'히든 자뻑! 이게 바로 히든 맞고만의 매력이지!','안개 속 자뻑 성공~ 크, 이 맛이 히든 맞고지!','히든이라 피 세 장! 역시 히든 맞고예요!','몰래 놓고 몰래 회수! 이게 진짜 히든 맞고의 맛!'])];
+AWARD_PHRASES['히든 뻑 회수']=[...new Set([...AWARD_PHRASES['히든 뻑 회수'],'히든 뻑 회수! 히든 맞고만의 짜릿함이지!','안개 걷히니 피 두 장~ 이 맛이 히든 맞고지!','히든 뻑 회수로 판이 뒤집힌다! 역시 히든 맞고!','몰래 놓은 뻑까지 회수! 이게 히든 맞고예요!'])];
+AWARD_PHRASES['히든 쪽']=[...V038_APPEAL.hiddenJjok];
+AWARD_PHRASES['히든 따닥']=[...V038_APPEAL.hiddenTtadak];
+AWARD_PHRASES['히든 판쓸']=[...V038_APPEAL.hiddenSweep];
 
 /* ============================================================
    v0.2.0 — FX · 오투게임 시그니처(안개/금색 스윕/북소리 BGM) · 캐릭터 엔진
@@ -9098,9 +9437,10 @@ function charSay(owner,cat,opts={}){
   const fbAllowed=fb&&opts.fallback!==false&&((fb!=='points'&&fb!=='go'&&fb!=='stop')||goStopVoiceAllowed());
   const ko=canSpeech()?pickKoVoice():null;
   let item=null;
-  if(ko&&clean&&!opts.noTts){
+  /* v0.3.8(항목3): getVoices()가 비어 있는 초기(삼성 브라우저 등)에도 lang='ko-KR' TTS로 멘트를 재생하도록 canSpeech 기준으로 시도 */
+  if(canSpeech()&&clean&&!opts.noTts){
     /* 텍스트 대사 TTS(캐릭터 피치·속도 존중). 합성 오류 시 동봉 음원으로 폴백 */
-    item={text:clean,voice:ko,pitch:char.pitch,rate:char.rate,src:fbAllowed?voiceSource(fb,false):'',guide,timeout:Math.max(1600,Math.min(3600,Math.round(650+clean.length*85/Math.max(.6,char.rate))))};
+    item={text:clean,voice:ko||undefined,pitch:char.pitch,rate:char.rate,src:fbAllowed?voiceSource(fb,false):'',guide,timeout:Math.max(1600,Math.min(3600,Math.round(650+clean.length*85/Math.max(.6,char.rate))))};
   }else if(!opts.cue){
     if(major&&char.voice&&now-charSampleLast>(opts.force?6000:14000)){
       item={src:char.voice,sampleRate:char.sampleRate||1,guide:false,timeout:major?4200:2600};
@@ -9279,7 +9619,7 @@ el('sound').onclick=()=>{
   muted=!muted;
   if(!muted){unlock();sound('card'); if(bgmOn)bgmStart();}
   else{
-    stopVoices(); stopCharAudio(); try{bgmAudio.pause();}catch{}
+    stopCountdownVoice(); stopVoices(); stopCharAudio(); try{bgmAudio.pause();}catch{}
   }
   el('sound').textContent=muted?'소리 꺼짐':'소리 켜짐';
   el('sound').setAttribute('aria-pressed',String(!muted));
@@ -9302,6 +9642,8 @@ for(const [id,owner] of [['cpuEat',1],['youEat',0]]){
 el('scan').onclick=scan;
 el('hide').onclick=()=>{
   if(!game||game.busy||game.ended||!canHide(0))return;
+  resetPresentationSkip();
+  unlock();
   stopVoices();
   game.armed=!game.armed;
   if(game.armed){ armedNoticeAutoHidden=false; armedNoticeShowing=false; }
