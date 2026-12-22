@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.3.4</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.3.5</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v0.1.89/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -306,10 +306,13 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 #goCountLabel{color:#ffe19b;font-weight:800;margin:0 0 10px}
  .board-impact{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:8;pointer-events:none}
 .board-impact::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--hit-x) var(--hit-y),#fff7bb 0%,#ff9e39a8 18%,#d94a2230 47%,transparent 75%);animation:board-bomb-flash .3s ease-out both}
-.board-impact b{position:absolute;left:var(--hit-x);top:var(--hit-y);width:64%;height:24%;transform:rotate(var(--crack-angle));transform-origin:0 0;filter:drop-shadow(0 0 4px #ff6d27)}
-.board-impact b::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ffeed2,#f3915a 55%,#25150d);clip-path:polygon(0 0,15% 17%,25% 3%,37% 24%,53% 13%,64% 32%,80% 23%,100% 30%,80% 31%,64% 44%,52% 24%,37% 37%,24% 15%,15% 32%);transform-origin:left top;animation:board-bomb-crack .32s ease-out both}
+/* v0.3.5: 바닥판이 찌지직 갈라지는 크랙/균열 — 두겹 균열(외곽 불꽃 균열 + 흰 열선 코어)과 깜빡임 확산 */
+.board-impact b{position:absolute;left:var(--hit-x);top:var(--hit-y);width:var(--crack-w,64%);height:var(--crack-h,26%);transform:rotate(var(--crack-angle));transform-origin:0 50%;filter:drop-shadow(0 0 3px #ffb04a) drop-shadow(0 0 8px #ff5a1a99)}
+.board-impact b::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fffbe6 0%,#ffe08a 16%,#ff9a3f 46%,#8a3414 78%,#1b0a05 100%);clip-path:polygon(0 46%,7% 26%,12% 56%,18% 20%,24% 60%,30% 34%,37% 68%,44% 28%,50% 58%,57% 38%,64% 66%,71% 32%,78% 58%,86% 42%,93% 60%,100% 48%,100% 56%,93% 70%,85% 54%,77% 72%,70% 46%,63% 80%,56% 50%,49% 70%,43% 42%,36% 82%,29% 48%,23% 74%,17% 38%,11% 68%,6% 50%,0 60%);transform-origin:left center;animation:board-bomb-crack .34s ease-out both}
+.board-impact b::after{content:"";position:absolute;left:0;top:33%;width:100%;height:34%;background:linear-gradient(90deg,#fff 0%,#fff2c4 30%,#ffb24d 72%,transparent 100%);clip-path:polygon(0 48%,9% 38%,16% 62%,25% 30%,33% 66%,42% 40%,51% 68%,60% 36%,69% 64%,78% 42%,87% 64%,95% 46%,100% 52%,95% 60%,86% 52%,77% 70%,68% 48%,59% 72%,50% 46%,41% 74%,32% 46%,24% 70%,15% 44%,8% 66%,0 56%);transform-origin:left center;filter:drop-shadow(0 0 4px #fff2b0);animation:board-bomb-crack-core .34s ease-out both}
 .board-impact.final::before{animation-duration:.52s}
-.board-impact.final b::before{animation-duration:.53s}
+.board-impact.final b::before{animation-duration:.56s}
+.board-impact.final b::after{animation-duration:.5s}
 /* Round black cartoon bombs: one, two, then three, around the landing area. */
 .bomb-barrage{position:absolute;inset:0;z-index:15;pointer-events:none;overflow:hidden;border-radius:inherit}
 .barrage-bomb{position:absolute;left:var(--bx);top:var(--by);width:clamp(26px,8.7%,70px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
@@ -323,8 +326,9 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 @keyframes barrage-ring{0%{opacity:.9;transform:scale(.45)}100%{opacity:0;transform:scale(2.4)}}
 @media(prefers-reduced-motion:reduce){.barrage-shell,.barrage-flash,.barrage-ring{animation:none}.barrage-shell{opacity:1;transform:none}.barrage-flash{opacity:.45;transform:scale(1)}.barrage-ring{display:none}}
 @keyframes board-bomb-flash{0%{opacity:1}100%{opacity:0}}
-@keyframes board-bomb-crack{0%{opacity:1;transform:scaleX(.12)}35%,65%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
-@media(prefers-reduced-motion:reduce){.board-impact::before{display:none}.board-impact b::before{animation:none;opacity:.68}}
+@keyframes board-bomb-crack{0%{opacity:0;transform:scaleX(.06)}10%{opacity:1;transform:scaleX(.38)}17%{opacity:.32}24%{opacity:1;transform:scaleX(.64)}32%{opacity:.5}40%{opacity:1;transform:scaleX(.88)}50%{opacity:.7}60%,74%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes board-bomb-crack-core{0%,14%{opacity:0;transform:scaleX(.08)}26%{opacity:1;transform:scaleX(.5)}36%{opacity:.35}48%{opacity:1;transform:scaleX(.86)}60%{opacity:.55}70%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.board-impact::before{display:none}.board-impact b::before,.board-impact b::after{animation:none;opacity:.68}}
  .card.back{border-color:#d9ab64;background:radial-gradient(ellipse at 35% 18%,#953b62 0%,transparent 64%),repeating-linear-gradient(42deg,#f0c77824 0 1px,transparent 1px 6px),linear-gradient(145deg,#471c3c,#172044 74%);box-shadow:inset 0 0 0 2px #180e31,inset 0 0 0 3px #e5b56875,0 2px 5px #0008}
 .card.back i{position:relative;display:grid;place-items:center;width:63%;aspect-ratio:1;border:1px solid #e9b86e;border-radius:50%;background:radial-gradient(circle at 34% 22%,#643356,#231633 73%);color:#ffe3a4;font:bold italic clamp(15px,4vw,30px)/1 Georgia,serif;box-shadow:inset 0 0 0 2px #20152b,inset 0 0 0 3px #d29b6650,0 0 7px #f6ac6d66;text-shadow:0 1px 0 #693508,0 0 6px #ffce7c85}
 .card.back i::before,.card.back i::after{content:"";position:absolute;left:calc(50% - 2px);width:4px;height:4px;background:#ffe6a7;transform:rotate(45deg);box-shadow:0 0 5px #ffc480}
@@ -348,8 +352,8 @@ main{padding-inline:6px}.table{padding:7px;gap:5px;grid-template-columns:76px mi
 @keyframes hidden-mist{0%{opacity:0;transform:translate(-25%,12%)}38%,56%{opacity:.9}100%{opacity:0;transform:translate(24%,-8%)}}
 .overlay .shake-display .card{animation:hand-wiggle .32s ease-in-out 3 both;animation-delay:calc(var(--shake-index)*35ms)}
 @keyframes hand-wiggle{0%,100%{transform:none}25%{transform:translate(-4px,-4px) rotate(-10deg)}75%{transform:translate(4px,-4px) rotate(10deg)}}
-.board-impact.first b::before{transform-origin:left;animation-duration:.24s}
-.board-impact.second b::before{animation-duration:.36s}
+.board-impact.first b::before,.board-impact.first b::after{animation-duration:.26s}
+.board-impact.second b::before,.board-impact.second b::after{animation-duration:.4s}
 @media(prefers-reduced-motion:reduce){.hidden-fog i{animation:none;opacity:.28}.overlay .shake-display .card{animation:none}}
  .card.back i .hidden-back-letter{position:absolute;left:50%;top:50%;width:max-content;transform:translate(-50%,-50%);display:block;padding:0;font:bold 1em/1 Georgia,serif;background:linear-gradient(158deg,#fffce4 10%,#ffe962 34%,#fff1a0 47%,#f8aa13 52%,#ffdc4c 72%,#d67d04 92%);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 1px #663207) drop-shadow(0 0 3px #ffd54c91)}
 .card.back i{background:radial-gradient(circle,#302044 0 52%,transparent 55%),conic-gradient(#fbc969,#e777be,#78cdef,#f4bf58,#fbc969)}
@@ -3528,44 +3532,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 .hs-voice-toggle small{font-size:clamp(12.5px,2.3vw,16px);line-height:1.3;color:#c6d5ee}
 .hs-voice-toggle:has(input:checked){border-color:#7fc0ff;background:linear-gradient(120deg,#1b3f66,#17304f)}
 
-/* 4) 뒤집힌 패(뒷면): 무지개 히든패 화려한 프리즘 무늬 (앞면과 구분되는 짙은 광선 패턴 + 무지개 금테 엠블럼) */
-#gameViewport #gameStage .card.back{
-  border-color:#ffe58d!important;
-  background:
-    radial-gradient(circle at 50% 36%,#ffffffa8 0 4%,#ffffff33 18%,transparent 34%),
-    radial-gradient(130% 120% at 50% 52%,transparent 34%,#12052ec9 90%),
-    repeating-linear-gradient(118deg,#ffffff2e 0 1.2px,transparent 1.2px 7px),
-    repeating-conic-gradient(from 11deg at 50% 36%,#ff3f9c 0deg 12deg,#ff9227 12deg 24deg,#ffe545 24deg 36deg,#4ff089 36deg 48deg,#2cc4ff 48deg 60deg,#7a5cff 60deg 72deg,#e04eff 72deg 84deg,#ff3f9c 84deg 96deg)!important;
-  background-size:100% 100%,100% 100%,auto,auto!important;
-  background-position:center!important;
-  box-shadow:inset 0 0 0 2px #2a1052,inset 0 0 0 3px #ffe9a4cc,inset 0 0 12px #14052eb8,0 2px 6px #000a!important;
-}
-#gameViewport #gameStage .card.back i{
-  width:66%!important;border:1.5px solid #fff0a8!important;border-radius:50%!important;
-  background:radial-gradient(circle at 34% 24%,#5a2b7a 0%,#260f48 58%,#12052a 100%)!important;
-  box-shadow:inset 0 0 0 2px #241040,inset 0 0 0 3px #ffd76bcc,0 0 9px #ffd76ba8,0 0 18px #ff5fc577!important;
-}
-#gameViewport #gameStage .card.back i .hidden-back-letter{
-  background:linear-gradient(168deg,#fff8d0 8%,#ffd84d 30%,#ff77cf 52%,#74dcff 72%,#b98bff 92%)!important;
-  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
-  filter:drop-shadow(0 1px 0 #42135e) drop-shadow(0 0 3px #ffd44cb0) drop-shadow(0 0 7px #ff6ccf70)!important;
-}
-#gameViewport #gameStage .card.back i::before,#gameViewport #gameStage .card.back i::after{
-  background:#fff6d0!important;box-shadow:0 0 6px #ffd76b,0 0 10px #ff77d0!important;
-}
-#gameViewport #gameStage .card.back.sealed{
-  border-color:#e9d7ff!important;
-  background:
-    radial-gradient(circle at 50% 36%,#ffffffa8 0 4%,#ffffff33 18%,transparent 34%),
-    radial-gradient(130% 120% at 50% 52%,transparent 34%,#180b3ac9 90%),
-    repeating-linear-gradient(118deg,#ffffff2e 0 1.2px,transparent 1.2px 7px),
-    repeating-conic-gradient(from 11deg at 50% 36%,#d6b6ff 0deg 12deg,#8de3ff 12deg 24deg,#ffe98f 24deg 36deg,#ff9be0 36deg 48deg,#b6a4ff 48deg 60deg,#7fe6cf 60deg 72deg,#e7b3ff 72deg 84deg,#d6b6ff 84deg 96deg)!important;
-  box-shadow:inset 0 0 0 2px #2f1b5a,inset 0 0 0 3px #f3e2ffcc,inset 0 0 12px #180a3ab8,0 0 10px #d7acfb99!important;
-}
-#gameViewport #gameStage .card.back.sealed i{
-  background:radial-gradient(circle at 34% 24%,#4f3380 0%,#221245 58%,#12072a 100%)!important;
-  box-shadow:inset 0 0 0 2px #2a1a4e,inset 0 0 0 3px #e6ccffcc,0 0 9px #e6c8ffa8,0 0 16px #b78bff99!important;
-}
+/* 4) v0.3.5: 무지개 프리즘 뒷면 제거 → v0.3.2 기존 뒷면 배경(.card.back/.card.back.sealed 기본 규칙) 복원. 히든 금테 H 엠블럼 규칙은 그대로 유지 */
 
 /* 5) 폭탄 VFX 리얼·임팩트 업그레이드(공통): 화염 코어 플래시 · 불꽃 파편 스파크 · 다중 충격파 링 · 짙은 연기 · 잔광 · 묵직한 흔들림 */
 .barrage-bomb{transform:translate(-50%,-50%) scale(var(--bscale,1))!important}
@@ -3657,22 +3624,22 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
   #gameViewport #gameStage #youLine{display:none!important}
 
   /* 3-B) 바닥패·더미는 아래로: 공유 박스 안을 [위: 전용 팝업 존(1fr)] [아래: 바닥패+더미(auto)] 2단으로 분리 */
-  #gameViewport #gameStage .arena .shared{padding:2px!important;overflow:visible!important}
+  #gameViewport #gameStage .arena .shared{padding:0!important;overflow:visible!important}
   #gameViewport #gameStage .arena .shared .board-with-special{
-    grid-template-columns:calc(var(--pc) + 1px) minmax(0,1fr);
-    grid-template-rows:minmax(0,1fr) auto!important;
-    gap:0 2px!important;padding:2px 2px 2px!important;align-items:stretch!important;
+    grid-template-columns:var(--pc) minmax(0,1fr);
+    grid-template-rows:var(--v35-zone-h,minmax(0,1fr)) auto minmax(0,1fr)!important;
+    gap:0 4px!important;padding:1px 0 1px!important;align-items:stretch!important;
   }
   #gameViewport #gameStage .board-with-special #board{
     grid-area:2/2!important;position:relative;
-    min-height:0!important;height:auto!important;align-self:end!important;align-content:end!important;align-items:center!important;
+    min-height:0!important;height:auto!important;align-self:start!important;align-content:start!important;align-items:center!important;
     padding:0!important;margin:0!important;row-gap:3px;column-gap:1px;overflow:visible!important;
   }
   #gameViewport #gameStage .board-with-special #drawPile{
     position:static!important;transform:none!important;
-    grid-area:2/1!important;align-self:end!important;justify-content:flex-end!important;
+    grid-area:2/1!important;align-self:start!important;justify-content:flex-start!important;
     left:auto!important;top:auto!important;bottom:auto!important;
-    width:auto!important;min-width:0;padding:0 0 2px!important;gap:3px;
+    width:auto!important;min-width:0;padding:0!important;gap:3px;
   }
   #gameViewport #gameStage .board-with-special #board .ppeok-stack{margin-top:0!important}
 
@@ -3729,6 +3696,9 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
     left:var(--v33-zone-l,0px)!important;top:var(--v33-zone-t,0px)!important;
     width:var(--v33-zone-w,100%)!important;height:var(--v33-zone-h,100%)!important;right:auto!important;bottom:auto!important;border-radius:12px;
   }
+  /* v0.3.5: 폭탄 크랙 레이어 — 바닥패 경계 밖으로 뻗는 균열도 잘리지 않게 표시(폭탄 연출 아래, 카드 위) */
+  #gameViewport #gameStage .board-impact{overflow:visible!important;z-index:14!important;pointer-events:none}
+  #gameViewport #gameStage .board-impact b{filter:drop-shadow(0 0 3px #ffc267) drop-shadow(0 0 9px #ff6a2299) drop-shadow(0 0 16px #ff8a3c66)}
   #gameViewport #gameStage.shake-3{animation:v33-stage-shake-hard .62s linear!important}
   /* 히든 공개/스캔 결과 박스가 떠 있을 때는 fx-layer의 짧은 네온 문구도 숨겨 글씨 겹침 0 */
   #gameViewport #gameStage .table:has(#hiddenResults:not([hidden])) .fx-layer{visibility:hidden!important}
@@ -4056,12 +4026,59 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 #cupMoveDialog form{display:flex;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box}
 #cupMoveDialog form button{white-space:normal;word-break:keep-all}
 
+
+/* ============================================================
+   v0.3.5: 결과 팝업창 세로 높이 확대 + 글씨·박스 간격 여유(스크롤 0 유지)
+   ============================================================ */
+@media (max-width:849px) and (orientation:portrait){
+  #resultDialog{max-height:96dvh!important;padding:16px 15px 15px!important}
+  #resultFit{line-height:1.46!important}
+  #resultDialog .result-heading{gap:7px!important;margin:0 0 12px!important}
+  #resultDialog h2{margin:0 0 10px!important}
+  #resultDialog .result-values{gap:10px!important}
+  #resultDialog .result-values>div{min-height:101px!important;padding:11px 6px!important;gap:4px!important;border-radius:12px!important}
+  #resultDialog .result-values>div>span{line-height:1.26!important}
+  #resultDialog .result-values strong{font-size:clamp(21px,6.3vw,28px)!important;line-height:1.18!important}
+  #resultDialog #resultLevelPoints{font-size:clamp(21px,6.3vw,28px)!important}
+  #resultDialog #resultLevelLabel{bottom:7px!important;font-size:clamp(13px,3.55vw,15.5px)!important;line-height:1.12!important}
+  #resultDialog #resultDetail,#resultDialog #resultRoom{margin:9px 0!important;font-size:clamp(13px,3.45vw,14.8px)!important;line-height:1.48!important}
+  #resultDialog #resultAchievement{margin:8px 0!important;padding:8px 9px!important;font-size:clamp(12.5px,3.3vw,14.2px)!important;line-height:1.4!important}
+  #resultDialog #resultStreak{margin:10px 0!important;padding:10px 8px!important;min-height:56px!important;gap:8px!important}
+  #resultStreak .streak-text{gap:4px!important}
+  #resultStreak .streak-current{font-size:clamp(13px,3.7vw,15.8px)!important;line-height:1.32!important}
+  #resultStreak .streak-bonus{font-size:clamp(11.5px,3.3vw,14px)!important;line-height:1.32!important}
+  #resultDialog .settlement{margin-top:11px!important;padding-top:9px!important}
+  #resultDialog .settlement h3{margin:2px 0 7px!important;font-size:clamp(13.5px,3.65vw,15.8px)!important;line-height:1.32!important}
+  #resultDialog .settlement dl{gap:6px 9px!important;line-height:1.52!important;font-size:clamp(11.8px,3.25vw,13.6px)!important}
+  #resultDialog .settlement .result-total{margin-top:4px!important;padding-top:6px!important;line-height:1.4!important}
+  #resultDialog .settlement .settlement-sum{font-size:clamp(13px,3.5vw,14.8px)!important}
+  #resultDialog .settlement .balance-line{font-size:clamp(15px,4.35vw,17.6px)!important;padding-top:8px!important;line-height:1.32!important}
+  #resultDialog form{margin-top:14px!important;gap:12px!important}
+  #resultDialog form button{min-height:46px!important;font-size:clamp(14.5px,4.25vw,17px)!important;padding:8px 14px!important}
+}
+@media (max-width:849px) and (orientation:portrait) and (max-height:700px){
+  #resultDialog{padding:13px 12px 12px!important;max-height:96dvh!important}
+  #resultDialog h2{margin-bottom:7px!important}
+  #resultDialog .result-heading{margin-bottom:8px!important}
+  #resultDialog .result-values{gap:8px!important}
+  #resultDialog .result-values>div{min-height:92px!important;padding:8px 5px!important;gap:3px!important}
+  #resultDialog #resultLevelLabel{bottom:5px!important}
+  #resultDialog #resultDetail,#resultDialog #resultRoom{margin:6px 0!important;line-height:1.4!important}
+  #resultDialog #resultAchievement{margin:5px 0!important;padding:5px 7px!important}
+  #resultDialog #resultStreak{margin:7px 0!important;padding:7px 6px!important;min-height:48px!important}
+  #resultDialog .settlement{margin-top:7px!important;padding-top:6px!important}
+  #resultDialog .settlement h3{margin:2px 0 5px!important}
+  #resultDialog .settlement dl{gap:4px 8px!important;line-height:1.42!important}
+  #resultDialog form{margin-top:10px!important;gap:10px!important}
+  #resultDialog form button{min-height:40px!important}
+}
+
 </style></head><body><div id="gameViewport">
 
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v0.3.4 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v0.3.5 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -4123,7 +4140,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v0.3.4 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v0.3.5 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -4358,7 +4375,7 @@ function voiceItem(key,detail=false,guide){
 }
 /* v0.3.3: 히든·스캔 안내 멘트/음성만 따로 끄는 토글(profile.hiddenScanMuted, localStorage 저장) */
 const HIDDEN_SCAN_VOICE_KEYS=new Set(['hidden','opponent-hidden','reveal','scan','scan-ok','scan-no','special-card-name','special-capture-choice']);
-const HIDDEN_SCAN_CHAR_CATS=new Set(['hidden','reveal','scan','scanOk','scanMiss']);
+const HIDDEN_SCAN_CHAR_CATS=new Set(['hidden','reveal','scan','scanOk','scanMiss','scanCaught']);
 const hiddenScanVoiceMuted=()=>Boolean(profile&&profile.hiddenScanMuted);
 const voiceAllowed=item=>!(hiddenScanVoiceMuted()&&item&&item.guide);
 function speak(key,detail=false,force=false,guide=HIDDEN_SCAN_VOICE_KEYS.has(key)){
@@ -4958,7 +4975,7 @@ setGuidanceOwner(0);
 let overlaySeq=0;
 /* v0.3.1: 짧은 알림/이슈 팝업은 노출 시간을 현재 대비 2배로 */
 const DOUBLE_POPUP_KINDS=new Set(['ppeok','ttadak','jjok','sweep','bomb','hiddenFx','revealFx','scanFx','missFx','go','stop','doubleFx']);
-function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnabled=true){
+function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnabled=true,voiceOverride=null){
   const preserved=['coinGold','coinPig','missionFx'].includes(kind);
   duration=preserved?duration:Math.max(kind==='revealFx'?2400:kind==='hiddenFx'?700:300,speedMs(duration));
   const display=DOUBLE_POPUP_KINDS.has(kind)?duration*2:duration;
@@ -4980,12 +4997,15 @@ function playEffect(kind,label,duration=1600,voiceEnabled=true,owner=0,soundEnab
   setTimeout(()=>{ if(seq===overlaySeq)overlay.hidden=true; },display);
   let voice=voiceByEffect[kind];
   if(kind==='hiddenFx'&&String(label).includes('상대'))voice='opponent-hidden';
-  if(kind==='scanFx'&&/성공|적중|찾았|딱/.test(label))voice='scan-ok';
-  if(kind==='missFx')voice='scan-no';
+  /* v0.3.5: 스캔 결과 음성은 라벨 정규식이 아니라 결과(hit)를 직접 받아 정확히 매핑 */
+  if(kind==='scanFx'&&voiceOverride)voice=voiceOverride;
+  else if(kind==='scanFx'&&!/^스캔 사용$/.test(String(label).trim())&&/성공|적중|찾았|찾았다|딱|걸렸|발견|통했|정확/.test(label))voice='scan-ok';
+  if(kind==='missFx')voice=voiceOverride||'scan-no';
   if(kind==='qualify')voice=label.includes('흔들기')?'shake':null;
   if(/자뻑/.test(label))voice='self-ppeok';
   if(/뻑 회수/.test(label))voice='recover';
-  try{ charEffectReaction(kind,label,owner); }catch{}
+  /* v0.3.5: 스캔 시작 연출('스캔 사용')에서는 결과 멘트/캐릭터 반응을 미리 내지 않는다 */
+  if(!(kind==='scanFx'&&/^스캔 사용$/.test(String(label).trim()))){ try{ charEffectReaction(kind,label,owner); }catch{} }
   try{ fxImpact(kind,label,owner); }catch{}
   if(voice&&voiceEnabled)speak(voice,false,false,HIDDEN_SCAN_VOICE_KEYS.has(voice)||String(label).startsWith('히든 ')||['hiddenFx','revealFx','scanFx','missFx'].includes(kind));
   if(soundEnabled&&kind!=='revealFx'&&kind!=='scanFx')sound(kind);
@@ -5231,7 +5251,7 @@ async function decideOpeningOrder(){
   const other=remaining[Math.floor(Math.random()*remaining.length)];
   revealPick(other);
   const first=mine.month>other.month?0:1;
-  const firstLines=first===0?['내가 선공!','내가 먼저 간다!','나부터 시작~','내가 먼저야!']:[cpuName()+' 선공!',cpuName()+'가 먼저!',cpuName()+'부터 시작!',cpuName()+' 선공이야!'];
+  const firstLines=first===0?['내가 선공!','내가 먼저 간다!','나부터 시작~','내가 먼저야!','내가 먼저 출발~','선공은 내 거야!','내 패가 더 높았네!','내가 먼저 가 볼게~','출발 신호는 내가 받았다!','내가 오늘 먼저다!']:[cpuName()+' 선공!',cpuName()+'가 먼저!',cpuName()+'부터 시작!',cpuName()+' 선공이야!',cpuName()+'가 먼저 가네~',cpuName()+' 선공! 운이 좋네',cpuName()+'부터 출발!',cpuName()+'가 먼저래요',cpuName()+' 선공이네~',cpuName()+'가 먼저 시작!'];
   status.textContent='나 '+(mine.month+1)+'월 · '+cpuName()+' '+(other.month+1)+'월 · '+pickPhrase('opening-first:'+first+':'+cpuName(),firstLines);
   await pause(1350);
   panel.hidden=true;
@@ -5724,18 +5744,32 @@ function turnCombo(card,drawn,matches){
 }
 const moveNames={jjok:'쪽',ppeok:'뻑',ttadak:'따닥',bomb:'폭탄',sweep:'판쓸'};
 const AWARD_PHRASES={
-  jjok:['쪽! 같은 달 두 장 완성~','쪽! 이거 완전 내 거잖아~','쪽! 오늘 패가 따라주네~','쪽! 짜릿한 한 방!','쪽~! 기분 좋은 짝꿍 패!'],
-  ttadak:['따닥! 두 장 다 내 거~','따닥! 이 맛에 맞고 하지~','따닥따닥! 손이 바빠지네~','따닥! 한 번에 두 장 냠냠!','따닥! 연속으로 두 장~'],
-  sweep:['싹쓸이! 바닥이 다 비었어요~','싹쓸이! 한 장도 안 남겼다~','싹쓸이! 오늘 판 내 거네~','싹쓸이! 깔끔하게 정리 완료~','싹쓸이! 바닥이 반짝반짝~'],
-  '자뻑':['자뻑! 내가 놓은 뻑 내가 회수~','자뻑! 피 두 장 냠냠~','자뻑! 뻑도 내 손이면 복이야~','자뻑! 바닥 정리 완료~','자뻑! 이게 바로 복수 성공~'],
-  '뻑 회수':['뻑 회수! 피 한 장 챙겨요~','뻑 회수! 바닥 정리 완료!','뻑 회수! 역시 끝까지 봐야 해~','뻑 회수! 공짜 피는 맛있어~','뻑 회수! 기다린 보람 있네~'],
-  '히든 자뻑':['히든 자뻑! 안개 속 자뻑 성공~','히든 자뻑! 피 세 장 냠냠~','히든 자뻑! 몰래 놓고 몰래 회수!','히든 자뻑! 이게 히든의 맛이지~','히든 자뻑! 안개 걷히니 꿀이네~'],
-  '히든 뻑 회수':['히든 뻑 회수! 피 두 장 챙겨요~','히든 뻑 회수! 안개 걷히니 피가 왔네~','히든 뻑 회수! 엿 먹었지? 히힛~','히든 뻑 회수! 이거 완전 이득~','히든 뻑 회수! 몰래 놓은 뻑까지 회수!']
+  jjok:['쪽! 같은 달 두 장 완성~','쪽! 이거 완전 내 거잖아~','쪽! 오늘 패가 따라주네~','쪽! 짜릿한 한 방!','쪽~! 기분 좋은 짝꿍 패!','쪽! 같은 달 만나면 운명이지~','쪽~! 바닥에서 두 장이 손에 쏙!','쪽! 오늘 짝꿍 운 좋은데?','쪽~ 깔끔하게 한 쌍 완성!','쪽! 이 맛에 패를 봐야지~','쪽! 둘이 손잡고 내게로 왔네~','쪽~! 통쾌한 한 방!'],
+  ttadak:['따닥! 두 장 다 내 거~','따닥! 이 맛에 맞고 하지~','따닥따닥! 손이 바빠지네~','따닥! 한 번에 두 장 냠냠!','따닥! 연속으로 두 장~','따닥! 두 장이 나란히 들어왔네~','따닥~ 두 번의 기쁨!','따닥따닥! 손이 즐겁다~','따닥! 이건 못 참지~','따닥~ 오늘 흐름 좋은데?','따닥! 한 번에 둘 다~','따닥따닥~ 기분 좋은 연타!'],
+  sweep:['싹쓸이! 바닥이 다 비었어요~','싹쓸이! 한 장도 안 남겼다~','싹쓸이! 오늘 판 내 거네~','싹쓸이! 깔끔하게 정리 완료~','싹쓸이! 바닥이 반짝반짝~','싹쓸이! 바닥이 반짝반짝 비었네~','싹쓸이! 오늘 판 완전 내 거~','싹쓸이~ 한 장도 못 도망갔다!','싹쓸이! 깔끔한 피니시~','싹쓸이! 바닥 정리까지 완벽~','싹쓸이~ 통쾌하다!','싹쓸이! 다 내 차지야~'],
+  '자뻑':['자뻑! 내가 놓은 뻑 내가 회수~','자뻑! 피 두 장 냠냠~','자뻑! 뻑도 내 손이면 복이야~','자뻑! 바닥 정리 완료~','자뻑! 이게 바로 복수 성공~','자뻑! 내 뻑은 내가 챙긴다~','자뻑! 놓고 나서 주워 오니 더 꿀이야~','자뻑! 피 두 장 착착!','자뻑! 이거 완전 보너스네~','자뻑! 뻑도 돌고 돌아 내게 왔다~','자뻑! 왔다 갔다 정리 완료~','자뻑! 손이 미끄러진 게 이득이네~'],
+  '뻑 회수':['뻑 회수! 피 한 장 챙겨요~','뻑 회수! 바닥 정리 완료!','뻑 회수! 역시 끝까지 봐야 해~','뻑 회수! 공짜 피는 맛있어~','뻑 회수! 기다린 보람 있네~','뻑 회수! 기다린 자의 승리~','뻑 회수! 피 한 장 착착~','뻑 회수! 볼장 다 봤다~','뻑 회수! 공짜 피가 제일 맛있어~','뻑 회수! 바닥 정리도 깔끔하게~','뻑 회수! 이 맛에 버티는 거지~','뻑 회수! 잃은 한 장 되찾았다~'],
+  '히든 자뻑':['히든 자뻑! 안개 속 자뻑 성공~','히든 자뻑! 피 세 장 냠냠~','히든 자뻑! 몰래 놓고 몰래 회수!','히든 자뻑! 이게 히든의 맛이지~','히든 자뻑! 안개 걷히니 꿀이네~','히든 자뻑! 안개 속에서도 내 뻑은 내 거~','히든 자뻑! 몰래 놓고 몰래 챙겼다~','히든 자뻑! 피 세 장 꿀꺽~','히든 자뻑! 이게 히든의 진짜 맛~','히든 자뻑! 아무도 모르게 회수 완료~','히든 자뻑! 뻑까지 히든이면 이득이지~','히든 자뻑! 안개 걷히자 웃음이 터진다~'],
+  '히든 뻑 회수':['히든 뻑 회수! 피 두 장 챙겨요~','히든 뻑 회수! 안개 걷히니 피가 왔네~','히든 뻑 회수! 엿 먹었지? 히힛~','히든 뻑 회수! 이거 완전 이득~','히든 뻑 회수! 몰래 놓은 뻑까지 회수!','히든 뻑 회수! 피 두 장 착착~','히든 뻑 회수! 안개 걷히니 웃음이~','히든 뻑 회수! 이거 완전 남는 장사~','히든 뻑 회수! 안개 속 피가 내 피~','히든 뻑 회수! 히든 보너스 제대로~','히든 뻑 회수! 놓친 한 장 되찾았다~','히든 뻑 회수! 안개도 내 편이네~']
+};
+/* v0.3.5: 공용 안내/효과 멘트 풀 대폭 확장(모두 pickPhrase 셔플 가방으로 연속 중복 회피) */
+const V035_POOLS={
+  bomb:['폭탄!!','콰콰콰쾅!','폭탄 성공!','쾅쾅쾅!','콰콰콰콰쾅!!','폭탄 터졌다!','펑! 펑! 펑!','폭탄 한 방!!','꽝꽝꽝!','대형 폭발!!','폭탄 퍼레이드!','바닥이 흔들린다!','펑펑펑!','올 킬 폭탄!!'],
+  ppeok:['뻑! 세 장이 바닥에 남았어요~','뻑~ 아깝지만 다음 기회에!','뻑! 바닥이 잠깐 조용해졌네요~','뻑! 이 세 장은 일단 묻어 둘게요~','뻑! 다음 장에서 만회하면 돼~','뻑~! 세 장이 나란히 앉았네요','뻑! 바닥에 패가 쌓였어요','뻑~ 한숨은 잠깐, 다음 장 가요!','뻑! 아끼지 말고 수습해요~','뻑! 바닥이 조금 붐비네요~','뻑! 괜찮아요, 다음이 있죠','뻑~ 한 장 더 기다려 볼게요','뻑! 이건 일단 보관이에요~','뻑! 회수하면 이득이에요~'],
+  scanOk:['스캔 성공!','스캔 적중~ 딱 찾았어!','스캔 성공! 히든은 못 숨겨~','딱 걸렸어! 스캔 적중~','스캔 성공! 안개가 걷혔다!','적중! 숨은 패 발견!','스캔 적중! 눈썰미 좋은데?','찾았다! 히든은 못 숨기지~','스캔 성공! 피 한 장 가져왔어요~','딱 찾았다! 안개 속 패 공개!','스캔 적중~ 이번엔 통했다!','적중! 히든 찾기 성공~','스캔 성공! 정확히 찔렀다~','적중! 히든은 내 눈을 못 속여~'],
+  scanNo:['스캔 실패…','스캔 빗나감 ㅠ','스캔 실패! 안개에 속았어~','아이, 그것도 못 찾아? ㅋㅋ','스캔 헛방! 안개만 걷혔다~','빗나갔다~ 다음엔 꼭 찾아야지','아쉽다, 스캔 실패~','안개가 한 수 위였네~','스캔 실패! 괜찮아, 다음 기회에','허탕! 히든은 잘 숨어 있네~','스캔 빗나감… 눈이 잠깐 흔들렸나','엉뚱한 곳을 찔렀어~','스캔 실패! 한 번만 더 보자~','아이~ 그것도 못 찾아? 다음엔 맞혀 봐~'],
+  hiddenOpp:['상대가 히든을 사용했습니다.','상대가 안개 속에 패를 숨겼어요!','상대 히든 발동! 어디 숨겼을까요?','상대가 살짝 히든을 섞었네요~','안개가 짙게 깔렸어요! 상대 히든!','상대의 히든! 어디에 숨었을까요?','상대가 패를 감췄습니다!','히든 안개 주의보! 상대가 숨겼어요~','상대 히든 작전 개시! 잘 찾아봐요~','안개 너머 어딘가에 상대 패가?!','상대가 눈치 없게 슬쩍 숨겼네요~','상대 히든 발동! 스캔으로 찾아봐요~','상대가 몰래 히든을 썼습니다!','상대 히든! 안개 속에서 찾아보세요~'],
+  reveal:['히든패 공개!','히든 공개~ 짜잔!','히든패 공개 중…','안개 걷히고 히든 공개!','안개가 걷힌다! 히든 공개~','짜잔~ 히든패 공개합니다!','히든의 베일을 벗긴다!','공개! 어떤 패가 숨어 있었을까?','히든 공개~ 두구두구!','안개 프로젝터 오프~ 공개!','히든패 공개~ 결과는?!','숨겨 둔 패가 드러난다!','앵콜~ 히든 공개!','치열했던 히든의 진실 공개!'],
+  cpuScanOk:['스캔 적중!','스캔 성공!','스캔으로 딱 찾았어!','스캔 적중! 내 히든을 찾아냈어!','앗, 스캔에 걸렸다!','히든이 들켰다! 스캔 적중!','스캔 성공! 눈치 빠르네?','스캔 적중~ 숨기기 실패!','상대 스캔 성공! 안개가 뚫렸다!','적중! 히든 패가 공개됐어요','스캔 한 방에 딱 걸렸네~','이번엔 스캔이 정확했다!','된통 걸렸다! 스캔 적중~','스캔 적중! 내 히든이 들통났다~'],
+  cpuScanNo:['스캔 빗나감 ㅋ','스캔 실패!','스캔 헛방!','아이, 그것도 못 찾아? ㅋㅋ','스캔 불발~ 안개만 휘저었네','빗나갔네? 다음엔 맞혀 보시지~','상대 스캔 실패! 안개가 이겼다~','스캔 헛탕! 허공만 찔렀어요','어라? 그쪽엔 없는데~','스캔 실패~ 히든은 안전해요!','상대가 눈치를 못 챘네요 ㅋㅋ','엉뚱한 자리를 찌른 스캔~','스캔 빗나감~ 피 한 장 잘 받았어요!','아이, 그것도 못 찾아? 안개가 웃는다~'],
+  piGain:['상대 {n} {c}장을 가져왔어요.','냠냠! 상대 {n} {c}장 획득~','피 {c}장 꿀꺽! 잘 먹을게요~','히히, 상대 {n} {c}장 내 거~','오늘 피가 술술 넘어오네~ {c}장 획득!','상대 {n} {c}장, 내 주머니로 쏙~','피 {c}장 냠냠~ 기분 좋다!','상대 {n} {c}장 뺏어왔어요~','이 맛에 맞고 하지~ {c}장 획득!','주머니가 두둑해졌어요~ {c}장!','상대 피 {c}장 내 차지~','꿀꺽꿀꺽 좋아~ {c}장 획득!','오늘은 피가 따라오네~ {c}장!','한 장 한 장 쌓이는 재미~ {c}장!'],
+  piLose:['{cpu} 내 {n} {c}장을 가져갔어요.','앗! {cpu} 내 {n} {c}장을 챙겨갔어요 ㅠ','{cpu} 내 피 {c}장을 가져갔어요! 다음에 갚아 주자~','으엥~ 내 {n} {c}장이 넘어갔어요!','{cpu} 또 내 {n} {c}장을 훔쳐 갔네요!','아앗, 내 피 {c}장이 사라졌다 ㅠ','{cpu}에게 {n} {c}장 뺏겼어요~','으앙~ 내 주머니가 가벼워졌어요 {c}장','{cpu}, 내 피 {c}장 챙겨 가다니~','잠깐 한눈팔았더니 {c}장이나…','{cpu}이 내 {n} {c}장을 데려갔어요','내 피가 {c}장이나~ 다음에 꼭 갚자!','{cpu} 기세 좋네~ 내 피 {c}장 뺏김','허전한 주머니… {c}장이 아쉽다'],
+  piEmpty:['모야~ 피가 없넹!? ㅠㅠ','피 내놔앙~ 앗, 빈손이넹!','에잉~ 피 한 장만 달랬는데 한 장도 없네!','어라? 상대 주머니가 비었네~ 히히','피가 없는 게 아니라구? 다음에 보자~','앗, 가져올 피가 없어요! 꽝이네 ㅠ','어라? 상대 쪽에 피가 한 장도 없네~','꽝! 피가 없어서 가져올 게 없어요 ㅠ','빈 주머니 발견~ 다음에 또 찾아와요!','상대 주머니가 텅 비었어요~ 어쩔 수 없죠','피가 없네~ 그동안 다 먹었나 봐!','오늘은 상대가 가난하네~ 다음 기회에!','가져올 피가 없다니~ 조금 아쉽네요','텅텅 비었네요! 나중에 다시 가져올게요']
 };
 function awardEffectLabel(kind,moved,owner){
   if(kind==='bomb'){
     const mult=owner===0?shakeMultiplier():2;
-    return pickPhrase('lbl:bomb',['폭탄!!','콰콰콰쾅!','폭탄 성공!','쾅쾅쾅!'])+' + 자동 흔들기 ×'+mult+(moved?' · 피 1장 이동':'');
+    return pickPhrase('lbl:bomb',V035_POOLS.bomb)+' + 자동 흔들기 ×'+mult+(moved?' · 피 1장 이동':'');
   }
   const pool=AWARD_PHRASES[kind];
   let text=pool?pickPhrase('lbl:'+kind,pool):(moveNames[kind]??kind);
@@ -5758,40 +5792,17 @@ function stealPi(owner,count){
   while(moved<count&&transferPi(1-owner,owner))moved++;
   return moved;
 }
-const emptyRivalPiLines=[
-  '모야~ 피가 없넹!? ㅠㅠ',
-  '피 내놔앙~ 앗, 빈손이넹!',
-  '에잉~ 피 한 장만 달랬는데 한 장도 없네!',
-  '어라? 상대 주머니가 비었네~ 히히',
-  '피가 없는 게 아니라구? 다음에 보자~',
-  '앗, 가져올 피가 없어요! 꽝이네 ㅠ'
-];
-let lastEmptyRivalPi=-1;
+const emptyRivalPiLines=V035_POOLS.piEmpty;
 function piNotice(owner,count){
   if(count){
     const value=count===1?piValue(game.captured[owner].at(-1)):1;
     const name=value===2?'쌍피':value===3?'쓰리피':'피';
-    if(owner===0){
-      return pickPhrase('pi-gain',[
-        '상대 '+name+' '+count+'장을 가져왔어요.',
-        '냠냠! 상대 '+name+' '+count+'장 획득~',
-        '피 '+count+'장 꿀꺽! 잘 먹을게요~',
-        '히히, 상대 '+name+' '+count+'장 내 거~',
-        '오늘 피가 술술 넘어오네~ '+count+'장 획득!'
-      ]);
-    }
-    return pickPhrase('pi-lose',[
-      cpuGa()+' 내 '+name+' '+count+'장을 가져갔어요.',
-      '앗! '+cpuGa()+' 내 '+name+' '+count+'장을 챙겨갔어요 ㅠ',
-      cpuGa()+' 내 피 '+count+'장을 가져갔어요! 다음에 갚아 주자~',
-      '으엥~ 내 '+name+' '+count+'장이 넘어갔어요!',
-      cpuGa()+' 또 내 '+name+' '+count+'장을 훔쳐 갔네요!'
-    ]);
+    const fill=line=>line.replace('{n}',name).replace('{c}',String(count)).replace('{cpu}',cpuGa());
+    if(owner===0)return pickPhrase('pi-gain',V035_POOLS.piGain.map(fill));
+    return pickPhrase('pi-lose',V035_POOLS.piLose.map(fill));
   }
   if(owner===1)return '앗, 내 피가 없어서 넘긴 패가 없어요.';
-  const options=emptyRivalPiLines.map((_,index)=>index).filter(index=>index!==lastEmptyRivalPi);
-  lastEmptyRivalPi=options[Math.floor(Math.random()*options.length)];
-  return emptyRivalPiLines[lastEmptyRivalPi];
+  return pickPhrase('pi-empty',emptyRivalPiLines);
 }
 let specialPick=null;
 // v0.1.124: A press started while a highlighted card is selectable gets a short grace period for the corresponding click.
@@ -6109,7 +6120,7 @@ async function resolvePpeok(owner,turnIndex){
   const rounds=game.openingPpeok[owner];
   const consecutive=turnIndex===rounds.length&&turnIndex<openingPpeokAwards.length;
   if(!consecutive){
-    await playEffect('ppeok',pickPhrase('lbl:ppeok',['뻑! 세 장이 바닥에 남았어요~','뻑~ 아깝지만 다음 기회에!','뻑! 바닥이 잠깐 조용해졌네요~','뻑! 이 세 장은 일단 묻어 둘게요~','뻑! 다음 장에서 만회하면 돼~']),1250,true,owner);
+    await playEffect('ppeok',pickPhrase('lbl:ppeok',V035_POOLS.ppeok),1250,true,owner);
     return;
   }
   const available=owner===0?profile.cpuBalance:profile.balance;
@@ -6172,12 +6183,28 @@ function showBombImpact(board,base,beat){
   blast.setAttribute('aria-hidden','true');
   blast.style.setProperty('--hit-x',(hit.left-field.left+hit.width*.5)/field.width*100+'%');
   blast.style.setProperty('--hit-y',(hit.top-field.top+hit.height*.55)/field.height*100+'%');
-  for(const angle of (final?[-177,-146,-116,-80,-46,-15,26,66,108,149]:beat===1?[-165,-105,-46,20,89,143]:[-155,-58,38])){
+  /* v0.3.5: 크랙/균열 복원 강화 — 단계별 개수(3→6→10)와 길이·굵기를 다르게, 두겹 균열(::before 외곽 + ::after 열선 코어) */
+  const angles=final?[-177,-146,-116,-80,-46,-15,26,66,108,149]:beat===1?[-165,-105,-46,20,89,143]:[-155,-58,38];
+  const widths=final?[100,72,92,62,86,68,96,60,88,64]:beat===1?[82,66,90,60,78,70]:[76,64,72];
+  const heights=final?[32,28,34,26,30,26,34,24,32,26]:beat===1?[30,26,32,24,28,26]:[28,24,26];
+  angles.forEach((angle,index)=>{
     const crack=document.createElement('b');
     crack.style.setProperty('--crack-angle',angle+'deg');
+    crack.style.setProperty('--crack-w',widths[index%widths.length]+'%');
+    crack.style.setProperty('--crack-h',heights[index%heights.length]+'%');
     blast.append(crack);
+  });
+  /* v0.3.5: blast를 바닥패 사각형에 맞춰 board-with-special(host) 기준으로 배치 — 보드 밖으로 뻗는 균열도 잘리지 않음 */
+  const host=board.closest('.board-with-special')||board.parentElement;
+  const hostR=host.getBoundingClientRect();
+  if(hostR.width&&field.width){
+    blast.style.left=(field.left-hostR.left)+'px';
+    blast.style.top=(field.top-hostR.top)+'px';
+    blast.style.width=field.width+'px';
+    blast.style.height=field.height+'px';
+    blast.style.right='auto';blast.style.bottom='auto';
   }
-  board.append(blast);
+  host.append(blast);
   if(beat>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     const distance=final?11:6;
     const surface=final?board.closest('.table'):board;
@@ -6227,20 +6254,13 @@ function showBombBarrage(board,beat){
     layer.append(bomb);
   }
   const host=board.closest('.board-with-special')||board.parentElement;
-  /* v0.3.3: 폭탄 위치(%) 가 바닥패 영역 기준이 되도록 레이어 박스를 보드 사각형에 맞춘다(팝업 존으로 튀지 않게) */
-  if(board.offsetParent===host&&board.offsetWidth){
-    layer.style.left=board.offsetLeft+'px';
-    layer.style.top=board.offsetTop+'px';
-    layer.style.width=board.offsetWidth+'px';
-    layer.style.height=board.offsetHeight+'px';
-  }else{
-    const hostR=host.getBoundingClientRect(), boardR=board.getBoundingClientRect();
-    if(hostR.width&&boardR.width){
-      layer.style.left=(boardR.left-hostR.left)+'px';
-      layer.style.top=(boardR.top-hostR.top)+'px';
-      layer.style.width=boardR.width+'px';
-      layer.style.height=boardR.height+'px';
-    }
+  /* v0.3.5: 폭탄 위치(%) 가 바닥패 영역 기준이 되도록 레이어 박스를 보드 사각형에 정확히 맞춘다(팝업 존으로 튀지 않게) */
+  const hostR=host.getBoundingClientRect(), boardR=board.getBoundingClientRect();
+  if(hostR.width&&boardR.width){
+    layer.style.left=(boardR.left-hostR.left)+'px';
+    layer.style.top=(boardR.top-hostR.top)+'px';
+    layer.style.width=boardR.width+'px';
+    layer.style.height=boardR.height+'px';
   }
   host.append(layer);
   bombBoardShake(board,beat);
@@ -6884,14 +6904,14 @@ async function scanCard(card,node){
     sound('scanPop');
     await pause(650);
   }
-  const label=result.hit?pickPhrase('lbl:scanOk',['스캔 성공!','스캔 적중~ 딱 찾았어!','스캔 성공! 히든은 못 숨겨~']):pickPhrase('lbl:scanNo',['스캔 실패…','스캔 빗나감 ㅠ','스캔 실패! 안개에 속았어~']);
+  const label=result.hit?pickPhrase('lbl:scanOk',V035_POOLS.scanOk):pickPhrase('lbl:scanNo',V035_POOLS.scanNo);
   phase(label,0);
   message(scanResultText(result),0);
   render();
   /* v0.2.5: 실패는 밝은 팡파레 없이 어둡게 꺾여 떨어지는 좌절 사운드만 */
   if(!result.hit)scanFailFx();
   if(result.hit)sound('scanFx');
-  await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1500,true,0,result.hit),showScanResult(result)]);
+  await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1500,true,0,result.hit,result.hit?'scan-ok':'scan-no'),showScanResult(result)]);
   phase(label+' · '+matchLine(result.hit?'scanOk':'scanMiss'),0);
   if(result.transferred){
     speak(result.hit?'win-pi':'lose-pi',false,false,true);
@@ -6915,7 +6935,7 @@ async function hideMove(card,owner,submittedTarget){
   showHiddenFog();
   batooSfx('hidden_drop');
   if(owner===0){ charSay(0,'hidden',{force:true}); sound('hiddenFx'); }
-  const notice=owner===1?playEffect('hiddenFx',pickPhrase('lbl:hiddenFx-opp',['상대가 히든을 사용했습니다.','상대가 안개 속에 패를 숨겼어요!','상대 히든 발동! 어디 숨겼을까요?','상대가 살짝 히든을 섞었네요~']),3000,true,1):null;
+  const notice=owner===1?playEffect('hiddenFx',pickPhrase('lbl:hiddenFx-opp',V035_POOLS.hiddenOpp),3000,true,1):null;
   const {card:drawn,bonus}=popDraw();
   const matching=game.board.filter(item=>item.month===card.month);
   const lastTurn=isLastTurn(owner);
@@ -7051,7 +7071,7 @@ async function reveal(){
   phase(who+' 히든 · 공개 중',pending.owner);
   message(ghosts.length?'점선으로 표시한 '+ghosts.length+'장은 히든으로 이미 먹힌 바닥패예요.':'히든으로 먹은 패와 바닥에 남은 패를 확인합니다.',pending.owner);
   for(const card of ghosts)el('board').querySelector('[data-card="'+card.id+'"]')?.classList.add('hidden-ghost');
-  const effect=playEffect('revealFx',who+' '+pickPhrase('lbl:reveal',['히든패 공개!','히든 공개~ 짜잔!','히든패 공개 중…','안개 걷히고 히든 공개!']),3600,true,pending.owner);
+  const effect=playEffect('revealFx',who+' '+pickPhrase('lbl:reveal',V035_POOLS.reveal),3600,true,pending.owner);
   if(pending.combo)el('overlay').classList.add('combo');
   await pause(980);
   sound(pending.combo??'revealFx');
@@ -7324,11 +7344,11 @@ function qualifiesForGo(owner,score=roundScore(owner)){
   return score>=7&&(game.goRecovery[owner]?score>=prior:score>prior);
 }
 const matchLines={
-  cpuGo:['조금 더 욕심내 볼까?','이 판, 아직 맛만 봤어!','한 입 더 먹고 갈게!','스톱 버튼은 잠깐 쉬는 중!','판이 뜨거울 때 한 번 더!','여우는 빈손으로 안 가!','한 수 더, 딱 한 입만!','여기서 멈추긴 아깝잖아?','기세 좋을 때 밀어붙이지!','점수도 더 나올 것 같은데?','한 판 더 즐기다 가자~','끝까지 가면 재미없잖아?','아직 패가 남아 있다고!','승부는 아직 안 끝났어!'],
-  pig:['꿀꿀! 코인 배달 왔어요!','돼지가 복을 물고 왔네!','오늘은 돼지가 한턱 쏜다!','꿀꿀, 지갑이 통통해졌네!','돼지패 대박! 오늘 운 좋아!','꿀꿀~ 돼지가 금화를 물었어!','오늘은 돼지가 효자네~'],
-  gold:['반짝! 금고 문 열렸다!','동전 소리 들려? 바로 그거야!','오늘 판엔 금맥이 있었네!','황금비가 쏟아진다!','금빛 카드 발견! 대박 나!','반짝반짝~ 오늘 금손이야!','황금패 하나로 판이 바뀌었네!'],
-  scanOk:['숨바꼭질 끝! 찾았다!','딱 걸렸네, 히든패!','여기 숨어 있었구나!','눈썰미 한 번 인정!','안개 속에서 딱 찾아냈다!','히든은 내 눈을 못 속여~','적중! 보란 듯이 찾았어!'],
-  scanMiss:['앗, 헷갈렸네!','안개가 한 수 위였어!','이번엔 연기만 잡았네!','감은 좋았는데 패가 달랐네!','빗나갔다~ 다음엔 꼭 찾자!','어라? 여긴 아니었나?','안개가 너무 짙었어 ㅠ']
+  cpuGo:['조금 더 욕심내 볼까?','이 판, 아직 맛만 봤어!','한 입 더 먹고 갈게!','스톱 버튼은 잠깐 쉬는 중!','판이 뜨거울 때 한 번 더!','여우는 빈손으로 안 가!','한 수 더, 딱 한 입만!','여기서 멈추긴 아깝잖아?','기세 좋을 때 밀어붙이지!','점수도 더 나올 것 같은데?','한 판 더 즐기다 가자~','끝까지 가면 재미없잖아?','아직 패가 남아 있다고!','승부는 아직 안 끝났어!','이 정도면 한 번 더 가야지!','흐름이 내 편인데 멈추면 아쉽지!','한 입 더 먹고 정리할게!','지금 스톱은 너무 일러!','한 번 더 가서 확실하게!','기세 좋으니까 한 번 더!','끝까지 가야 재미있지!','한 판 더 두고 결정하지!'],
+  pig:['꿀꿀! 코인 배달 왔어요!','돼지가 복을 물고 왔네!','오늘은 돼지가 한턱 쏜다!','꿀꿀, 지갑이 통통해졌네!','돼지패 대박! 오늘 운 좋아!','꿀꿀~ 돼지가 금화를 물었어!','오늘은 돼지가 효자네~','꿀꿀~ 오늘 용돈 들어왔다!','돼지패! 코인 소리 좋은데?','이거 완전 복덩이네!','꿀꿀, 지갑이 통통해졌어!','돼지패 획득~ 오늘 운 좋다!','꿀꿀꿀~ 돼지가 효도 왔네!','코인이 짤랑짤랑~','돼지 복이 굴러들어왔다!','오늘은 돼지 날인가 봐!'],
+  gold:['반짝! 금고 문 열렸다!','동전 소리 들려? 바로 그거야!','오늘 판엔 금맥이 있었네!','황금비가 쏟아진다!','금빛 카드 발견! 대박 나!','반짝반짝~ 오늘 금손이야!','황금패 하나로 판이 바뀌었네!','황금패~ 오늘 금손이야!','반짝반짝! 코인 냄새가 나는군!','금빛이네~ 기분 좋다!','황금패 획득~ 오늘 주인공은 나야!','코인 창고 문 열렸다!','반짝~ 이게 바로 행운이지!','황금패! 오늘 운 다 썼나?','금빛 폭발~ 신난다!','황금패로 지갑이 불났어!'],
+  scanOk:['숨바꼭질 끝! 찾았다!','딱 걸렸네, 히든패!','여기 숨어 있었구나!','눈썰미 한 번 인정!','안개 속에서 딱 찾아냈다!','히든은 내 눈을 못 속여~','적중! 보란 듯이 찾았어!','딱 찾았다! 안개 속 패가 보였어!','적중~ 숨바꼭질 끝!','찾았어! 피 한 장은 내 거~','딱 걸렸네! 히든은 못 숨겨!','스캔 적중! 눈썰미 좋은데?','찾았다! 여기 숨어 있었네~','찾았다~ 이 맛에 스캔 쓰지!','딱 맞혔어! 오늘 눈이 좋아!','적중! 안개가 다 걷혔다!'],
+  scanMiss:['앗, 헷갈렸네!','안개가 한 수 위였어!','이번엔 연기만 잡았네!','감은 좋았는데 패가 달랐네!','빗나갔다~ 다음엔 꼭 찾자!','어라? 여긴 아니었나?','안개가 너무 짙었어 ㅠ','한 번 더 기회를 주세요! 반드시 찾는다~','아, 안개가 너무 짙었어!','엉뚱한 델 찔렀네 ㅋㅋ','아쉬워~ 눈이 흔들렸나 봐!','허탕! 안개가 한 수 위였어!','다음엔 꼭 찾아야지!','빗나갔네~ 다음 기회에!','눈을 감고 찍었나 봐~','한 번 더 기회를 주세요~']
 };
 const matchLineBags=new Map();
 function matchLine(kind){
@@ -7387,12 +7407,12 @@ async function maybeComputerScan(){
   const guess=aiScanGuess(visibleBoard(1),game.cpu);
   pending.scanned=true;
   const result=resolveScan(pending,guess,1);
-  const label=currentAI().name+' '+(result.hit?pickPhrase('lbl:cpuScanOk',['스캔 적중!','스캔 성공!','스캔으로 딱 찾았어!']):pickPhrase('lbl:cpuScanNo',['스캔 빗나감 ㅋ','스캔 실패!','스캔 헛방!']));
+  const label=currentAI().name+' '+(result.hit?pickPhrase('lbl:cpuScanOk',V035_POOLS.cpuScanOk):pickPhrase('lbl:cpuScanNo',V035_POOLS.cpuScanNo));
   render();
   phase(label,1);
   message(scanResultText(result),1);
   sound('scanSweep');
-  await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1000,true,1),showScanResult(result)]);
+  await Promise.all([playEffect(result.hit?'scanFx':'missFx',label,1000,true,1,true,result.hit?'scan-ok':'scan-no'),showScanResult(result)]);
   if(result.transferred)await checkMissions(true);
 }
 function cpuWantsGo(score){
@@ -7691,6 +7711,9 @@ const EXTRA_LINES_2={"minjae": {"scanOk": ["헤헷, 내 눈은 못 속인다고~
 for(const c of CHARS){ const extra=EXTRA_LINES_2[c.key]; if(extra){ for(const [cat,arr] of Object.entries(extra)){ c.lines[cat]=[...new Set([...(c.lines[cat]||[]),...arr])]; } } }
 const EXTRA_LINES_3={"nia": {"go": ["고! 멈추는 건 사양이야~"], "stop": ["스톱! 오늘 판 니아가 접수한다~"], "win": ["승리~! 역시 니아가 최고야!"], "lose": ["쳇~ 한 판 더! 이번엔 진짜 이긴다!"], "pig": ["꿀꿀~ 돼지패 횡재다!", "돼지가 내 코인 보따리 물었어!"], "gold": ["황금패~! 눈부셔, 완전 대박!", "금빛 폭발~ 오늘 내 날이야!"], "mission": ["미션 클리어~! 상도 내 거!", "미션 성공! 우~ 신난다!"], "shake": ["흔들기~! 한 판 크게 터뜨린다!", "흔들어 버려! 두 배!"], "bomb": ["폭탄~! 꽝꽝꽝! 다 날려 버려!"]}, "chloe": {"mission": ["미션 성공. 보상도 계산에 있었죠."]}, "tori": {"stop": ["스톱~ 토리가 이겼다!"], "shake": ["흔들기~! 보란 듯이 간다!"]}};
 for(const c of CHARS){ const extra=EXTRA_LINES_3[c.key]; if(extra){ for(const [cat,arr] of Object.entries(extra)){ c.lines[cat]=[...new Set([...(c.lines[cat]||[]),...arr])]; } } }
+/* v0.3.5: 전 이벤트 멘트 풀 대폭 확장(10인 캐릭터 × 25상황, 신규 scanCaught 포함) — 셔플 가방은 pickCharLine 이 담당(가방 소진 전 중복 0) */
+const EXTRA_LINES_4={"nari":{"bomb":["폭탄이당~! 콰콰콰쾅! 다 날아가용!","히힛, 나리 폭탄 한 방 맞아 볼래용?","꽝꽝꽝~! 바닥이 다 나리 거얌!","콰쾅~! 나리 폭탄은 피할 수 없당!"],"cheer":["좋아좋아~ 나리 기분 최고당!","히힛, 이 맛에 맞고 하는 거얌!","얏호~ 오늘 패가 나리 편이당!","냠냠~ 하나 더 먹고 싶당!"],"go":["고~! 나리 아직 놀고 싶당!","한 번 더~! 지금 멈추면 아쉽잖아용!","고고~ 나리 끝까지 갈 거얌!","히힛, 고! 오늘 기세 좀 보여 준당?"],"gold":["반짝반짝~ 황금패가 나리한테 왔당!","어머나~ 금빛! 오늘 나리 운 터졌당!","히힛, 황금패 획득~ 부자 될 거얌!","와아~ 반짝이당! 나리 금손이야용!"],"greet":["나리 왔어용~ 오늘도 귀여운 한 판 시작한당!","안녕안녕~ 나리가 오늘은 진짜 이긴당? 히힛","오늘도 나리랑 놀아 줄 거죵? 신나게 가 보자~","히힛, 나리 등장에 판이 반짝반짝해졌당!"],"hidden":["쉿~ 나리 주머니 속에 쏙 숨겼당!","히든 발동~ 안개가 나리를 감싸는당!","못 찾으면 나리 알림장에 적어 둘 거얌~","어디 있을까용? 나리도 잊어버렸당 히힛!"],"jjok":["쪽~! 나리 손이 이렇게 가는 거얌!","짝! 냠냠~ 맛있는 한 쌍이당!","쪽~ 히힛, 나리 차례에 운이 왔당!","짝짝~ 같은 달은 나리 거지용!"],"lose":["흐엥~ 아깝당! 다음엔 꼭 이긴당!","아잉~ 나리 오늘 손이 미끄러졌나 봐용 ㅠ","괜찮아용~ 다음 판은 나리 무대일 거얌!","으흥~ 한 판 더! 이번엔 진짜 이긴당!"],"mission":["미션 클리어~! 나리 상금 냠냠할게용!","히힛, 미션 성공! 오늘 복이 왔당!","야호~ 미션 달성! 나리 멋있지용?","미션 끝~ 상 받고 신나서 더 갈 거얌!"],"pig":["꿀꿀~ 돼지가 왔당! 오늘 용돈 벌었당!","어머~ 돼지패! 나리한테 코인 물어왔어용!","히힛, 돼지패 대박~ 냠냠!","꿀꿀꿀~ 나리 주머니가 통통해졌당!"],"ppeok":["앗~ 뻑이당! 나리 실수야, 미안해용!","에구~ 세 장이 나란히 앉았당!","히잉~ 이번 뻑은 잊어줘용 ㅠ","앗 뻑! 다음 판에서 꼭 만회한당!"],"recover":["뻑 회수~! 나리 피 한 장 챙겼당!","히힛, 기다리면 오는 게 있당~","역시 끝까지 봐야 한당! 뻑 회수~","냠냠~ 공짜 피 한 장 완료!"],"reveal":["두구두구~ 나리 히든 열어 볼까용?","짜잔~! 나리 숨긴 패 공개한당!","안개 걷히는 순간~ 긴장되지?","히힛, 어떤 패일까용? 공개!"],"scan":["나리 레이더 켜 볼게용~ 삐빅!","어디 숨었나~ 나리 눈으로 찾는당!","스캔! 나리 더듬이 세운당!","냄새가 나는뎅~ 이쪽인가?"],"scanCaught":["어머나~ 딱 걸렸당! 어떡해용!","히익~ 나리 숨긴 거 찾아냈어용?","어라~? 들켰다! 나리 얼굴 빨개졌당…","아잉~ 그걸 찾아내다니! 한 수 인정할게용!","으아~ 들켰어용! 나리 비밀 아니었나 봐용 ㅠ","어머어머~ 딱 걸렸지롱! 피가 쏙 나갔당!","꺄악~ 찾았어용? 나리 놀랐잖아용!","흥~ 이번엔 한 방 먹었당! 다음엔 더 잘 숨길 거얌!"],"scanMiss":["아앗~ 그쪽이 아니었나 봐용 ㅠ","히잉~ 안개가 나리를 속였당!","다음엔 꼭 찾는당~ 한 번만 봐 줘용!","으앙~ 빗나갔당! 나리 눈이 잠깐 감겼나 봐용","앗~ 나리 패가 아니었나용?","흐잉~ 나리 레이더가 삐끗했당 ㅠ"],"scanOk":["딱 찾았당~! 나리 눈썰미 최고지!","히힛, 숨바꼭질 끝~ 피 한 장 냠냠!","여기 있었네용~ 나리한테 걸렸다!","짜잔~ 적중이당! 박수 쳐 줘용~","찾았당~! 안개도 나리는 못 이겨용!","우와~ 나리 천재 아냐? 히힛!"],"selfPpeok":["자뻑~! 나리 뻑을 나리가 주워 왔당 히힛!","히힛, 자뻑 성공~ 피 두 장 냠냠!","이게 바로 나리표 복수극이당!","뻑도 나리가 하면 행운이 된당~"],"shake":["흔들기~! 나리 한 번 흔들어 볼게용!","히힛, 흔들어서 두 배로 받을 거얌!","흔들흔들~ 나리 멋짐 발산한당!","한 번 크게 흔들어 볼까용?"],"sseurigo":["쓰리뻑~! 나리 오늘 대박 났당 히힛!","우와~ 연속 뻑! 나리 이긴 거 맞지용?","뻑뻑뻑~! 나리 천재인가 봐용!","히힛, 쓰리뻑 선물~ 냠냠!"],"stop":["스톱~! 딱 여기까지가 나리 미모만큼 좋당!","여기서 마무리~ 나리 승리 확인해 볼까용?","스톱이당~! 깔끔하게 끝내장!","딱 좋아~ 이 정도면 충분하지용?"],"sweep":["싹쓸이~! 바닥 싹 다 나리 거얌!","히힛, 판쓸~ 깨끗하게 쓸어 버렸당!","우와~ 싹싹 비었다! 나리 기분 최고!","바닥이 반짝반짝~ 나리가 다 먹었당!"],"taunt":["아이~ 그것도 못 찾아? 나리한테 한참 멀었당~","히힛, 그거 진짜 아니야~ 눈으로 한 번 더 잘 봐용!","에이~ 나리가 숨긴 건 공주님도 못 찾는당?","어때용? 나리 콧대 한번 봐라~ 완전 높지?","아잉~ 그 패 놓치면 나리한테 혼난당?","에헷, 나리 앞에서는 다 보이는 거 알지~?","흥흥~ 오늘 나리 기세를 누가 막겠어용?","히힛, 한 수 더 고민해 봐용~ 안 알려 줄 거얌!"],"ttadak":["따닥~! 두 장 다 냠냠한당!","따닥따닥! 나리 손이 바쁘당~","히힛, 따닥! 한 번에 두 장이라니!","따닥! 오늘 나리 손맛 완전 좋아용!"],"win":["이겼당~! 나리 최고! 다들 박수~","히힛, 승리는 역시 나리 거얌!","야호~ 또 이겼당! 오늘 운세 대박!","까꿍~ 나리 승리! 다음엔 더 잘해 줄게용?"]},"chloe":{"bomb":["폭탄~ 계산대로 한 방에 끝내죠.","꽝~ 이 판은 여기서 끝이네요.","폭탄 한 방. 깔끔하죠?","콰쾅~ 계산이 틀리지 않았어요."],"cheer":["흐음, 나쁘지 않네요.","당연히 이래야 하죠.","패가 제 편을 드네요. 기분 좋아요.","이 정도면 흐름은 잡았네요."],"go":["고. 아직 욕심낼 만한 판이네요.","한 번 더 가죠. 흐름은 제 쪽이에요.","고~ 지금 멈추면 아쉽잖아요.","고, 계산상 더 가는 게 이득이네요."],"gold":["황금패. 반짝임은 제 취향이죠.","이 정도면 오늘 제가 주인공이네요.","금빛… 나쁘지 않은 시선이죠.","황금패 획득. 오늘 분위기 좋아요."],"greet":["클로이입니다. 오늘도 깔끔하게 이겨 드리죠.","어서 오세요. 제 판에 어울리실지는 모르겠지만요.","시작하죠. 오늘 패도 제 편이네요.","흥, 오늘도 제가 이기면 심심할 텐데요."],"hidden":["안개 속에 조용히 숨겨 둘게요.","제 히든은 찾기 어려울 텐데… 도전해 보시겠어요?","보이지 않게, 하지만 분명히 있습니다.","후훗, 어디에 숨겼을까요?"],"jjok":["쪽~ 기본이죠.","짝, 깔끔하게 하나 챙겼네요.","쪽. 당연한 거죠.","흐음, 이 정도는 해야죠."],"lose":["이번 판은 넘겨 드리죠. 다음엔 없어요.","흥, 제법이시네요. 한 수 인정합니다.","졌네요… 다음엔 계산을 두 배로 하죠.","아쉽네요. 다음 판은 제 선택일 거예요."],"mission":["미션 완료. 계획대로입니다.","보상까지 챙기니 깔끔하네요.","미션 성공. 이 정도는 기본이죠.","보너스는 계산에 포함되어 있었어요."],"pig":["돼지패~ 횡재가 없을 거라 생각했는데요.","꿀꿀, 귀여운 녀석이 코인을 물고 오네요.","이런 행운이라면 받아들이죠.","돼지패. 계산에 없던 수입이네요."],"ppeok":["뻑… 이런 실수는 어쩌다 나온 건지.","흠, 바닥이 좀 어수선해졌네요.","뻑이라니. 다음엔 없을 겁니다.","실수는 한 번이면 충분하죠."],"recover":["뻑 회수~ 잃은 한 장, 돌려받았어요.","끝까지 보는 사람이 이기는 법이죠.","차분히 기다린 성과네요.","피 한 장은 제 몫이죠."],"reveal":["자, 공개하죠. 긴장되시나요?","기대하시라, 공개합니다.","안개를 걷어 볼까요?","공개. 어떤 결과든 담담하게 받아들이시죠."],"scan":["스캔 한 번 돌려 보죠. 어디 계신지 보이네요.","감으로 짚어 보죠. 틀릴 일은 없어요.","레이더 가동~ 숨으실 생각은 버리세요.","어디에 계신지, 벌써 감이 오는데요."],"scanCaught":["어머, 들켰네요? 제법이시네요.","딱 걸렸네요… 오늘 눈은 좋으시네요?","흥, 한 번 찾았다고 좋아하시긴 이르죠.","앗, 들켰어요. 피 한 장은 아깝지만요.","어머나, 제 안개가 통하지 않았네요?","찾아내다니… 한 수 인정해 드리죠.","으엥, 들켰네요. 다음엔 더 깊이 숨길게요.","후훗, 아깝게 걸렸네요. 다음엔 없어요."],"scanMiss":["어머, 이번엔 제 눈이 속았네요.","빗나갔어요… 다음엔 없을 줄 아세요.","흥, 한 번만 봐 드리죠.","이번엔 함정에 걸렸네요. 제법이에요.","아쉽네요. 다음 스캔은 정확히 짚죠.","흠, 감이 살짝 흔들렸나 보네요."],"scanOk":["적중. 역시 제 감은 정확하네요.","찾았어요. 피 한 장은 흔쾌히 받죠.","딱 걸렸네요. 제 앞에서는 숨기지 마세요.","후훗, 찾았어요. 계산대로예요.","스캔 성공. 다음엔 더 잘 숨겨 보시죠.","역시 제 눈은 못 속이시네요."],"selfPpeok":["자뻑. 뻑을 회수하면 피 두 장이죠.","흐음, 흐름은 역시 제 편이네요.","이게 바로 센스라는 거죠.","뻑도 제 손이면 기회가 되네요."],"shake":["흔들어 볼게요. 배수는 높게 받는 게 좋죠.","흔들기. 보란 듯이 가겠습니다.","한 번 크게 흔들어 보죠.","흔들기~ 결과를 지켜보시죠."],"sseurigo":["쓰리뻑… 이건 운이 좀 따르네요.","연속 뻑 세 번? 판이 한 방에 끝났네요.","쓰리뻑이라니, 이게 된다고요?","흥, 이 정도면 오늘은 제 날이네요."],"stop":["스톱. 이 타이밍이 정답이죠.","여기까지. 깔끔한 마무리예요.","스톱이에요. 욕심은 다음 판에 부리죠.","흐음, 여기가 최적의 선이네요."],"sweep":["싹쓸이. 바닥이 비었네요.","판쓸~ 정리 정돈 완료입니다.","바닥을 보세요, 완전히 비었네요.","바닥이 깔끔해졌네요. 흐음."],"taunt":["아이, 그것도 못 찾아요? 눈을 좀 크게 뜨시죠.","그 정도 실력이면 제 히든은 꿈도 못 꾸시겠네요.","후훗, 그 패 놓치는 거 보니 오늘도 편하겠어요.","아직도 거기서 헤매시는 건가요? 귀여우시네요.","한 수 앞을 보셔야죠. 제 뒤통수는 안 보이니까요.","흥, 그 정도 계산으로 저를 이기려고요?","여유 좀 부리시죠~ 벌써 서두르시는데요.","제 히든은 안개 속 예술인데, 찾을 수 있겠어요?"],"ttadak":["따닥. 두 장 한 번에, 효율적이죠.","따닥~ 계산보다 빠르네요.","한 번에 두 장이라니, 기분 좋네요.","따닥, 이 맛에 하죠."],"win":["승리. 예상된 결과네요.","후훗, 오늘도 제 승리군요.","깔끔하게 이겼네요. 수고하셨어요.","승리는 익숙해서 기쁘지도 않네요."]},"nia":{"bomb":["폭탄~! 꽝꽝꽝! 다 날려 버려!!","콰콰콰쾅!! 이게 니아의 한 방!!","꽝!! 바닥이 다 내 거야!!","폭발~!! 신난다, 달려!!"],"cheer":["예이~! 좋아 좋아!!","우~ 이 맛이야!!","달려 달려~ 기세 좋아!!","완전 신난다!!"],"go":["고! 여기서 멈추면 아깝잖아, 달려!","한 번 더~! 니아 아직 안 졸려!","고고고! 이 기세 끝까지 간다!!","예이~ 고! 판을 더 뜨겁게 해 보자!"],"gold":["황금패~! 눈부셔, 완전 대박!!","금빛 폭발~ 오늘 내 날이야!!","우~ 반짝반짝! 니아가 주인공이야!","예이~! 황금패 획득!! 부자 가즈아!!"],"greet":["우~! 오늘도 니아가 판을 씹어 먹으러 왔다!!","에너지 충전 완료!! 달려 달려~!!","예이~! 오늘 승자는 니아라고 벌써 정해졌어!!","히든 맞고의 여왕님 등장!! 다들 비켜~!!"],"hidden":["우~ 안개 속에 슥! 니아가 숨겼다!!","쉿~! 찾으면 소름 돋을걸?","니아의 안개 마법~ 발동!!","어디 숨었게~? 니아도 궁금하다!!"],"jjok":["쪽~! 짜릿해!!","짝! 한 방에 가져간다!!","우~ 이거 완전 내 거!","쪽~! 기분 좋아, 달려!"],"lose":["쳇~ 한 판 더! 이번엔 내가 다 쓸어 버려!","으아~ 아깝다!! 다음엔 다 쓸어 버린다!","인정! 근데 니아는 안 죽어~ 다시 와!","흥! 오늘은 컨디션 관리 실패야!"],"mission":["미션 클리어~! 상도 내 거!!","미션 성공~ 우! 상금 입금 완료!","예이~ 미션 달성!! 상금 냠냠!","하하! 미션도 니아가 접수한다!!"],"pig":["꿀꿀~ 돼지패 횡재다!!","돼지가 내 코인 보따리 물었어!!","예이~ 돼지패 대박!!","꿀꿀꿀~ 니아 주머니 불났다!!"],"ppeok":["앗 뻑~! 이 정도는 액세서리야!","으아~ 바닥이 내 패를 삼켰어!","뻑이라니~ 다음에 두 배로 갚아 주지!","흥! 이런 날도 있는 거지!"],"recover":["뻑 회수~! 피 한 장 가져간다!","우~ 기다리면 오는 게 있지!","역시 끝까지 봐야 한다니까!","냠냠~ 공짜 피 최고!"],"reveal":["짜잔!! 니아의 패 공개!!","우~ 두구두구! 판을 뒤집어 보자!!","안개여 걷혀라~ 짜잔!!","예이~! 어떤 패인지 보여 줄게!!"],"scan":["니아 레이더 풀가동!! 삐빅삐빅!","어디 숨었어~? 당장 나와!!","스캔~! 니아 눈은 다 본다!!","우~ 냄새가 나는데? 이쪽이야?"],"scanCaught":["어머!! 들켰어? 니아가 숨긴 걸?!!","우~ 딱 걸렸네! 너 제법인데?","히익~! 찾아 버렸어!! 피가 하나 나갔어!!","하하, 들켰다! 한 번만 봐 주지~","어라~? 니아의 완벽한 안개가?!","흥! 한 번 찾았다고 좋아하긴 이르다고!","앗~! 들켰어! 니아 피 돌려줘!!","예이~ 아니지, 이건 실수야! 다음엔 더 잘 숨길걸?"],"scanMiss":["아~ 또 안 잡히네? 다음엔 딱 잡아!!","흥! 한 번만 봐 주는 거야~!","에이~ 빗나갔네! 니아 눈이 잠깐 쉬었나 봐!","다음엔 무조건 찾는다!! 달려 달려!","우~ 이런! 안개가 너무 짙었어!!","쳇, 한 번 더 기회를 줘!"],"scanOk":["딱 걸렸어!! 니아 앞에서 숨지 마!!","우~ 적중! 예이~ 피 한 장 내 거!!","찾았다~! 역시 니아 눈썰미 끝내줘!!","짜잔~! 숨바꼭질은 니아가 이긴다!","하하! 여기 있었네~ 꼼짝 마!!","예이~! 니아 천재! 박수 쳐 줘!!"],"selfPpeok":["자뻑~! 내가 놓은 뻑 내가 주워 왔다!","예이~ 자뻑 성공! 두 장 냠냠!","우~ 이게 바로 니아 파워!","뻑도 니아가 하면 꿀이지!"],"shake":["흔들기~! 한 판 크게 터뜨린다!!","흔들어 버려! 두 배! 우~!","흔들흔들~ 니아 멋짐 폭발!","한 번 크게 가 보자!!"],"sseurigo":["쓰리뻑~!! 이게 된다고? 최고야!!","연속 뻑 세 번!! 오늘은 니아의 날이다!!","뻑뻑뻑~! 봤어? 이게 니아의 실력!!","우~ 대박!! 판을 다 쓸어 버리겠는데!"],"stop":["스톱~! 완벽한 타이밍이야, 니아 승리!","딱 여기까지~ 완벽한 마무리!","스톱!! 니아 승리~ 다들 박수!","여기서 끝! 깔끔하지?"],"sweep":["싹쓸이~! 바닥이 완전 내 무대야!","판쓸~! 오늘 기세 못 막아!!","우~ 깨끗하게 비웠다!!","예이~! 바닥이 반짝반짝!"],"taunt":["아이~ 그것도 못 찾아? 한참 멀었네, 달려 달려~!","하하하! 그걸 패라고 들고 다니니? 귀여워~!","어때? 니아를 이기려면 백만 년은 더 있어야 돼!","우~ 그 패 놓치는 거 봤어?! 눈 뜨고 자나~?","흥흥~ 니아 앞에서는 다 보인다고!!","예이~ 그 정도 실력이면 오늘 내가 다 먹을걸?","어머나~ 아직도 헤매고 있니? 얼른 와~!","하하! 니아의 히든은 못 찾을걸~ 백만 년 일찍 와!"],"ttadak":["따닥따닥~! 두 장 다 내 거!!","따닥! 이 흐름 못 막아!","우~ 두 장 한 번에 획득!!","따닥~! 신난다 신나!!"],"win":["예이~! 승리는 니아 거!! 최고야!!","우~ 역시 나야!! 박수 박수!","달려 달려~ 이겼다!! 다음에도 도전해!","하하하! 오늘 판 완전 니아 무대였지!!"]},"minjae":{"bomb":["폭탄~!! 형, 꽝꽝꽝! ㅋㅋ","콰콰콰쾅! 형, 이게 폭탄 맛이지~","꽝꽝꽝! 도망갈 곳 없다~ ㅋㅋ","히힛, 민재 폭탄 한 방~"],"cheer":["좋아~ 이게 되네 ㅋㅋ","히히, 어때? 내가 좀 하지?","오~ 손맛 좋은데?","이 맛이야~ 계속 간다!"],"go":["고! 형, 아직 재미도 못 붙였잖아~","형, 여기서 멈추면 아쉽잖아~ ㅋㅋ","고고~ 가자 가자~ ㅋㅋ","히힛, 욕심 좀 내 볼게~"],"gold":["황금패~! 형, 나 오늘 운 좋은가 봐 ㅋㅋ","반짝반짝~ 이거 내 거야!","금빛이다~ 형, 나 오늘 부자야!","황금패 획득~ 히힛!"],"greet":["어이~ 오늘도 민재 등장! 한 판 놀아 볼까?","형, 준비됐어? 오늘 장난 좀 칠 거야~ ㅋㅋ","출발~ 오늘은 약 올리는 맛에 한 판 간다?","히히, 민재표 수다 한 판 시작해 볼게~"],"hidden":["안개 안개~ 어디 숨었게~? ㅋㅋ","히힛, 못 찾으면 내가 또 놀릴 거야~","형, 이번엔 진짜 못 찾을걸? ㅋㅋ","쉿~ 민재의 비밀 작전!"],"jjok":["쪽~! 이거 내 거 맞지? ㅋㅋ","짝! 이 맛에 하는 거야~","쪽~ 히힛, 맛있는 한 쌍이다!","짝짝~ 오늘 운 좀 따라주네?"],"lose":["아~ 아깝다! 한 끗 차이였는데!","졌다 ㅠㅠ 근데 이렇게 재밌으면 어쩌냐?","형 실력 좋은데? 다음엔 내가 이긴다~","형, 한 판만 더! 이번엔 진짜다 ㅋㅋ"],"mission":["미션 클리어~! 상금 냠냠~","미션 성공! 오늘 뭐 좀 될려나? ㅋㅋ","히힛, 미션도 내 거야~","상금 받았어~ ㅋㅋ"],"pig":["돼지패~! 히힛, 용돈 들어왔다!","꿀꿀~ 돼지가 나한테만 복을 물고 왔네?","히힛, 돼지패 대박~ ㅋㅋ","꿀꿀꿀~ 오늘 용돈 벌었네!"],"ppeok":["앗 뻑~! 바닥에 뭐 두고 가네? ㅋㅋ","뻑~ 형, 바닥이 좀 시끄러워졌다? ㅋㅋ","앗 뻑! 이거 일부러 놓은 건데? ㅋㅋ","바닥에 세 장~ 나중에 내가 다 주워 올게!"],"recover":["뻑 회수~ 피 한 장 챙긴다!","히힛, 기다리면 오는 게 있지~","역시 끝까지 봐야 해~","공짜 피 한 장 완료!"],"reveal":["자~ 공개! 두근두근하지? ㅋㅋ","짜잔~ 놀랐지?","히힛, 깜짝 선물 공개~","두구두구~ 어떤 패일까?"],"scan":["스캔~! 형 어디 숨었어? ㅋㅋ","어디 보자~ 내 눈은 못 속여~","히힛, 민재 레이더 켜 볼게~","어딘가 냄새가 나는데? 이쪽?"],"scanCaught":["어머, 들켰네? 형 제법인데? ㅋㅋ","히익~ 잘 숨긴 줄 알았는데!","형, 눈썰미 좋네~ 한 수 인정! ㅋㅋ","앗~ 딱 걸렸다! 이번엔 네가 이겼네~","야~ 그걸 찾아내네? 제법이다?","으앙~ 들켰어! 다음엔 더 잘 숨기지 뭐~","형, 이번 한 번만 봐 줘~ ㅋㅋ","흥~ 한 번 찾았다고 끝이 아니야!"],"scanMiss":["아따~ 빗나갔네? 아직 안개가 짙나 봐 ㅋㅋ","아~ 그쪽은 아닌데? 형 손가락이 미끄러졌나 봐 ㅋㅋ","으이구~ 빗나갔네? 한 번 더 기회 줄게~","형 눈이 나보다 진짜 안 좋은가 봐~","아쉽다~ 한 번만 더 기회 줄게!","또 빗나갔어? 으이구~ 한심하다 ㅋㅋ"],"scanOk":["히힛, 딱 걸렸네? 형 숨기기 실력 좀 늘려야겠다~","찾았다~ 피 한 장 고마워~ ㅋㅋ","야~ 이건 못 피하지? 내 눈이 좋아서 그래~","형, 숨기려면 더 잘 숨겨야지~","딱 적중~ 오늘 감 좋은데?","히힛, 이거 내 거야~"],"selfPpeok":["자뻑~ 내가 놓은 뻑 내가 줍는다~ ㅋㅋ","히힛, 자뻑! 피 두 장 냠냠~","이거 완전 이득인데?","뻑도 회수하면 꿀이지~"],"shake":["흔들기~! 크게 한 번 가 보자, 형~","흔들어 버린다~ 두 배로 달라고~","히힛, 흔들어 볼게~","형, 나 흔들기 좀 보여 줄게!"],"sseurigo":["쓰리뻑~! 헐, 나 좀 미쳤나 봐 ㅋㅋ","연속 뻑~! 형, 이거 반칙 아니야? ㅋㅋ","뻑뻑뻑~! 바닥이 다 내 무대야 ㅋㅋ","쓰리뻑~! 이거 진짜 반칙이지?"],"stop":["스톱~ 딱 좋아! 오늘은 여기까지다~","딱 좋아~ 여기서 마무리!","스톱! 형, 오늘은 민재 승리야~ ㅋㅋ","여기까지~ 깔끔하게 끝내자!"],"sweep":["싹쓸이~! 바닥 싹 비워 드렸습니다~ ㅋㅋ","판쓸~! 오늘은 내가 다 먹는다!","히힛, 바닥이 깨끗해졌네~","싹싹~ 다 내 거야!"],"taunt":["아이~ 그것도 못 찾아? 형, 눈 감고 하는 거 아냐? ㅋㅋ","어라~ 또 빗나갔네? 형 오늘 감 좀 쉬게 해 줘~","그 패 놓치는 거, 나중에 후회할걸? ㅋㅋ","벌써 세 번째 같은 실수야~ 형 진짜 귀엽다? ㅋㅋ","한 수 더 고민하다가 시간 다 간다~ 형~","히히, 그거 내가 먹은 건데? 눈으로만 봐~","어때? 오늘 민재 약 올리기 실력 좀 봤어? ㅋㅋ","형, 그 정도면 내가 일부러 져 줘야 하나?"],"ttadak":["따닥! 두 장 냠냠~ ㅋㅋ","따닥~! 두 장이 한꺼번에 굴러왔네?","따닥! 한 번에 두 장이라니 이거 반칙 아냐? ㅋㅋ","히힛, 따닥~ 형 미안해~"],"win":["이겼다~! 어때? 한 판 더 도전할래? ㅋㅋ","헤헷, 오늘 민재 승리~ 다음엔 질 줄 알았는데? ㅋㅋ","형, 오늘 내가 약 좀 올렸지? ㅋㅋ","이겼다~! 오늘 패 좀 봐 줘야겠다?"]},"leo":{"bomb":["폭탄~! 화끈하게 한 번 터뜨려 볼까요?","꽝~! 이게 한 방이 아니고 뭐겠어요?","콰콰콰쾅~ 장난 아니죠?","오~ 폭탄 한 방, 화끈하네요."],"cheer":["오~ 좋은데요?","이래야 분위기 나죠~","흐름이 제 쪽으로 오네요?","나쁘지 않은데요~"],"go":["고~ 아직 아쉬울 게 없잖아요.","한 번 더 가 볼까요? 흐름이 좋으니까요.","고! 오늘은 욕심 좀 내 볼래요.","흐음, 더 가는 게 재밌겠죠?"],"gold":["황금패~ 반짝이는 건 못 참죠.","오~ 금빛이네요. 오늘 분위기 좋아요.","이런 횡재라니~ 기분 좋습니다.","황금패 획득~ 눈이 부시네요."],"greet":["어이~ 오늘도 레오예요, 잘 부탁해요~","한 판 재밌게 놀아 볼까요? 오늘 감 좋거든요~","오늘도 제 매력에 빠지실 준비 되셨나요~?","레오 등장~ 오늘은 살살 해 드릴게요?"],"hidden":["안개 속에 살짝 숨겨 둘게요~","어디에 뒀게요~ 눈 크게 뜨고 찾아보세요.","히든 한 번 섞어 볼까요? 능글하게~","은근슬쩍 숨기는 게 제 특기죠."],"jjok":["쪽~ 이거 기분 좋은데요?","짝! 깔끔하게 하나 챙겼네요.","오~ 같은 달은 역시 놓치면 안 되죠.","쪽~ 기분 좋네요."],"lose":["오~ 제법이시네요? 한 수 배웠습니다.","졌네요~ 인정할게요. 다음엔 다르게 해 보죠.","아쉽지만 재밌었어요. 한 판 더요?","오~ 오늘은 상대 분이 더 매력적이었네요."],"mission":["미션 완료~ 보상까지 받았네요.","오~ 미션 성공! 기분 좋아요.","미션 클리어~ 이 정도면 잘했죠?","보너스까지~ 오늘 좋은 날이네요."],"pig":["돼지패~ 귀여운 녀석이 코인을 물었네요.","오~ 돼지패! 오늘 횡재했네요.","꿀꿀~ 귀엽네요, 이거 제 거예요?","돼지패 획득~ 기분 좋은데요?"],"ppeok":["뻑~ 아쉽네요. 이런 날도 있죠.","흠~ 바닥이 좀 붐비네요.","이런 변수도 있는 거예요~","뻑이요? 괜찮아요, 다음에 꽃 피우죠."],"recover":["뻑 회수~ 피 한 장 감사히 받죠.","역시 끝까지 봐야 해요~","기다림의 미학이죠~","오~ 공짜 피 한 장, 기분 좋네요."],"reveal":["자~ 기대하시라, 하나씩 보여 드릴게요.","짠~ 어떤 패인지 보시겠어요?","깜깜이 끝~ 공개해요.","두근두근~ 공개할 시간이에요."],"scan":["살짝 훑어볼까요~ 어디 있답니까?","스캔 한 번~ 제 눈은 꽤 좋거든요.","어디 숨으셨나~ 찾아 볼게요.","감으로 짚어 보죠~ 틀리면 어쩌고요 ㅎㅎ"],"scanCaught":["어머나~ 들켰네요? 제법이시네요.","앗, 딱 걸렸네요~ 눈이 좋으시네요?","으음~ 제 안개가 들통났네요?","찾아내시다니~ 한 수 배워야겠어요.","오~ 이걸 찾으시네? 인정할게요.","어머, 들켰네! 피 한 장은 아까운데요~","후훗, 걸렸네요. 다음엔 더 깊이 숨기죠.","앗~ 눈썰미 좋으신데요? 한 번만 봐 주세요~"],"scanMiss":["어라~ 이번엔 빗나갔네요. 다음에 잘 보죠.","엉뚱한 델 짚으셨나요? 괜찮아요, 다음에요.","이번엔 제 눈이 잠깐 쉬었네요~","아~ 한 번만 더 기회를 주시죠?","오~ 제법 숨기시는데요? 다음엔 다릅니다.","빗나갔네요~ 이번엔 인정이죠."],"scanOk":["오~ 딱 맞았네요? 기분 좋은데요.","찾았어요~ 피 한 장은 덤이죠.","역시 제 감은 좋아요~","딱 걸렸네요~ 숨기려면 더 신중하게!","적중~ 이 정도면 눈썰미 좀 있죠?","찾았어요. 다음엔 더 잘 숨겨 보세요~"],"selfPpeok":["자뻑~ 제 뻑은 제가 챙기죠.","오~ 피 두 장 들어왔네요.","이게 바로 센스~","뻑도 돌고 돌면 제 차지예요~"],"shake":["흔들어 볼게요~ 배수 두 배, 부담 없죠.","흔들기~ 멋지게 가 볼까요?","한 번 흔들어 볼까요? 재밌겠네요.","흔들기! 눈 크게 뜨고 보세요~"],"sseurigo":["쓰리뻑~ 이건 좀 놀라운데요? 운이 좋으시네요.","연속 뻑 세 번~ 오늘은 제 날이네요.","뻑뻑뻑~ 이게 된다고요? ㅎㅎ","와~ 쓰리뻑이라니, 운 좀 봐 주시죠."],"stop":["스톱~ 딱 좋은 타이밍이네요.","여기까지~ 깔끔하게 마무리할게요.","스톱이요~ 욕심은 다음 판에 부리죠.","오~ 이 정도면 충분하죠?"],"sweep":["싹쓸이~ 바닥이 깨끗하게 비었네요.","판쓸~ 오늘은 제가 다 가져갑니다.","어머나~ 바닥이 다 비었네요?","한 장도 안 남겼어요~ 깔끔하죠?"],"taunt":["아이~ 그것도 못 찾으세요? 눈이 참 순수하시네요~","어머나~ 또 놓치셨네요? 아쉬운데~","후훗, 그 정도로는 제 히든을 못 보시죠~","여유 좀 부리세요~ 벌써 급하신가요?","한 수 더 배우시면 좋겠는데~ 농담이에요 ㅎㅎ","그 패 놓치는 거, 제가 다 아까워요~","어때요? 오늘 제 능글 맞고 맛 좀 보시겠어요?","눈은 열심히 굴리시는데 패가 안 따라오네요~"],"ttadak":["따닥! 두 장 다~ 아주 깔끔하네요.","따닥따닥~ 이거 은근 중독성 있네요.","두 장 한 번에, 효율 좋죠?","오~ 따닥! 오늘 신 좋은데요?"],"win":["이겼네요~ 기분 좋은 판이었어요.","승리~ 오늘 매력에 푹 빠지셨죠?","오~ 역시 오늘은 제 날이네요.","깔끔한 승리~ 다음에도 같이 놀아요."]},"marcus":{"bomb":["폭탄. 남김없이 정리한다.","콰쾅. 오늘 판은 여기서 마무리다.","한 방이면 충분하다.","폭탄. 흔들림이 크군."],"cheer":["좋다. 흐름이 왔다.","그 정도면 합격이다.","군더더기 없이 좋다.","나쁘지 않군."],"go":["고. 판은 아직 진행 중이지.","한 번 더 가지. 망설일 이유가 없다.","고. 욕심도 실력이다.","고. 흐름은 내 쪽이다."],"gold":["황금패. 반짝이는군.","금빛이라. 나쁘지 않아.","황금패 획득. 흐름이 좋다.","이 정도 보너스면 충분하다."],"greet":["마커스. 오늘 판, 깔끔하게 정리하지.","반갑다. 지루한 판은 사양하지.","들어와. 오늘 내가 이끌지.","오늘도 내 흐름대로 가지."],"hidden":["안개 속이다. 어디 숨었게.","숨긴다. 어디 있을지 생각해 봐라.","히든은 심리전이지.","보이지 않는 게 핵심이다."],"jjok":["쪽. 군더더기가 없군.","한 장 더 가져가지.","쪽. 기본이지.","흠, 나쁘지 않군."],"lose":["한 수에 졌군. 다음에 갚아 주지.","졌다. 인정한다. 다음 판에 다시 붙지.","괜찮다. 오늘은 네 판이었어.","패배는 기록일 뿐이다. 다음에 보자."],"mission":["미션 완료. 계획대로다.","미션 성공. 보상도 챙겼다.","해냈다. 다음 목표로 가지.","미션 클리어. 깔끔하다."],"pig":["돼지패. 횡재는 환영이지.","꿀꿀, 코인을 물고 왔군.","나쁘지 않다. 받아 두지.","돼지패. 계산에 없던 수입이군."],"ppeok":["뻑. 변수는 늘 있지.","뻑이라. 바닥이 넓어졌군.","흔들리지 않으면 된다.","뻑도 판의 일부다."],"recover":["뻑 회수. 한 장 챙겼다.","끝까지 봐야 하는 법이지.","기다린 자의 몫이다.","한 장, 받아 두지."],"reveal":["공개한다. 눈 크게 뜨고 보라.","뒤집는다. 판정은 이걸로 끝이다.","보여 주지. 부족한 건 없다.","안개를 걷는다."],"scan":["스캔 한 번. 네 눈을 믿어 보지.","어디 있나. 한번 찾아본다.","훑는다. 숨을 곳은 없다.","내 눈은 아직 멀쩡하다."],"scanCaught":["…들켰군. 제법이다.","어머, 들켰네? …라고 말할 것 같나.","찾아내는 눈은 인정하지.","딱 걸렸군. 한 수 인정한다.","흠, 내 안개가 얕았나.","들켰다. 다음엔 더 깊이 숨기지.","찾았군. 피 한 장은 아깝지만 인정하지.","한 방 먹었군. 다음엔 다를 거다."],"scanMiss":["빗나갔군. 안개가 조금 짙었나.","흠, 이번엔 감이 살짝 밀렸다.","한 번은 봐 주지. 다음은 없다.","빗나갔군. 제법 숨기네.","흠, 한 수 늦었다. 다음엔 정확히 짚지.","아쉽군. 하지만 판은 아직 길다."],"scanOk":["적중. 이 한 장은 내 차지다.","잡았다. 찾는 것도 실력이지.","눈은 좋군. 피는 내가 갖겠다.","딱 걸렸군. 내 앞에서 숨지 마라.","찾았다. 다음엔 더 잘 숨겨 봐라.","적중. 계산대로군."],"selfPpeok":["자뻑. 내 뻑은 내가 챙겨.","피 두 장. 계산대로군.","뻑도 회수하면 이득이지.","이 정도는 해 두지."],"shake":["흔든다. 배수를 높여 두지.","한 번 크게 가 보자.","흔들기. 보란 듯이 가지.","흔든다. 결과로 말하지."],"sseurigo":["쓰리뻑. 이건 좀 드문 일이지.","쓰리뻑이라. 판이 한 번에 끝났군.","연속 뻑 셋. 운이 따르는군.","쓰리뻑. 받아들이지."],"stop":["스톱. 여기서 끝내지.","깔끔하게 마무리한다.","스톱. 판단은 확실하게.","여기까지. 충분하다."],"sweep":["판쓸. 바닥이 비었군.","내 판이다. 전부 챙긴다.","바닥 정리 끝. 깔끔하군.","싹쓸이. 흐름을 놓치지 않았지."],"taunt":["아이, 그것도 못 찾아? 한 수 더 봐야겠군.","그 정도 감으로 내 히든을 찾겠나.","놓치는 패가 보인다. 눈을 크게 떠라.","아직 멀었다. 판이 네 뜻대로 될 것 같나?","실수는 실력이다. 다음은 없다고 봐라.","후회할 거면 지금 잘 보는 게 좋다.","내 패는 읽을 수 없다. 아직은.","그 표정, 다 보인다. 조급해졌군."],"ttadak":["따닥. 한 번에 두 장, 계산대로지.","두 장을 놓치지 않았다.","따닥. 이 정도면 충분하지.","따닥. 이 정도는 해야지."],"win":["승리. 흐트러짐 없는 판이었다.","오늘 판은 내 것이었다.","깔끔한 결과군. 다음에도 보자.","승리. 다음에도 기대하지."]},"hana":{"bomb":["폭탄~! 꽝꽝꽝! 다 날아갔어요~","콰콰콰쾅! 하나가 쐈어요~","꽝꽝! 히히, 신나요~","우와~ 폭탄 한 방이에요!"],"cheer":["히히, 좋아요~!","우와~ 신나요~!","하나 기분 좋아요~!","냠냠~ 맛있어요~"],"go":["고! 하나 아직 놀고 싶어요~","한 번 더 하면 안 돼요? 히히","고고! 하나 안 멈출래요~","히히, 고! 하나 아직 배고파요~"],"gold":["우와~ 황금패! 반짝반짝해요~","히히, 금빛이에요! 하나 주인공~","황금패 발견~ 신나요~!","반짝반짝~ 하나 눈이 부셔요~"],"greet":["안녕하세요~ 하나 왔어요! 같이 놀아요~!","히히, 오늘도 하나가 이길 거예요~!","반가워요! 오늘 한 판 신나게 해요~","하나 등장~! 오늘도 히히, 재밌게 놀자~"],"hidden":["하나가 꼭꼭 숨겼어요~ 찾아보세요!","안개 안개~ 하나의 비밀~","쉿~ 하나만 아는 거예요!","못 찾으면 하나가 이기는 거예요~!"],"jjok":["쪽~! 히히, 하나 기분 좋아요!","짝! 하나 차례에 복이 왔어요~","쪽~ 히히, 기분 좋아요!","짝짝~ 같은 달은 하나 거예요!"],"lose":["으앙~ 아쉬워요 ㅠ 다음엔 이길 거예요!","히잉~ 한 판만 더 하면 안 돼요?","졌지만 재밌었어요~ 다음엔 꼭!","괜찮아요~ 다음엔 진짜 이길 거예요!"],"mission":["미션 클리어~! 상 받았어요!","히히, 미션 성공~ 신나요~","우와~ 미션 달성! 칭찬해 주세요~","미션 끝~ 보상 냠냠할래요!"],"pig":["꿀꿀~ 돼지가 왔어요! 신나요~","우와~ 돼지패! 하나 용돈 받았어요!","히히, 돼지가 코인을 물었어요~","꿀꿀꿀~ 하나 부자 됐어요!"],"ppeok":["앗 뻑~ 하나도 가끔 실수해요!","으앙, 세 장이 모였어요~ 어떻게 하지?","뻑이래요~ 다음엔 더 잘할게요!","히잉~ 하나 실수했어요 ㅠ"],"recover":["뻑 회수~! 피 한 장 챙겼어요!","히히, 기다리면 와요~","역시 끝까지 봐야 해요~","냠냠~ 공짜 피 최고예요!"],"reveal":["짜잔~! 하나가 공개할게요~","두구두구~ 짜잔! 나와라~","안개야 사라져라~ 얍!","하나의 비밀 공개~!"],"scan":["하나 레이더~ 찾아볼래요!","어디 숨었어요~? 하나가 찾을 거예요!","스캔스캔~ 냄새가 나요!","어디게요~? 여기? 저기?"],"scanCaught":["어머! 하나 숨긴 거 찾았어요?","히익~ 딱 걸렸어요! 어떡해요~","앗~ 들켰다! 하나 얼굴 빨개요~","으앙~ 찾아냈어요? 하나 비밀 아니었나 봐요 ㅠ","어라~? 하나 안개가 뚫렸어요!","들켰어요~ 다음엔 더 잘 숨길래요!","꺄~ 찾았어요? 하나 놀랐어요!","흥~ 한 번만 봐 주세요~ 다음엔 더 꼭꼭 숨길 거예요!"],"scanMiss":["어? 하나가 본 게 아닌가 봐요 ㅠ","히잉~ 다시 한 번 찾아볼래요!","다음엔 하나가 꼭 맞힐 거예요!","히잉~ 하나 눈이 잠깐 감았어요~","어라~ 여긴 아니었나 봐요 ㅠ","다음엔 꼭 찾을 거예요~ 약속!"],"scanOk":["딱 맞혔어요! 하나가 찾았다~","히히, 숨바꼭질 끝~ 하나 승리!","여기 있었죠? 하나가 가져갈게요~","우와~ 하나 눈썰미 좋죠?","여기 있었네요~ 하나한테 걸렸어요!","딱 맞혔어요~ 하나 천재예요?"],"selfPpeok":["자뻑~! 하나가 놓은 뻑 하나가 주웠어요!","히히, 피 두 장 냠냠~","뻑도 하나가 하면 신나요~","우와~ 자뻑 성공!"],"shake":["흔들기~! 하나 멋있게 흔들어요!","흔들흔들~ 두 배로 받을래요!","히히, 흔들어 볼게요~!","한 번 크게 흔들어요~!"],"sseurigo":["쓰리뻑? 우와~ 이게 뭐예요~!","뻑이 세 개~ 하나 대박 났어요!","연속 뻑~! 하나 오늘 운 좋은가 봐요!","우와~ 하나 이긴 거예요?"],"stop":["스톱~! 하나 이겼나요? 두근두근!","여기서 끝~ 딱 좋은데요?","스톱이요~ 하나 잘했죠?","딱 여기까지~ 하나 승리예요?"],"sweep":["와~ 싹 다 사라졌어요! 하나 거예요~","싹쓸이~ 히히, 깨끗해요!","히히, 싹쓸이~ 깨끗해요~","바닥 반짝반짝~ 하나 거예요!"],"taunt":["아이~ 그것도 못 찾아요? 히히, 하나가 더 잘해요~","메롱~ 그 패 놓쳤어요? 하나가 다 봤어요!","어라~ 또 빗나갔어요? 하나한테는 못 이겨요~","히히, 하나가 벌써 다 알아요~!","아쉽죠~? 하나가 한 수 위예요~!","에이~ 다시 해 봐요! 그래도 안 될걸요~ 히히","그거 진짜 아니에요~ 하나가 알려 줄까요? 메롱~","하나 앞에서는 숨숨이 통하지 않아요~!"],"ttadak":["따닥! 두 장 모두 하나 거예요~","따닥따닥! 하나 신나요~!","히히, 두 장 한 번에 먹었어요!","따닥~ 신나요~!"],"win":["히히히, 하나가 이겼어요~ 만세!","우와~ 하나 승리! 기뻐요~!","이겼다~! 하나 칭찬해 주세요~","히히, 하나가 이길 줄 알았어요~!"]},"tori":{"bomb":["폭탄~! 꽝꽝꽝! 토리 거다!","콰콰쾅! 다 날아가라~!","꽝꽝! 토리가 쐈다~","우와~ 폭탄 한 방 신난다!"],"cheer":["히힛, 좋아좋아~!","우하하! 토리 기분 최고!","토리 기세 좋다~!","냠냠~ 이거 완전 내 거!"],"go":["고! 토리 아직 안 끝났다~","한 번 더~! 계속 가자!","고고~ 끝까지 간다, 히히!","히힛, 고! 토리 아직 놀고 싶어!"],"gold":["우와~ 황금패! 반짝반짝~","히히, 토리 금손인가 봐!","황금패 획득~ 신난다!","금빛이다~ 완전 대박!"],"greet":["야호~ 토리다! 오늘도 신나게 놀자!","에헤이~ 오늘은 내가 이길 거야!","히히, 오늘도 토리가 출동한다~!","히히, 토리 등장~ 한 판 가자!"],"hidden":["히히, 토리가 숨겼다~ 못 찾으면 메롱!","안개 발사~! 찾아 봐라~!","쉿쉿~ 토리 비밀이야!","토리의 비밀 작전~ 히히"],"jjok":["쪽~! 토리가 먹었다!","짝! 히히, 한 방에 가져간다!","쪽~ 히히, 기분 좋다!","짝짝~ 같은 달은 토리 거야!"],"lose":["으앙~ 졌다! 한 판만 더 하자!","아아~ 아쉬워! 다음엔 내가 이긴다!","토리 오늘 컨디션 별로였어… 진짜야!","흥~ 다음엔 진짜 이길 거야!"],"mission":["미션 클리어~! 상금 냠냠!","히히, 미션 성공! 잘했지?","우와~ 미션 달성!","미션 끝~ 보상 받았다!"],"pig":["꿀꿀~ 돼지패! 토리 용돈이다!","우와~ 돼지가 코인을 물었어!","히히, 돼지패 대박~","꿀꿀꿀~ 토리 부자 됐다!"],"ppeok":["앗 뻑! 이런, 토리 실수!","으앙~ 아쉽다! 다음에 만회한다!","바닥에 셋~ 나중에 내가 주울 거야!","에헤이~ 토리 실수는 한 번뿐이야!"],"recover":["뻑 회수~! 피 한 장 챙긴다!","히히, 기다리면 온다니까~","역시 끝까지 봐야 해!","냠냠~ 공짜 피 완료!"],"reveal":["짜잔~! 토리 패 공개~","두구두구~ 나와라, 토리 패!","얍! 안개 사라져라~","히히, 어떤 패게요~?"],"scan":["스캔~! 토리가 찾아 본다!","토리 레이더 빔 발사~!","어디 숨었어~? 얼른 나와!","히힛, 냄새가 난다~ 이쪽!"],"scanCaught":["어머! 토리 숨긴 거 찾았어?","히익~ 딱 걸렸다! 어쩌지?","앗~ 들켰어! 토리 얼굴 빨개졌다~","에헤이~ 찾아냈어? 제법이네?","어라~? 토리 안개가 뚫렸어!","흥~ 다음엔 더 잘 숨긴다!","꺄~ 찾았어? 토리 놀랐잖아!","흥~ 이번 한 번만 봐 주지! 다음엔 더 잘 숨긴다?"],"scanMiss":["아~ 하나도 안 잡히네! 에헤이~","흥, 다음엔 봐 주지~","토리는 포기 안 해! 다음엔 찾는다!","으앙~ 토리 눈이 잠깐 깜빡했다!","어라? 여긴 아니었나~","다음엔 진짜 찾을 거야~ 약속!"],"scanOk":["헤헷, 딱 잡았지!","꿀꺽~ 피 한 장 내 거!","히힛, 토리 눈은 좋다?","에헤이~ 여기 있었네? 꼼짝 마!","우와~ 토리 눈썰미 대단하지?","딱 맞혔다! 토리 천재~"],"selfPpeok":["자뻑~! 토리가 놓은 뻑 토리가 주웠다!","히히, 피 두 장 냠냠~","뻑도 토리가 하면 꿀이지!","우와~ 자뻑 성공!"],"shake":["흔들기~! 토리 한 번 흔들어 본다!","흔들흔들~ 두 배로 받을 거야!","히히, 흔들어 볼래!","에헤이~ 크게 한 번 간다!"],"sseurigo":["쓰리뻑~! 에헤이~ 토리 천재!","뻑이 세 개~! 오늘 토리 날이다!","연속 뻑~! 봤어? 토리 대단하지?","에헤이~ 쓰리뻑이라니 신난다!"],"stop":["스톱~! 토리 이겼나? 히힛","여기서 끝! 잘 놀았다~","스톱~ 딱 좋아! 토리 승리지?","히히, 여기서 끝내자~"],"sweep":["싹쓸이~! 바닥 다 토리 거야!","히히, 판쓸~ 깔끔하지?","에헤이~ 바닥이 비었어!","싹싹~ 다 토리 거야!"],"taunt":["아이~ 그것도 못 찾아? 에헤이~ 한심한데?","메롱~ 그 패 놓쳤어? 토리가 다 봤다!","히히, 토리가 한 수 위지~ 다시 해 봐!","어라~ 또 빗나갔어? 눈 감고 하는 거 아냐?","에헤이~ 토리 앞에서 숨숨이는 안 통한다~","아쉽지~? 토리가 벌써 다 알아!","그거 진짜 아니야~ 메롱! 다음에 잘 봐~","히힛, 토리한테 걸리면 다 빼앗긴다고~"],"ttadak":["따닥~! 두 개 다 토리 거!","따닥따닥~ 신난다~!","히히, 한 번에 두 장~!","따닥! 이거 완전 반칙 아니야? ㅋㅋ"],"win":["히히히, 이겼다! 토리 만세!","야호~ 토리 승리! 신난다!","봤지? 오늘 토리가 최고!","에헤이~ 오늘 토리 날이야!"]},"yeongsoon":{"bomb":["어이구~ 할미 폭탄이다! 꽝꽝~","얘~ 할미 폭탄 한 번 제대로 터졌다~","콰콰쾅~ 다 날아가 버렸구나~","호호~ 할미 한 방 제대로 먹였네~"],"cheer":["아따~ 이거 좋구나~","어이구~ 제대로 걸렸네~","호호~ 할미 손맛 살아 있지~","그래그래~ 이 맛이지~"],"go":["어허~ 한 번 더 가 보자꾸나~","고! 할미 아직 욕심이 나는구나~","얘~ 한 판 더 가자, 재밌잖아~","호호~ 할미가 한 번 더 가 본다~"],"gold":["어이구~ 황금패! 반짝반짝하네~","호호~ 할미 금복이 터졌구나~","금빛이네~ 오늘 운이 좋다~","황금패라니~ 할미 주머니가 즐겁네~"],"greet":["어이구~ 오늘도 할미 왔네. 한 판 해 보자꾸나~","얘~ 오늘은 할미가 제대로 챙겨 줄게~","어서 오너라~ 밥은 먹고 왔나? 한 판 가자~","호호~ 영순 여사 출동이네~"],"hidden":["어이구~ 할미가 슬쩍 숨겨 뒀다~","안개가 자욱하구나~ 할미는 잘 보인다~","얘~ 그거 찾기 쉽지 않을 거야~","호호~ 할미 비밀은 묻어 둬야 제맛이지~"],"jjok":["쪽~ 호호, 할미 손맛 아직 살아 있다~","짝! 하나는 할미가 챙긴다~","쪽~ 어이구 맛있는 한 쌍이네~","짝짝~ 할미 앞에서 놓치면 안 되지~"],"lose":["어이구~ 아깝게 졌구나~ 한 판 더 하자~","얘~ 실력이 좋구나~ 할미가 한 수 배웠다~","호호~ 다음 판엔 할미가 꼭 이겨야지~","아따~ 오늘은 져 주는 거다~ 다음엔 다르지~"],"mission":["미션 클리어~ 호호, 상금 잘 받았다~","얘~ 미션 성공했어~ 할미 대단하지?","어이구~ 미션 달성! 덤까지 챙겼네~","호호~ 미션 끝~ 기분 좋구나~"],"pig":["어이구~ 돼지패! 할미 주머니 두둑해지네~","꿀꿀~ 돼지가 할미한테 코인을 물었구나~","호호~ 돼지패라니 횡재네~","얘~ 할미 오늘 용돈 벌었어~"],"ppeok":["어이구~ 뻑이라니~ 다음에 만회하지 뭐~","얘~ 바닥에 세 장이 나란히 누웠다~","아따~ 아깝구나~","호호~ 가끔은 실수도 하는 거지~"],"recover":["뻑 회수~ 피 한 장 챙겼다~","호호~ 기다리면 오는 법이지~","역시 끝까지 봐야 한다니까~","어이구~ 공짜 피 맛있네~"],"reveal":["자~ 공개한다. 눈 부릅뜨고 봐라~","호호~ 할미 히든 열어 본다~","안개를 걷어 보자꾸나~","어이구~ 공개할 시간이네~"],"scan":["할미가 한번 들여다볼까~","영순 레이더 켠다~ 어디 있나~","호호~ 할미 눈으로 찾아 보자~","어디 숨었게~? 얘~ 나와라~"],"scanCaught":["어머나~ 들켰네~ 할미가 숨긴 걸 찾았어?","호호~ 딱 걸렸구나~ 얘 제법인데?","어이구~ 찾아내다니~ 눈썰미 좋구나~","아따~ 할미 비밀이 들통났네~","얘~ 그건 할미가 아껴 둔 건데~","호호~ 한 번 찾았다고 좋아하긴 이르다~","어허~ 들켰다~ 다음엔 더 잘 숨겨야지~","찾았어? 어이구~ 피 한 장이 아깝구나~"],"scanMiss":["어허~ 이번엔 빗나갔구나~","아따~ 안 맞네~ 다음에 찾으면 되지~","호호~ 한 번은 봐 주마~","얘~ 할미 눈이 잠깐 침침했나~","어이구~ 아깝네~ 다음엔 꼭 찾아야지~","거참~ 안개가 짙어서~ 한 번만 봐 주마~"],"scanOk":["호호~ 이거 딱 걸렸구나~","찾았어~ 할미 눈은 아직 멀쩡하다~","이 한 장은 할미가 챙겨 간다~","얘~ 여기 숨어 있었구나? 호호~","어이구~ 딱 맞혔네~ 할미 아직 멀쩡하지~","찾았어~ 피 한 장은 할미 거다~"],"selfPpeok":["자뻑~ 할미가 놓은 뻑 할미가 주웠다~","호호~ 피 두 장 냠냠이구나~","어이구~ 뻑도 회수하면 꿀이지~","얘~ 할미도 아직 손이 빠르다?"],"shake":["흔들기~ 할미 한번 흔들어 보자~","어허~ 두 배로 받아야 제맛이지~","호호~ 흔들어 볼까~","얘~ 할미 흔들기 한 번 보겠니?"],"sseurigo":["호호~ 쓰리뻑이라니! 할미 오늘 운 좋구나~","연속 뻑 세 번~ 호호, 운이 따르네~","뻑뻑뻑~ 할미 오늘 뭐 잘 먹었나 봐~","아따~ 쓰리뻑이라니! 할미 이긴 거지?"],"stop":["스톱~ 여기까지가 딱 좋다~","어이구~ 깔끔하게 마무리하자~","스톱! 할미가 이겼네~ 호호","얘~ 여기서 끝내면 딱이지~"],"sweep":["판쓸~ 어이구 바닥이 깨끗하구나~","싹싹 비웠다~ 호호, 깔끔하다~","싹쓸이~ 할미가 다 쓸어 버렸다~","얘~ 바닥이 반질반질하네~"],"taunt":["아이~ 그것도 못 찾아? 얘~ 할미가 다 봤다?","어허~ 그걸 놓치면 어떡하니? 아직 멀었구나~","얘~ 할미 눈은 아직 침침하지 않아~","거참~ 그 패도 못 보고? 다시 봐라~","호호~ 할미 앞에서 속이면 못 쓴다~","조급해 하면 패가 도망간다~ 천천히 해라~","얘, 그 정도 눈이면 할미 히든은 못 찾겠구나?","어이구~ 답답하네~ 할미가 알려 줄까? 안 알려 주지~"],"ttadak":["따닥~ 두 장 다 할미 차지다~","따닥따닥~ 어이구 신난다~","호호~ 두 장 한 번에 들어왔네~","따닥~ 얘, 할미 손 빠르지?"],"win":["호호~ 오늘은 할미가 이겼다~ 고맙구나~","어이구~ 오늘 할미가 잘 챙겼네~","승리~ 할미는 아직 녹슬지 않았어~","아따~ 오늘 운이 좋았다~ 고마워~"]},"manbok":{"bomb":["하하하~ 영감 폭탄일세! 꽝꽝꽝!","콰콰쾅~ 이게 영감의 한 방이지~","꽝꽝! 다 날아가 버렸구먼~","허허~ 영감 폭탄 한 방 제대로 먹였네~"],"cheer":["하하하! 그렇지, 좋아!","호탕하구먼~ 이 맛이지!","쉽지 않지? 영감 손맛일세!","허허~ 기분 좋구먼!"],"go":["고~! 아직 재미도 붙이지 못했구먼!","한 번 더 가세~ 영감 아직 멀쩡하네!","고! 오늘은 끝까지 가 보자꾸나!","허허~ 한 번 더 가 보지~"],"gold":["하하~ 황금패다! 눈부시구먼~","허허~ 금빛이네! 영감 금복 터졌어~","황금패 획득~ 오늘 운 좋구먼!","반짝반짝~ 영감 주머니가 즐겁네~"],"greet":["하하하! 오늘도 만복 영감 나왔네! 시원하게 가 보자꾸나!","어서 오게~ 오늘 한 판 호탕하게 해 보세!","허허~ 영감 기세 좋은데? 한 판 가세~","오늘 운이 영감 편이면 어쩌나~ 하하!"],"hidden":["하하~ 안개 속에 영감이 슥 넣어 뒀지!","히든~ 어디 있게나? 찾아보게!","영감이 숨긴 패, 감이 좋아야 보이지!","허허~ 영감 비밀은 함부로 못 보지!"],"jjok":["쪽~! 호탕하게 한 방 먹었구먼!","짝! 이거 하나는 영감 거야~","허허~ 맛있는 한 쌍이구먼~","쪽~ 영감 손이 아직 빠르지?"],"lose":["허허~ 오늘은 영감이 졌구먼~","하하~ 잘 두는구먼! 다음 판엔 영감이 이기지~","괜찮아~ 오늘은 자네 손이 좋았어~","허허~ 한 판 더 하세! 이번엔 영감이 이기지~"],"mission":["하하~ 미션 클리어! 상금 잘 받았네~","허허~ 미션 성공~ 영감 아직 쓸만하지?","오늘은 미션도 내 거구먼~ 하하!","미션 완료~ 덤까지 챙겼네!"],"pig":["하하~ 돼지패를 물고 왔구먼~ 횡재야!","허허~ 돼지가 코인 보따리를 물었네~","꿀꿀~ 영감 오늘 용돈 벌었어~","아이구~ 돼지패 대박이네!"],"ppeok":["허허~ 뻑이라니~ 다음에 만회하면 되지~","바닥에 세 장이 나란히 누웠구먼~","아이구~ 아깝구먼~","하하~ 가끔은 이런 실수도 하는 거지~"],"recover":["뻑 회수~! 피 한 장 챙겼네~","허허~ 기다리면 오는 법이지~","역시 끝까지 봐야 하는 거야~","하하~ 공짜 피 맛이 좋구먼~"],"reveal":["자~ 영감 패 공개일세! 눈 부릅뜨고 보게!","허허, 짜잔~ 이게 영감 패일세!","안개여 걷히거라~ 얍! 하하!","어서 보게나~ 영감 패 공개일세!"],"scan":["영감이 한번 훑어 보지~","어디 숨었게~? 찾아보세!","허허~ 영감 눈으로 찾아 보자꾸나!","어디 있는지~ 보이느냐?"],"scanCaught":["어머나~ 들켰네? 허허! 제법인데?","하하~ 영감 숨긴 걸 찾아냈구먼!","허허~ 딱 걸렸어! 눈이 좋으시네?","아이구~ 영감 비밀이 탄로났네~","찾아내다니~ 한 수 인정하지~","허허~ 한 번 찾았다고 좋아하긴 이르지~","어이구~ 들켰어! 다음엔 더 깊게 숨겨야지~","하하~ 피 한 장이 아깝구먼~"],"scanMiss":["허허~ 이번엔 빗나갔구먼~","아이구~ 안개가 너무 짙었어~","하하~ 한 번은 봐 주세~","흠~ 영감 눈이 잠깐 흐렸나~","아이고~ 아깝네~ 다음엔 꼭 찾아야지~","허허~ 제법 숨기시네! 한 번만 봐 주세~"],"scanOk":["하하! 이거 딱 걸렸구먼~","찾았네! 피 한 장은 영감 거지~","허허, 영감 눈은 아직 쓸 만하구먼~","허허~ 여기 숨어 있었구먼!","어이~ 딱 맞혔네! 영감 대단하지?","찾았네~ 피 한 장 챙기지!"],"selfPpeok":["자뻑~ 영감이 놓은 뻑 영감이 주웠네~","허허~ 피 두 장 냠냠~","하하~ 뻑도 회수하면 꿀이지~","아이구~ 영감 손이 아직 빠르구먼!"],"shake":["흔들기~! 영감 한 번 크게 흔들어 보지~","허허~ 두 배로 받아야 제맛이지~","흔들흔들~ 한 판 시원하게 가세!","하하~ 흔들기 한 번 보시게나!"],"sseurigo":["하하하~ 쓰리뻑일세! 영감 오늘 대박이구먼!","연속 뻑 세 번~ 이게 되는구먼!","뻑뻑뻑~ 허허, 영감 오늘 대박이네!","아이구~ 쓰리뻑이라니! 영감 이긴 거지?"],"stop":["스톱! 여기까지가 딱 좋구먼~","허허~ 깔끔하게 마무리하세~","스톱~ 영감이 이겼나? 하하!","여기서 끝내지~ 잘 놀았다!"],"sweep":["판쓸~! 바닥이 싹 비었구먼~","싹쓸이~ 허허, 아주 시원하구먼~","하하~ 바닥이 반질반질하구먼~","싹싹 비웠다~ 영감 시원하네!"],"taunt":["아이~ 그것도 못 찾아? 허허, 아직 멀었구먼!","하하~ 그 패 놓치는 거 보이네! 안 됐구먼~","얘~ 영감 눈은 아직 녹슬지 않았어~","허허~ 그 정도 감이면 영감 히든은 못 찾겠군~","한 수 더 보고 내란다~ 아직 아득하네!","다급하게 두면 패가 도망간다~ 천천히 하게~","쉽게 볼라니~ 영감도 만만치 않다?","하하! 그걸 놓치고 어디를 봤나~"],"ttadak":["따닥~! 두 장 다 영감 차지일세~","따닥따닥~ 허허, 신나는구먼!","하하~ 두 장 한 번에 들어왔네~","따닥~ 영감 손맛 좀 보시게나!"],"win":["하하하~ 오늘은 영감이 이겼구먼~","승리! 운이 영감 편이었어~","허허~ 잘 놀았다~ 다음에 또 하세!","하하~ 오늘 판 영감 무대였구먼!"]}};
+for(const c of CHARS){ const extra=EXTRA_LINES_4[c.key]; if(extra){ for(const [cat,arr] of Object.entries(extra)){ c.lines[cat]=[...new Set([...(c.lines[cat]||[]),...arr])]; } } }
 
 /* ============================================================
    v0.2.0 — FX · 오투게임 시그니처(안개/금색 스윕/북소리 BGM) · 캐릭터 엔진
@@ -7989,7 +8012,7 @@ function pickCharLine(char,cat){
   rec.last=rec.bag.pop();
   return rec.last;
 }
-const REACT_BY_LINE={greet:'bounce',taunt:'laugh',cheer:'glow',hidden:'glow',reveal:'bounce',scan:'shake',scanOk:'glow',scanMiss:'sulk',ppeok:'shock',selfPpeok:'glow',recover:'bounce',jjok:'bounce',ttadak:'bounce',sseurigo:'bounce',go:'bounce',stop:'glow',win:'bounce',lose:'sulk',pig:'bounce',gold:'glow',mission:'glow',shake:'shake',bomb:'bounce',sweep:'glow'};
+const REACT_BY_LINE={greet:'bounce',taunt:'laugh',cheer:'glow',hidden:'glow',reveal:'bounce',scan:'shake',scanOk:'glow',scanMiss:'sulk',scanCaught:'shock',ppeok:'shock',selfPpeok:'glow',recover:'bounce',jjok:'bounce',ttadak:'bounce',sseurigo:'bounce',go:'bounce',stop:'glow',win:'bounce',lose:'sulk',pig:'bounce',gold:'glow',mission:'glow',shake:'shake',bomb:'bounce',sweep:'glow'};
 /* v0.2.5: cheer/taunt에 'points'(고/스톱 안내 음성) 폴백을 붙이지 않는다 — 점수가 없을 때 쪽·판쓸·뻑 등에서 고/스톱 멘트가 새지 않도록 */
 const FALLBACK_VOICE={hidden:'hidden',reveal:'reveal',scan:'scan',scanOk:'scan-ok',scanMiss:'scan-no',ppeok:'ppeok',jjok:'jjok',ttadak:'ttadak',sseurigo:'ppeok',go:'go',stop:'stop',shake:'shake',bomb:'bomb',sweep:'sweep',gold:'bonus',pig:'bonus',mission:'bonus',win:'win-pi',lose:'lose-pi',greet:'start'};
 let goStopGate=false;
@@ -8072,12 +8095,16 @@ function charEffectReaction(kind,label,owner=0){
   if(!game||!game.chars)return;
   if(kind==='hiddenFx'){ charSay(owner===1||String(label||'').includes('상대')?1:0,'hidden'); return; }
   if(kind==='revealFx'){ charSay(owner,'reveal'); return; }
-  if(kind==='scanFx'){ charSay(0,'scanOk'); setTimeout(()=>charSay(1,'taunt'),850); return; }
-  if(kind==='missFx'){ charSay(1,'taunt'); setTimeout(()=>charSay(0,'scanMiss'),700); return; }
+  /* v0.3.5 스캔 반대 멘트 수정 — owner = 스캔한 주체(0 나 / 1 CPU).
+     성공: 스캔한 쪽은 적중 기쁨(scanOk), 들킨 쪽은 당황·감탄(scanCaught) — 약 올리기 금지.
+     실패: 당한 쪽(1-owner)이 "아이, 그것도 못 찾아?" 식 약 올리기(taunt), 스캔한 쪽은 아쉬움(scanMiss). */
+  if(kind==='scanFx'){ charSay(owner,'scanOk',{fallback:false}); setTimeout(()=>charSay(1-owner,'scanCaught',{fallback:false}),850); return; }
+  if(kind==='missFx'){ charSay(1-owner,'taunt',{fallback:false}); setTimeout(()=>charSay(owner,'scanMiss',{fallback:false}),700); return; }
   if(kind==='coinPig'){ charSay(owner,'pig',{silent:true}); return; }
-  if(kind==='coinGold'){ charSay(owner,'gold'); if(owner===1)setTimeout(()=>charSay(0,'taunt'),900); return; }
+  if(kind==='coinGold'){ charSay(owner,'gold'); if(owner===1)setTimeout(()=>charSay(1,'taunt'),900); return; }
   if(kind==='missionFx'){ charSay(owner,'mission',{silent:true}); return; }
   if(kind==='qualify'){ if(/흔들기/.test(label||'')){ charSay(owner,'shake'); } else { charSay(owner,owner===0?'cheer':'taunt'); } return; }
+  if(kind==='doubleFx'){ charSay(owner,owner===1?'taunt':'go'); return; }
   const map={hiddenFx:'hidden',revealFx:'reveal',ppeok:'ppeok',ttadak:'ttadak',jjok:'jjok',bomb:'bomb',sweep:'sweep',go:'go',stop:'stop'};
   let cat=map[kind]; if(!cat)return;
   if(kind==='ppeok'){
@@ -8088,8 +8115,16 @@ function charEffectReaction(kind,label,owner=0){
   }
   const who=(kind==='go'||kind==='stop'||kind==='ppeok'||kind==='bomb'||kind==='sweep'||kind==='jjok'||kind==='ttadak')?owner:0;
   charSay(who,cat);
-  if(who===1&&(kind==='go'||kind==='sseurigo'||kind==='bomb'||kind==='sweep'||kind==='stop'))setTimeout(()=>charSay(0,'taunt'),900);
-  if(who===0&&(kind==='go'||kind==='bomb'||kind==='sweep'||kind==='stop'))setTimeout(()=>charSay(1,'taunt'),900);
+  /* v0.3.5 약 올리기 방향 정리 — 큰 성공(고·스톱·폭탄·싹쓸이·쓰리뻑)은 성공한 쪽(who)이 상대를 놀리고,
+     뻑·자뻑 실수는 상대(1-who)가 "그것도 못 하니?" 톤으로 놀린다. 쪽·따닥은 가끔만 티징. */
+  if(kind==='ppeok'){
+    if(cat==='sseurigo')setTimeout(()=>charSay(who,'taunt'),900);
+    else if(cat==='ppeok'||cat==='selfPpeok')setTimeout(()=>charSay(1-who,'taunt'),900);
+  }else if(kind==='go'||kind==='stop'||kind==='bomb'||kind==='sweep'){
+    setTimeout(()=>charSay(who,'taunt'),900);
+  }else if(kind==='jjok'||kind==='ttadak'){
+    if(Math.random()<0.5)setTimeout(()=>charSay(who,'taunt'),900);
+  }
 }
 
 /* ---------- 캐릭터 선택 화면 ---------- */
@@ -8681,6 +8716,7 @@ function fitPlayerPopups(){
   const guide=el('boardGuidance');
   if(portraitStageMQ.matches){
     syncVisibleHeight();
+    syncV35ZoneHeight();
     const tableR=gameTable.getBoundingClientRect();
     const sharedEl=document.querySelector('#gameStage .shared');
     const sr=sharedEl?sharedEl.getBoundingClientRect():null;
@@ -8720,14 +8756,41 @@ function fitPlayerPopups(){
   const notice=el('hiddenArmedNotice');
   if(notice&&!portraitStageMQ.matches){notice.style.removeProperty('--notice-top');notice.style.removeProperty('--notice-left');}
 }
+/* v0.3.5: 바닥패를 좌측 MISSION 박스 윗라인까지 끌어올리기 위한 전용 팝업 존(1행) 높이 계산.
+   공유 박스 안을 [팝업 존(고정) / 바닥패(auto) / 여유 공간(1fr)] 3단으로 나눈다. */
+let lastV35ZoneH='';
+function syncV35ZoneHeight(){
+  if(!portraitStageMQ.matches){
+    if(lastV35ZoneH){gameTable.style.removeProperty('--v35-zone-h');lastV35ZoneH='';}
+    return 0;
+  }
+  const bws=document.querySelector('#gameStage .board-with-special');
+  const guide=el('boardGuidance');
+  const mb=el('missionBox');
+  if(!bws||!guide||guide.offsetParent===null){
+    if(lastV35ZoneH){gameTable.style.removeProperty('--v35-zone-h');lastV35ZoneH='';}
+    return 0;
+  }
+  const gr=guide.getBoundingClientRect();
+  if(gr.height<=1)return 0;
+  const bwsH=bws.getBoundingClientRect().height;
+  const missionVisible=mb&&!mb.hidden&&mb.getBoundingClientRect().height>8;
+  let zone=missionVisible?(mb.getBoundingClientRect().top-gr.top)+2:bwsH*0.45;
+  zone=Math.max(122,Math.min(zone,Math.max(122,bwsH-40)));
+  const val=zone.toFixed(1)+'px';
+  if(val!==lastV35ZoneH){gameTable.style.setProperty('--v35-zone-h',val);lastV35ZoneH=val;}
+  return zone;
+}
 function fitPortraitStage(){
   if(!portraitStageMQ.matches){
     gameTable.style.removeProperty('--phone-card-size');
     gameTable.style.removeProperty('--phone-board-size');
     gameTable.style.removeProperty('--cap-card-size');
     gameTable.classList.remove('portrait-tight');
+    syncV35ZoneHeight();
     return;
   }
+  syncV35ZoneHeight();
   const vp=el('gameViewport');
   const band=document.querySelector('#gameStage .bottom-band .info-actions');
   const fits=()=>{
@@ -8736,6 +8799,15 @@ function fitPortraitStage(){
     /* v0.3.3: 전용 팝업 존이 너무 낮으면(짧은 화면+바닥패 3줄) 팝업이 바닥패를 가리지 않도록 살짝 축소 */
     const guide=el('boardGuidance');
     if(guide&&guide.offsetParent!==null){const gr=guide.getBoundingClientRect();if(gr.height>0&&gr.height<108)return false;}
+    /* v0.3.5: 바닥패가 3줄이 되어도 손패 상승(11px) 영역을 침범하지 않게 확인 */
+    const boardNodes=[...el('board').children].filter(node=>node.classList&&(node.classList.contains('card')||node.classList.contains('ppeok-stack')));
+    if(boardNodes.length){
+      const hand=el('hand');
+      const handCards=[...hand.querySelectorAll('.card')];
+      const handTop=handCards.length?Math.min(...handCards.map(card=>card.getBoundingClientRect().top)):hand.getBoundingClientRect().top;
+      const boardBottom=Math.max(...boardNodes.map(node=>node.getBoundingClientRect().bottom));
+      if(boardBottom>handTop-13)return false;
+    }
     return true;
   };
   gameTable.style.removeProperty('--phone-card-size');
@@ -8751,7 +8823,12 @@ function fitPortraitStage(){
     if(!w)return null;
     const gaps=[hand,cpu].map(e=>parseFloat(getComputedStyle(e).columnGap)||2);
     const gap=Math.min(...gaps);
-    return Math.max(24,Math.floor(((w-gap*4)/5)*100)/100);
+    const seatFit=Math.max(24,Math.floor(((w-gap*4)/5)*100)/100);
+    /* v0.3.5: 더미패와 바닥패 사이 간격(4px) + 바닥패 4열 사이 간격(1px×3)까지 공유 박스 안에 들어오도록 폭 제한 */
+    const sharedEl=document.querySelector('#gameStage .shared');
+    const sharedInner=sharedEl?sharedEl.getBoundingClientRect().width-2:0;
+    const sharedFit=sharedInner>80?Math.floor(((sharedInner-7-0.5)/5)*100)/100:0;
+    return sharedFit>0?Math.min(seatFit,sharedFit):seatFit;
   };
   let fill=fillBoard();
   if(fill)gameTable.style.setProperty('--phone-board-size',fill.toFixed(2)+'px');
