@@ -15,3 +15,11 @@
   - 항목6 코인 연출: `animateCoinsTransfer` 재작성 — `popover="manual"` top-layer 레이어(z-index 9999), 38~50px 골드 스택(₩ 디스크·하이라이트·그림자), 좌표·호 궤적 화면 안 클램프, 1240~1310ms(+스택별 90ms 지연), `playCoinJingle`(Web Audio, 15 clinks, muted 존중). `coinTransferEl`은 `'mission'`(MISSION 박스) 지원. 호출: `coinCardReward`(돼지·황금), `resolvePpeok`, `checkMissions`(coin 보상, 'mission'→계정), `finish`(승리 정산, 패자→승자, dialog.showModal 뒤).
   - 항목7 스캔 결과 팝업: `showScanResult` 빈자리 안내를 제목 줄로 합침, 세로형 CSS에서 `#hiddenResults` grid 행 auto·overflow visible·패널 하단 패딩 7px·한 장짜리 패널 카드 clamp(30px,min(12cqw,4.6cqh),46px)(`:only-child`만). 팝업 존 최소 높이(110)는 그대로 유지.
   - 항목8·9 어필 멘트: `EXTRA_LINES_8`(10인 캐릭터 hidden·reveal·scanOk·scanMiss·scanCaught 각 3줄) + `V038_APPEAL`(cup/special/hiddenBonus/hiddenShake/hiddenJjok/hiddenTtadak/hiddenSweep) + `AWARD_PHRASES['히든 쪽/따닥/판쓸']` 신설·'히든 자뻑/히든 뻑 회수' 보강. 비밀 흔들기 어필은 owner===0 메시지에만.
+
+- v0.3.9(코인 10억 통일):
+  - 초기 보유 코인/자동 충전 금액 상수 `startingCoins=1_000_000_000`(플레이어), `cpuStartingCoins=1_000_000_000`(컴퓨터) — 양쪽 모두 10억.
+  - 로드 시 마이그레이션 `profile.startingCoinsV39`: 기존 저장 잔액이 10억 미만이면 각각 10억으로 충전, 10억 이상 보유 유저 잔액은 그대로 보존(깎지 않음). `startingCoinsV84` 블록 다음에 실행.
+  - `autoRechargeBroke(stake=series?.stake??1000)`: 잔액이 `Math.max(1, roomMinimum[stake])` 미만(0 이하 포함, 현재 방 입장/베팅 불가 수준)이면 `startingCoins`/`cpuStartingCoins`(10억)로 자동 충전하고 충전된 owner 배열(0=나,1=컴퓨터)을 반환. 충전 시 `saveProfile()`+`wallet()` 즉시 호출.
+  - 호출 지점: 로드 직후, `startMatchAfterChar`(방 선택 전, stake 1000 기준), `begin()`(다음 판 진입 시 series.stake 기준), `coinCardReward()`(황금패·돼지패 정산 후), `resolvePpeok()`(뻑 보상 정산 후), `finish()`(정산·연승 보너스 반영 후). `saveProfile()`은 이제 CPU 잔액을 조용히 채우지 않고 비정상(NaN/Infinity) 값만 보정하므로 자동 충전은 항상 `autoRechargeBroke`를 거친다.
+  - 안내/로그: 상태줄 `message()`와 코인 이동 라벨에 `… 자동 충전 +1,000,000,000 코인 (10억)` 문구(`rechargeNoticeText(owners)`) 추가. 대국 중 충전은 `game.autoRecharges`에 기록해 `finish()`의 코인 정산 로그(`coinLines`)에 `내/컴퓨터 자동 충전 | +1,000,000,000 코인 (10억)` 행으로 표시하고, 플레이어 측 대국 중 충전액은 `기타 대국 보상` 계산에서 차감한다. 정산 후 충전도 같은 행으로 표시.
+  - `<title>`·헤더 버전·CHARACTER SELECT 문구 `v0.3.9`로 갱신. UI/레이아웃/가로형 CSS 변경 없음.

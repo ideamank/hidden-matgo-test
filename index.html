@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.3.8</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b241c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><title>히든맞고 v0.3.9</title>
 <script>/* v0.2.6: 화투패 이미지 사전 로드·디코드(0ms 즉시 그리기) */
 (function(){var b='./assets/v0.1.89/cards/',u=[];for(var i=0;i<48;i++)u.push(b+i+'.png');u.push('./assets/v0.1.9/joker.svg','./assets/v0.1.9/hidden.webp');var c=window.__cardArtCache={};u.forEach(function(s){var im=new Image();im.decoding='sync';im.loading='eager';im.src=s;var p=typeof im.decode==='function'?im.decode().catch(function(){}):Promise.resolve();c[s]={img:im,ready:p};});})();
 </script>
@@ -4469,7 +4469,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="gameStage"><main>
 <div class="table">
 <div class="top-band">
-<header id="gameInfo"><div><span class="version">v0.3.8 · 체험판</span><h1>히든맞고</h1></div></header>
+<header id="gameInfo"><div><span class="version">v0.3.9 · 체험판</span><h1>히든맞고</h1></div></header>
 <div id="cpuProfile" class="player-profile" aria-label="상대 계정">
 <span class="avatar char-avatar" id="cpuAvatar" role="img" aria-label="상대 캐릭터"><img id="cpuAvatarImg" alt="" src="./assets/v0.2.0/chars/char-06-marcus.webp"></span>
 <div class="who"><strong id="cpuCharName" class="char-name">마커스</strong><small id="cpuCharRole" class="char-role">흑인 · 남 · 카리스마</small></div>
@@ -4534,7 +4534,7 @@ dialog.eat-dialog::backdrop{background:#050d0ad9}
 <div id="charSelect" class="char-select" hidden>
 <div class="char-shell">
 <header class="char-head">
-<div><span class="eyebrow">HIDDEN MATGO v0.3.8 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
+<div><span class="eyebrow">HIDDEN MATGO v0.3.9 · CHARACTER SELECT</span><h2 id="charTitle">내 캐릭터를 골라 주세요</h2><p id="charSub">10명의 글로벌 캐릭터 중 취향대로 골라 보세요!</p></div>
 <div class="char-steps"><span class="step on" id="charStepMe">1 내 캐릭터</span><span class="step" id="charStepRival">2 상대 캐릭터</span></div>
 </header>
 <div id="charGrid" class="char-grid"></div>
@@ -4975,8 +4975,9 @@ const cpuGa=()=>cpuName()+(hasBatchim(cpuName())?'이':'가');
 let series={stake:1000,total:1,round:1,doubleCount:0,doubleChallenge:false};
 const nextDoubleCount=(count,deferPayout)=>deferPayout?count+1:0;
 const coinsPerPoint=()=>game?.stake??series.stake;
-const startingCoins=100_000_000;
-const cpuStartingCoins=500_000_000;
+/* v0.3.9: 초기 보유 코인·자동 충전 금액을 플레이어·컴퓨터 모두 10억(1,000,000,000)으로 통일 */
+const startingCoins=1_000_000_000;
+const cpuStartingCoins=1_000_000_000;
 let profile={name:'나',balance:startingCoins,cpuBalance:cpuStartingCoins,wins:0,losses:0,draws:0,nextDouble:false,level:1,levelPoints:0,cpuLevel:1,cpuLevelPoints:0,gameSpeed:"normal",aiCharacter:"fox",streak:0,bestStreak:0,streakMode:"normal",bestDoubleStreak:0,cpuStreak:0,cpuBestStreak:0,hiddenScanMuted:false};
 try{
   const stored=JSON.parse(localStorage.getItem('hiddenMatgoProfile'));
@@ -5002,14 +5003,58 @@ if(!profile.startingCoinsV84){
   profile.startingCoinsV84=true;
   saveProfile();
 }
-if(profile.name==='게스트'||!profile.name||!Number.isFinite(profile.cpuBalance)||profile.cpuBalance<=0)saveProfile();
+/* v0.3.9: 기존 저장 잔액이 10억 미만이면 10억으로 충전(10억 이상 보유 유저 잔액은 그대로 보존, 깎지 않음) */
+if(!profile.startingCoinsV39){
+  const savedBalance=Number(profile.balance);
+  const savedCpu=Number(profile.cpuBalance);
+  profile.balance=Number.isFinite(savedBalance)&&savedBalance>=startingCoins?savedBalance:startingCoins;
+  profile.cpuBalance=Number.isFinite(savedCpu)&&savedCpu>=cpuStartingCoins?savedCpu:cpuStartingCoins;
+  profile.startingCoinsV39=true;
+  saveProfile();
+}
+if(profile.name==='게스트'||!profile.name)saveProfile();
+/* v0.3.9: 로드 시 잔액이 0 이하(또는 베팅 불가)면 즉시 10억 자동 충전 */
+autoRechargeBroke();
 function saveProfile(){
   if(profile.name==='게스트'||!profile.name)profile.name='나';
-  if(!Number.isFinite(profile.cpuBalance)||profile.cpuBalance<=0)profile.cpuBalance=cpuStartingCoins;
+  if(!Number.isFinite(profile.balance))profile.balance=startingCoins;
+  if(!Number.isFinite(profile.cpuBalance))profile.cpuBalance=cpuStartingCoins;
   try{
     localStorage.setItem('hiddenMatgoProfile',JSON.stringify(profile));
     localStorage.setItem('hiddenMatgoCoins',String(profile.balance));
   }catch{}
+}
+/* v0.3.9: 플레이어·컴퓨터 자동 충전 — 잔액이 0 이하이거나 현재 방 입장/베팅 기준(roomMinimum) 미달이면
+   각각 10억(startingCoins / cpuStartingCoins)으로 자동 충전하고 충전 내역({owner,amount}) 목록을 돌려준다.
+   amount는 실제 증가분(충전 후 잔액 − 충전 전 잔액)이라 정산 '기타 대국 보상' 계산이 정확히 맞는다. */
+function autoRechargeBroke(stake=series?.stake??1000){
+  const floor=Math.max(1,roomMinimum[stake]??0);
+  const charged=[];
+  if(!Number.isFinite(profile.balance)||profile.balance<floor){
+    const before=Number.isFinite(profile.balance)?profile.balance:0;
+    profile.balance=startingCoins;
+    charged.push({owner:0,amount:startingCoins-before});
+  }
+  if(!Number.isFinite(profile.cpuBalance)||profile.cpuBalance<floor){
+    const before=Number.isFinite(profile.cpuBalance)?profile.cpuBalance:0;
+    profile.cpuBalance=cpuStartingCoins;
+    charged.push({owner:1,amount:cpuStartingCoins-before});
+  }
+  if(charged.length){
+    saveProfile();
+    try{wallet();}catch{}
+  }
+  return charged;
+}
+function rechargeNoticeText(items){
+  return items.map(item=>(item.owner===0?'내':'컴퓨터')+' 자동 충전 +'+item.amount.toLocaleString('ko-KR')+' 코인 (10억)').join(' · ');
+}
+function recordAutoRecharges(items){
+  if(!items?.length)return;
+  if(typeof game!=='undefined'&&game){
+    game.autoRecharges=game.autoRecharges||[];
+    for(const item of items)game.autoRecharges.push({owner:item.owner,amount:item.amount});
+  }
 }
 const pointsNeeded=level=>level*1000;
 function addLevelPoints(owner,amount){
@@ -5911,6 +5956,8 @@ async function startMatchAfterChar(chars){
     const rc=chars?.[1]??activeChar(1);
     const initialAi=aiCharacters[rc?.ai]?rc.ai:(aiCharacters[profile.aiCharacter]?profile.aiCharacter:'fox');
     closeAiMenu();
+    /* v0.3.9: 방 선택 전 잔액이 0 이하이면 10억 자동 충전 */
+    autoRechargeBroke(1000);
     renderAiPicker(initialAi);
     syncStakeChips();
     syncSeriesChips();
@@ -5964,6 +6011,8 @@ function updateSeriesBox(){
 async function begin(firstPlayer,stake=series.stake,setup=null){
   if(el('start').disabled)return;
   resetPresentationSkip();
+  /* v0.3.9: 다음 판 진입 시 잔액이 0 이하(또는 현재 방 입장 불가 수준)면 10억 자동 충전 */
+  const startRecharged=autoRechargeBroke(series.stake);
   if(!canEnterRoom(series.stake,profile.balance)){message(roomLimitText(series.stake)+' · 다른 방을 선택하세요.',0);return;}
   try{
     unlock();
@@ -6044,14 +6093,14 @@ async function begin(firstPlayer,stake=series.stake,setup=null){
   // Deal one shuffled deck; the first player collects complete table months.
   shuffle(pile);
   const mission=makeMission(pile,stake);
-  game={openingPlayer,stake,pigAwarded:false,coinBonuses:[],doubleRound:profile.nextDouble===true,streakMode:roundStreakMode,openingBalance:profile.balance,openingPpeok:[[],[]],ppeokCount:[0,0],mission,missionPoints:[0,0],pile,you:pile.splice(0,handSizes[0]),cpu:pile.splice(0,handSizes[1]),board:pile.splice(0,8),bonuses,bonusHands,drawsLeft:20,debt:[0,0],
+  game={openingPlayer,stake,pigAwarded:false,coinBonuses:[],autoRecharges:[],doubleRound:profile.nextDouble===true,streakMode:roundStreakMode,openingBalance:profile.balance,openingPpeok:[[],[]],ppeokCount:[0,0],mission,missionPoints:[0,0],pile,you:pile.splice(0,handSizes[0]),cpu:pile.splice(0,handSizes[1]),board:pile.splice(0,8),bonuses,bonusHands,drawsLeft:20,debt:[0,0],
     captured:[[],[]], ppeokGroups:new Map(), pending:null, turns:[0,0], go:[0,0], lastGoScore:[0,0], goRecovery:[false,false],
     busy:false, cupOfferDeclined:false, cupAutoOfferedTurn:'', scanChoosing:false, ended:false, hideUsed:[false,false], armed:false, shakeOffered:new Set(), shaken:false, cpuShaken:false, hiddenShake:[false,false], fourCombo:null, doubleShake:false};
   game.chars=pendingChars??matchChars??defaultChars(); matchChars=game.chars; pendingChars=null; refreshCharacterVisuals();
   phase((openingPlayer===0?'내가 선공':cpuName()+' 선공')+' · 첫 턴에는 히든을 쓸 수 없어요',openingPlayer);
   el('start').textContent='다시 시작';
   updateSeriesBox();
-  message('손패를 골라 첫 턴을 시작하세요.',openingPlayer);
+  message('손패를 골라 첫 턴을 시작하세요.'+(startRecharged.length?' · '+rechargeNoticeText(startRecharged):''),openingPlayer);
   bgmStart();
   charSay(0,'greet',{force:true});
   setTimeout(()=>charSay(1,'greet',{force:true,silent:true}),1800);
@@ -6628,9 +6677,12 @@ async function coinCardReward(owner,kind,points,card){
   game.coinBonuses.push({owner,kind,amount});
   saveProfile();
   wallet();
+  /* v0.3.9: 황금패·돼지패 정산으로 잔액이 0 이하가 되면 해당 플레이어를 10억으로 자동 충전 */
+  const recharged=autoRechargeBroke(series.stake);
+  recordAutoRecharges(recharged);
   const golden=kind==='gold';
   const name=golden?'황금패':'돼지패';
-  const label=(owner===0?'나':cpuName())+' · '+name+' '+points+'점치 · +'+amount.toLocaleString('ko-KR')+' 코인';
+  const label=(owner===0?'나':cpuName())+' · '+name+' '+points+'점치 · +'+amount.toLocaleString('ko-KR')+' 코인'+(recharged.length?' · '+rechargeNoticeText(recharged):'');
   message(label+' · '+matchLine(kind),owner);
   const effect=playEffect(golden?'coinGold':'coinPig',label,golden?2600:1900,false,owner);
   triggerShake(golden?3:2);
@@ -6851,11 +6903,14 @@ async function resolvePpeok(owner,turnIndex,month=game.lastPpeokMonth){
   rounds.push(coins);
   saveProfile();
   wallet();
+  /* v0.3.9: 뻑 보상 정산으로 잔액이 0 이하가 되면 해당 플레이어를 10억으로 자동 충전 */
+  const recharged=autoRechargeBroke(series.stake);
+  recordAutoRecharges(recharged);
   /* v0.3.6: 연속 뻑 코인 보상도 계정 박스 간 동전 이동 연출 */
   if(coins>0)try{animateCoinsTransfer(1-owner,owner,8);}catch{}
   const title=['첫 뻑','첫 2연속 뻑','쓰리뻑'][turnIndex];
   const formatted=coins.toLocaleString('ko-KR');
-  message(coins===0?title+'! 가져갈 코인이 없어요.':owner===0?title+'! 상대에게서 '+formatted+'코인을 가져왔어요.':'상대 '+title+'! 내 코인 '+formatted+'을 가져갔어요.',owner);
+  message((coins===0?title+'! 가져갈 코인이 없어요.':owner===0?title+'! 상대에게서 '+formatted+'코인을 가져왔어요.':'상대 '+title+'! 내 코인 '+formatted+'을 가져갔어요.')+(recharged.length?' · '+rechargeNoticeText(recharged):''),owner);
   await playEffect('ppeok',title+' · +'+formatted+'코인',1800,true,owner,true,ppeokVoice);
   if(turnIndex===2)await finishThreePpeok(owner);
 }
@@ -8441,6 +8496,8 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   profile.nextDouble=voidGo;
   const streakResult=recordStreak(winner,voidGo,series.stake,deferPayout,game.streakMode);
   profile.balance+=streakResult.bonus;
+  /* v0.3.9: 정산(올인 포함) 후 잔액이 0 이하(또는 현재 방 입장 불가 수준)면 플레이어·컴퓨터 모두 10억으로 자동 충전 */
+  const settlementRecharged=autoRechargeBroke(series.stake);
   const levelResult=awardRoundLevelPoints(winner);
   const parties=resultParties(winner,streakResult,levelResult,beforeWins,profile.wins,profile.level);
   saveProfile();
@@ -8450,7 +8507,7 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
   const lossText=loss.toLocaleString('ko-KR');
   const balance=profile.balance.toLocaleString('ko-KR');
   phase('대국 종료',0);
-  message(deferPayout?title+' · '+deferredLabel:lost?title+' · '+score+'점 · 내 손실 '+lossText+' 코인':title+' · 내 점수 '+score+'점 · 코인 +'+coins,0);
+  message((deferPayout?title+' · '+deferredLabel:lost?title+' · '+score+'점 · 내 손실 '+lossText+' 코인':title+' · 내 점수 '+score+'점 · 코인 +'+coins)+(settlementRecharged.length?' · '+rechargeNoticeText(settlementRecharged):''),0);
   render();
   el('resultDialog').className=(winner===0?'win':lost?'loss':voidGo?'void':'')+(deferPayout?' double-result':'');
   el('resultTitle').textContent=title;
@@ -8521,10 +8578,16 @@ function finish(winner,forcedScore,forcedReason='총통',deferPayout=false){
     cardNet+=owner===0?amount:-amount;
     coinRows.push([kind==='gold'?'황금패 보상':'돼지패 보상',(owner===0?'+':'−')+amount.toLocaleString('ko-KR')+' 코인',owner===0?false:'loss-line']);
   }
-  const during=beforeBalance-startBalance-total(earned)+total(paid)-cardNet;
+  const midRecharges=game.autoRecharges||[];
+  const midPlayerRecharge=midRecharges.filter(item=>item.owner===0).reduce((sum,item)=>sum+item.amount,0);
+  const during=beforeBalance-startBalance-total(earned)+total(paid)-cardNet-midPlayerRecharge;
   if(during)coinRows.push(['기타 대국 보상',(during>0?'+':'−')+Math.abs(during).toLocaleString('ko-KR')+' 코인']);
   coinRows.push([deferPayout?'묻고 떠블 · 정산 포기':lost?'정산 차감':'정산 합산',(lost?'−':'+')+coins+' 코인',lost?'settlement-sum loss-line':'settlement-sum']);
   if(streakResult.bonus)coinRows.push([(streakResult.mode==='double'?'더블판 ':'일반판 ')+streakResult.bonusLabel+'연승 특별 보상','+'+streakResult.bonus.toLocaleString('ko-KR')+' 코인',true]);
+  /* v0.3.9: 대국 중·정산 후 발생한 10억 자동 충전을 코인 정산 로그에도 표시 */
+  for(const item of [...midRecharges,...settlementRecharged]){
+    coinRows.push([(item.owner===0?'내':'컴퓨터')+' 자동 충전','+'+item.amount.toLocaleString('ko-KR')+' 코인 (10억)',true]);
+  }
   coinRows.push(['최종 잔액',balance+' 코인','result-total balance-line']);
   settlementRows('coinLines',coinRows);
   const dialog=el('resultDialog');
